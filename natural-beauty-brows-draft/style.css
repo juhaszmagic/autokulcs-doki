@@ -357,3 +357,9 @@ img[src$="spray-tan.jpg"]{object-position:right 62%}
 .logo,.menu a{white-space:nowrap}
 @media(max-width:1180px) and (min-width:961px){.menu{gap:16px}.menu a{letter-spacing:.08em;font-size:.76rem}.logo{font-size:1.05rem}.menu .btn{padding:10px 16px}}
 .nav{gap:28px}
+/* Nyereményjáték sáv */
+.promo{background:var(--ink);text-align:center;padding:9px 16px;font-size:.88rem;line-height:1.4}
+.promo a{color:#fff;text-decoration:none}
+.promo a span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.promo a:hover span{text-decoration:none}
+@media(max-width:600px){.promo{font-size:.8rem;padding:8px 12px}}
