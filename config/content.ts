@@ -100,6 +100,186 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • Volkswagen Golf 7, új kulcs programozása, biztonságosan
+   *   • az adatot a MEGLÉVŐ KULCSBÓL olvasta ki, mert ezeknél a
+   *     modelleknél vagy a műszerfalból, vagy a kulcsból lehet, az
+   *     autó maga nem tárolja
+   *   • ezért nagy baj, ha az utolsó kulcs is elveszik
+   *   • a munka sikeresen elkészült
+   *
+   * ⚠️ ÉVJÁRAT: a tulajdonos „kb. 2017 körül” adta meg. Kérte, hogy
+   *    fix évszámmal szerepeljen. A Golf 7-et 2012 és 2020 között
+   *    gyártották, tehát a 2017 belefér, ezért a cikkben 2017-es Golf 7
+   *    szerepel. Ha mégis más az évjárat, itt kell átírni.
+   *
+   * A fotókról leolvasható és felhasznált tények:
+   *   • a készülék menüje: „VW / MQB instrument immo system /
+   *     Instrument-MQB48”, tehát MQB rendszerű jármű
+   *   • a visszaigazolás: „All keys successfully learned.”
+   *   • a kulcs panelje egy MQB adapterre fektetve, bekötve: innen jött
+   *     az adat, az autóból nem kellett kiszerelni semmit
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy ne takarjunk ki
+   *    semmit. Így is van: vágás és takarás nélkül kerültek fel. A
+   *    készülék saját sorszáma látszik, az a tulajdonos eszköze, nem
+   *    ügyféladat.
+   */
+  {
+    slug: "golf-7-potkulcs-adat-a-kulcsban",
+    title: "Golf 7 pótkulcs: a kulcsadat nem az autóban van",
+    excerpt:
+      "Egy 2017-es Golf 7-hez készítettünk új autókulcsot. Az ehhez szükséges adat nem az autóban van, hanem a műszerfalban vagy a meglévő kulcsban. Ezért nagy baj, ha az utolsó kulcs is elveszik.",
+    category: "programozas",
+    date: "2026-11-30",
+    image: {
+      src: "/images/blog/golf-7-potkulcs.jpg",
+      alt: "A Volkswagen Golf 7 két kulcsa a kész munka után, a jármű utasterében",
+    },
+    metaTitle: "Golf 7 pótkulcs, kulcsprogramozás Budapest",
+    metaDescription:
+      "Egy 2017-es Golf 7 pótkulcsa a meglévő kulcsból kiolvasott adattal készült el. Miért sürgősebb a pótkulcs, mint hinné? Mi történik, ha nem marad kulcs?",
+    readingMinutes: 6,
+    lead:
+      "Egy 2017-es Volkswagen Golf 7-hez készítettünk új autókulcsot. A " +
+      "munka érdekessége az, hogy a kulcs elkészítéséhez szükséges adatot " +
+      "nem az autóból szedtük ki, hanem a tulajdonos meglévő kulcsából. " +
+      "Ezeknél a modelleknél ez a szokásos út, pont ebből érthető meg, " +
+      "miért kerül sokkal többe, ha valaki az utolsó kulcsát is elveszíti.",
+    sections: [
+      {
+        heading: "A Golf 7 nem az autóban őrzi a kulcsadatot",
+        paragraphs: [
+          "Sokan azt hiszik, hogy az autóhoz tartozó kulcsadat valahol a " +
+            "kocsiban van, a szakember pedig egyszerűen lekérdezi. Ezeknél a " +
+            "modelleknél nem így van.",
+          "Az új kulcs elkészítéséhez szükséges adat két helyen érhető el: " +
+            "a műszerfalban, vagy magában a meglévő kulcsban. Az autó külön " +
+            "nem tárolja olyan helyen, ahonnan csak úgy le lehetne kérni.",
+          "Ez a gyakorlatban azt jelenti, hogy a munka attól függ, van-e még " +
+            "működő kulcs. Ha van, abból dolgozunk. Ha nincs, marad a " +
+            "műszerfal, az pedig már szerelés.",
+        ],
+      },
+      {
+        heading: "Ezért a meglévő kulcsból dolgoztunk",
+        paragraphs: [
+          "Ennél a Golf 7-nél volt működő kulcs, tehát a könnyebbik utat " +
+            "választhattuk. A kulcs panelje került a programozó adapterére, " +
+            "onnan olvastuk ki a szükséges adatot.",
+          "Így az autóban semmit nem kellett megbontani. A műszerfalhoz nem " +
+            "nyúltunk, a burkolat a helyén maradt, a kocsi ugyanúgy nézett ki " +
+            "a munka után, mint előtte.",
+          "A kulcs a művelet után is ugyanúgy működik, tehát a tulajdonos a " +
+            "végén két jó kulccsal állt fel.",
+        ],
+        image: {
+          src: "/images/blog/golf-7-kulcs-adatkiolvasas.jpg",
+          alt: "A Golf 7 kulcsának panelje a programozó adapterén, adatkiolvasás közben",
+        },
+      },
+      {
+        heading: "A betanítás sikerült",
+        paragraphs: [
+          "A kiolvasott adatokkal készült el az új kulcs, majd következett a " +
+            "betanítás a jármű rendszerébe. A készülék a végén visszaigazolta, " +
+            "hogy minden kulcs sikeresen betanult.",
+          "Ilyenkor mindig kipróbálunk minden kulcsot: nyit, zár, indít. Csak " +
+            "akkor adjuk át a munkát, ha mindegyik hibátlanul működik.",
+        ],
+        image: {
+          src: "/images/blog/golf-7-kulcs-betanitas-kesz.jpg",
+          alt: "A programozó visszaigazolja, hogy a Golf 7 minden kulcsa sikeresen betanult",
+        },
+      },
+      {
+        heading: "Ha az utolsó kulcs is elveszik, ott kezdődik a baj",
+        paragraphs: [
+          "Most jön az, amiért ezt a munkát érdemes volt megírni. Amíg van egy " +
+            "működő kulcs, addig van miből kiolvasni az adatot, a pótkulcs pedig " +
+            "kiszámítható, gyors munka.",
+          "Amikor viszont az utolsó kulcs is elveszik, ez a forrás eltűnik. " +
+            "Onnantól egyetlen út marad: a műszerfal. Az pedig már nem " +
+            "programozás, hanem szerelés is, mert hozzá kell férni.",
+          "Ez több időt, több munkát és nagyobb költséget jelent. Ugyanaz az " +
+            "autó, ugyanaz a kulcs, csak azért kerül többe, mert nem maradt " +
+            "semmi, amiből dolgozni lehetne.",
+        ],
+      },
+      {
+        heading: "Mire figyeljen, ha csak egy kulcsa van?",
+        paragraphs: [
+          "A legtöbb ilyen hívás ugyanabból a helyzetből indul: valaki használt " +
+            "autót vett, amihez egyetlen kulcsot kapott, ez pedig eddig nem " +
+            "zavarta. Addig nem is gond, amíg nem történik valami.",
+        ],
+        list: [
+          "Egyetlen kulccsal minden apróság kockázat: a lemerült elem, a törött kulcsház, az elhagyott kulcs",
+          "A pótkulcs készítése nyugodt helyzetben olcsóbb, mint sürgősségiben",
+          "A két kulcsot ne tartsa egy karikán és ne is egy helyen",
+          "Használt autó vásárlásakor kérdezze meg, hány kulcs van hozzá",
+          "Ha a meglévő kulcs már akadozik, azzal is érdemes foglalkozni, amíg működik",
+        ],
+      },
+      {
+        heading: "Golf 7 pótkulcsra van szüksége?",
+        paragraphs: [
+          "A Golf 7 az egyik leggyakoribb autó az utakon, ezért ez nálunk " +
+            "megszokott munka. Ha van még működő kulcsa, az a legegyszerűbb " +
+            "eset. Nem kell megvárni, amíg baj lesz.",
+          "Mondja meg telefonon a pontos típust, az évjáratot és azt, hogy hány " +
+            "kulcsa van. Megmondjuk, mi a megoldás és mibe kerül, még a munka " +
+            "megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Hol tárolja a Golf 7 a kulcsadatot?",
+        a:
+          "Az új kulcs elkészítéséhez szükséges adat a műszerfalban vagy a " +
+          "meglévő kulcsban érhető el. Az autó külön nem tárolja úgy, hogy " +
+          "egyszerűen le lehetne kérdezni belőle.",
+      },
+      {
+        q: "Ki kell szerelni valamit az autóból a pótkulcshoz?",
+        a:
+          "Ha van még működő kulcs, akkor jellemzően nem. Ennél a Golf 7-nél " +
+          "sem bontottunk meg semmit: az adat a meglévő kulcsból jött, a " +
+          "műszerfalhoz nem nyúltunk.",
+      },
+      {
+        q: "Elveszett az összes Golf kulcsom, van megoldás?",
+        a:
+          "Van, de ez a nehezebb eset. Ilyenkor nincs kulcs, amiből dolgozni " +
+          "lehetne, marad a műszerfal, ahhoz pedig hozzá kell férni. Ez több " +
+          "munka és nagyobb költség, mint egy sima pótkulcs.",
+      },
+      {
+        q: "Miért olcsóbb a pótkulcs, amíg van működő kulcsom?",
+        a:
+          "Mert megvan az a forrás, amiből az adat kiolvasható, a műszerfalhoz " +
+          "pedig nem kell hozzáférni. Kevesebb munka, kevesebb idő, kisebb " +
+          "kockázat. Ezért éri meg időben pótkulcsot csináltatni.",
+      },
+      {
+        q: "Mennyibe kerül egy Golf 7 pótkulcs?",
+        a:
+          "Az ár a típustól, az évjárattól és attól függ, hogy van-e még " +
+          "működő kulcs. Pontos árat telefonon, WhatsAppon vagy Viberen " +
+          "mondunk, még a munka megkezdése előtt.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-masolas",
+      "autokulcs-programozas",
+      "autokulcs-keszites",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
    * Az esetet és a négy fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2021-es Toyota, pótkulcs készítés a HELYSZÍNEN
