@@ -105,6 +105,26 @@
     ],
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkABABoJZwAAn2SPBBdAAD+7PgFRDw7ns2QcHj4Jd8X6aOaiYDBTgiqtwDx0CCOM05xcOcfSYCxoCvP8AAA"
   },
+  "/images/blog/audi-a6-keyless-ket-kulcs.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAkABABoJYgCdAERF+mcopWAAAD+75EQOacnbZLCSMVXT22zG+05x8E4K1J4JNp2PzTyNavObbnkWVdsd9HoRJlZrQAA"
+  },
+  "/images/blog/audi-a6-keyless-potkulcs.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkABABoJZQCdADRN2D506QA/u7piZSu9v3VnrbAJDp7hFTl4vC1jMFJOgjmDL8i7bc3WP3jOshUPHTbc9FJZvAAAA=="
+  },
   "/images/blog/elveszett-autokulcs.jpg": {
     "width": 1672,
     "height": 941,
@@ -143,7 +163,7 @@
       1024,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkABABoJbACdAED/RR1GaPAAP6tE3SJyHYb3sxVcnS7tLyCEqvDHp1pGF6yZCu8Kpr1fmVosKLcbQM5LOtYw7c8p/yAAAA="
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQAAkABABoJZACdEf/gWbk8Mk0aAD+zAKO8yonz9iQ8U38PoZib/cEJc8/BDESkljnP0Bz7HibvURD2Yj4Fe0ZDAAAAA=="
   },
   "/images/blog/golf-7-kulcs-betanitas-kesz.jpg": {
     "width": 1932,
@@ -153,7 +173,7 @@
       1024,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkABABoJZQAAq0OdJMqwAD+8zRIUS94iTHE9/Z6HPmqQ5Jwc7HIl8OCMUNE8JXrY/QFdPUOAA=="
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAkABABoJZQAAuc3mqwcAAD+eTXpL+/fmI3iebfqVqiWXzGZCspfmvGd4xidOhpSNAUcgAA="
   },
   "/images/blog/golf-7-potkulcs.jpg": {
     "width": 1932,

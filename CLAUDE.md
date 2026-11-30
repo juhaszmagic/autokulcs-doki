@@ -265,6 +265,28 @@ kézzel nyúlt az élő ághoz: akkor állj meg és kérdezz rá.
 
 ## Amit tudni érdemes
 
+### ⚠️ A beküldött fotók elfordulhatnak: mindig `.rotate()`
+
+A tulajdonos telefonnal fotóz, az ilyen képek pedig **EXIF forgatási
+jelzéssel** érkeznek: a fájlban fekvő a kép, és csak a jelzés mondja
+meg, hogy állóra kell forgatni. A `sharp` ezt **alapból figyelmen kívül
+hagyja**, tehát a feldolgozott kép oldalra fordulva kerül ki.
+
+Ezért a képfeldolgozó script első lépése mindig ez legyen:
+
+```js
+const nyers = await sharp(src).rotate().jpeg({ quality: 97 }).toBuffer();
+```
+
+A `.rotate()` paraméter nélkül pont azt teszi, hogy az EXIF jelzést
+érvényesíti. Ha a képnek nincs ilyen jelzése, nem csinál semmit, tehát
+ártani nem tud.
+
+**Megtörtént eset, 2026-11-30:** a Golf 7 cikk két fotója (a programozó
+adapter és a készülék kijelzője) oldalra fordulva ment ki élesbe. A
+hiba csak a következő cikknél derült ki, amikor ugyanez megismétlődött.
+Javítva, de a kép ellenőrzése a beillesztés előtt ettől még kötelező.
+
 - **0 kB kliensoldali JavaScript.** Ezt a `strip-js.mjs` biztosítja a
   build végén. Ha valaha olyan funkció kell, ami tényleg JS-t igényel
   (például interaktív elem), az ezzel a lépéssel ütközik: ilyenkor előbb

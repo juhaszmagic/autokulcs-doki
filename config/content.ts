@@ -100,6 +100,178 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a fotókat a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • Audi A6, 2015-ös évjárat, keyless kulcs programozása
+   *   • biztonságos programozás, az autó hibakód nélkül zárta
+   *   • 25 perc alatt elkészült
+   *   • az ügyfél úgy vette az autót, hogy EGY kulcsot kapott, ezért
+   *     külön kérésre a másik, nála nem lévő kulcs törölve lett
+   *   • így most két kulcs van a járműben: a sajátja és az új
+   *   • a kulcsban lévő mechanikus szervizkulcs is kimarva
+   *   • minden tesztelve, mindkét kulcs működik
+   *
+   * ⚠️ A HARMADIK FOTÓ (műszerfal közeli) KIMARADT. Három
+   *    figyelmeztető lámpa világít rajta (kormányzár, légzsák, fék),
+   *    ami gyújtás ráadott, nem járó motor mellett megszokott, de a
+   *    cikk épp azt mondja, hogy az autó hibakód nélkül zárt. A kettő
+   *    együtt zavaró lenne az olvasónak. A „L3 2/2” kijelzésről pedig
+   *    nem tudjuk biztosan, mit jelent, ezért nem is állítunk róla
+   *    semmit. A tulajdonos jelezve lett: ha a kép mond valamit, amit
+   *    nem veszünk észre, visszatehető.
+   *
+   * ⚠️ FOTÓK: vágás, takarás és elmosás nélkül kerültek fel. Teljes
+   *    felbontáson ellenőrizve: alvázszám és rendszám nincs rajtuk.
+   *    A készülék képernyőjén a tulajdonos saját felhasználóneve és a
+   *    készülék sorszáma látszik, az az ő eszköze, nem ügyféladat.
+   */
+  {
+    slug: "audi-a6-keyless-potkulcs-regi-kulcs-torlese",
+    title: "Audi A6 keyless pótkulcs: a régi kulcsot is töröltük",
+    excerpt:
+      "Egy 2015-ös Audi A6 keyless pótkulcsa 25 perc alatt elkészült. A tulajdonos egy kulccsal vette az autót, ezért a járműből kikerült az a kulcs, ami nem nála van.",
+    category: "programozas",
+    date: "2026-11-30",
+    image: {
+      src: "/images/blog/audi-a6-keyless-potkulcs.jpg",
+      alt: "A 2015-ös Audi A6 két keyless kulcsa a kész munka után, a jármű utasterében",
+    },
+    metaTitle: "Audi A6 keyless pótkulcs, kulcstörlés Budapest",
+    metaDescription:
+      "Audi A6 keyless pótkulcs 25 perc alatt, a régi kulcs törlésével. Használt autót vett egyetlen kulccsal? Megmutatjuk, miért érdemes ezzel foglalkozni.",
+    readingMinutes: 5,
+    lead:
+      "Egy 2015-ös Audi A6-hoz készítettünk keyless pótkulcsot. A munka 25 " +
+      "perc alatt elkészült, az autó hibakód nélkül zárta a műveletet. A " +
+      "tulajdonos egy kulccsal vette meg az autót, ezért külön kérte azt is, " +
+      "hogy a járműből kerüljön ki az a kulcs, ami nem nála van. Most két " +
+      "kulcs működik az autóhoz: a sajátja és az új.",
+    sections: [
+      {
+        heading: "Használt autó, egyetlen kulccsal: a leggyakoribb eset",
+        paragraphs: [
+          "Nagyon sok használt autó egyetlen kulccsal cserél gazdát. Az " +
+            "eladó azt mondja, csak ez az egy van, a vevő pedig elfogadja, " +
+            "mert az autó indul és működik.",
+          "A kérdés viszont nem az, hogy hány kulcsot kapott, hanem hogy hány " +
+            "kulcs van betanítva a járműbe. Ha korábban volt egy másik is, az " +
+            "attól még nyitja és indítja az autót, akárhol is van ma.",
+          "Ez nem feltételezés senkiről. Egyszerűen arról van szó, hogy az új " +
+            "tulajdonos nem tudhatja, hol van az a kulcs és kinél. Egy " +
+            "autónál, ami az utcán parkol, ez nem jelentéktelen kérdés.",
+        ],
+      },
+      {
+        heading: "Ezért töröltük a régi kulcsot a járműből",
+        paragraphs: [
+          "Ennél az A6-nál a tulajdonos külön kérte, hogy ez rendeződjön. A " +
+            "jármű kulcsmemóriáját úgy állítottuk be, hogy csak az a két kulcs " +
+            "maradjon benne, ami nála van: a sajátja és az új, amit most " +
+            "készítettünk.",
+          "A korábbi kulcs ezzel kikerült az autóból. Attól kezdve az a kulcs " +
+            "nem indítja a járművet, hiába van meg valahol. Ez a munka " +
+            "legfontosabb része, még ha nem is ez a látványos.",
+          "Ha Ön is úgy vett autót, hogy egyetlen kulcsot kapott hozzá, akkor " +
+            "ez a lépés Önnek is ugyanennyire szól. A pótkulcs készítése amúgy " +
+            "is esedékes, ezt pedig ugyanazon az alkalmon el lehet intézni.",
+        ],
+        image: {
+          src: "/images/blog/audi-a6-keyless-ket-kulcs.jpg",
+          alt: "A tulajdonos saját kulcsa és az új Audi A6 keyless kulcs a kész munka után",
+        },
+      },
+      {
+        heading: "25 perc, hibakód nélkül",
+        paragraphs: [
+          "A teljes munka 25 perc alatt elkészült. Ide tartozik az új keyless " +
+            "kulcs betanítása, a régi kulcs kiléptetése a járműből és a " +
+            "kulcsban lévő mechanikus szervizkulcs kimarása is.",
+          "Az autó a művelet után hibakód nélkül zárt, tehát nem hagytunk a " +
+            "rendszerben semmit, amit egy későbbi szervizben magyarázni " +
+            "kellene. A végén mindkét kulcsot kipróbáltuk: nyit, zár, indít.",
+        ],
+      },
+      {
+        heading: "A kis szervizkulcs sem maradt ki",
+        paragraphs: [
+          "A keyless kulcsban van egy kis mechanikus kulcs is. Ez nyitja az " +
+            "ajtót akkor, ha a kulcs eleme lemerül, vagy ha a kulcs valamiért " +
+            "nem kommunikál a járművel.",
+          "Ha ez a pótkulcsba nem készül el, akkor a kulcs csak addig ér " +
+            "teljes értékű kulcsot, amíg minden rendben működik. Ennél az " +
+            "A6-nál ezért ezt is kimartuk.",
+        ],
+      },
+      {
+        heading: "Mit jelent a keyless kulcs?",
+        paragraphs: [
+          "A kulcs nélküli indítású autóknál nincs kulcs, amit el kell " +
+            "fordítani. Elég a kulcsot a zsebben tartani: az autó felismeri, " +
+            "nyit, az indítás pedig gombnyomásra megy.",
+          "Ez kényelmes, a pótkulcs viszont több munka, mint egy hagyományos " +
+            "kulcsnál, mert az új kulcsot a jármű rendszerébe is be kell " +
+            "tanítani. Ettől még kiszámítható feladat, ha van működő kulcs.",
+        ],
+      },
+      {
+        heading: "Audi pótkulcsra van szüksége?",
+        paragraphs: [
+          "Audihoz is készítünk pótkulcsot, a kulcs nélküli indítású " +
+            "modellekhez is. Ha használt autót vett és csak egy kulcsot " +
+            "kapott, kérdezze meg azt is, hogy a többi kulcs kiléptethető-e a " +
+            "járműből.",
+          "Mondja meg telefonon a pontos típust, az évjáratot és azt, hogy " +
+            "hány kulcsa van. Megmondjuk, mi a megoldás és mibe kerül, még a " +
+            "munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Használt autót vettem, egy kulcsot kaptam. Baj ez?",
+        a:
+          "Önmagában nem, de érdemes tudni, hogy a járműbe korábban betanított " +
+          "kulcsok attól még működnek, hogy Ön nem kapta meg őket. Ezek " +
+          "kiléptethetők a járműből, ezzel pedig a kérdés le is zárul.",
+      },
+      {
+        q: "Tényleg ki lehet törölni a korábbi kulcsot az autóból?",
+        a:
+          "Igen. A jármű kulcsmemóriáját úgy lehet beállítani, hogy csak az a " +
+          "kulcs maradjon benne, ami Önnél van. Ennél az Audi A6-nál is ez " +
+          "történt, a tulajdonos külön kérésére.",
+      },
+      {
+        q: "Honnan tudom, hány kulcs van betanítva az autómba?",
+        a:
+          "Ezt diagnosztikai eszközzel lehet megnézni. Ha bizonytalan, hívjon " +
+          "minket: megnézzük, majd ha kell, rendet teszünk a járműbe betanított " +
+          "kulcsok között.",
+      },
+      {
+        q: "Mennyi idő egy Audi keyless pótkulcs?",
+        a:
+          "Ennél a 2015-ös A6-nál a teljes munka 25 perc volt, a régi kulcs " +
+          "kiléptetésével és a szervizkulcs marásával együtt. A pontos időt a " +
+          "típus és az évjárat dönti el.",
+      },
+      {
+        q: "Mennyibe kerül egy Audi keyless pótkulcs?",
+        a:
+          "Az ár a típustól, az évjárattól és a kulcs fajtájától függ. Pontos " +
+          "árat telefonon, WhatsAppon vagy Viberen mondunk, még a munka " +
+          "megkezdése előtt.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-programozas",
+      "autokulcs-masolas",
+      "autokulcs-keszites",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
    * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • Volkswagen Golf 7, új kulcs programozása, biztonságosan
