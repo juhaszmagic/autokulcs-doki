@@ -475,6 +475,46 @@
     ],
     "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAkABABoJZwAAxXXf9KAAP7mQvHx0hDTypoZmpCyA80xSHwm3DtlePzUyt3+awgAAA=="
   },
+  "/images/blog/skoda-octavia-elveszett-kulcs.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABABoJQBOgBuuGtx/8AD9axSVByFElgGZtjhGdBeQmbxNuz1mnBBidFxim9Eql+CTDEWXzWxEOMgAAA=="
+  },
+  "/images/blog/skoda-octavia-ket-kulcs.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkABABoJZAC7ADw2IH7egAA/vFQHzjqsxu20WAwj94TG/qc6IjkcqFXBOj3ZyZQY7QwNJSaWCxzW5zjXJkgr1VPk437JDQAAA=="
+  },
+  "/images/blog/skoda-octavia-kulcs-adatiras.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkABABoJYwC7AC9WVerAAD7Ys9omWH/3PFaJzRtXzxxUt6ezzjSiP/G7EvgjtwfmT8d6gUVNb+e+mAjEe+kZnKdAAAA"
+  },
+  "/images/blog/skoda-octavia-kulcs-betanitas.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABABoJZAC7AD6k1pyGgAA/vLgQRSsNoLAQxEWqLFAM74Pz8zElMH9z3g/mdiRRoZf1mU7FHeabSQxnzXaqgrvmnq/9uUsAAAA"
+  },
   "/images/blog/toyota-auris-ket-kulcs-kesz.jpg": {
     "width": 1932,
     "height": 1087,
