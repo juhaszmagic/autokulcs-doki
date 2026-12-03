@@ -100,6 +100,196 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a négy fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • 2022-es Škoda Octavia, elveszett kulcs pótlása a HELYSZÍNEN
+   *   • egy óra alatt elkészült
+   *   • gyári kulcsot kapott, mert azt lehet megbízhatóan programozni
+   *     és abban benne van a kulcs nélküli nyitás is
+   *   • minden tökéletesen működik
+   *   • az elveszett (régi) kulcs törölve lett
+   *
+   * A fotókról leolvasható és felhasznált tények:
+   *   • a készülék menüje: „VW / Dismantle and read key to obtain data /
+   *     MQB49(5D) Key Dismantling and Reading”, tehát az adat a kulcs
+   *     paneljéről jött, kiszerelve, munkapadon
+   *   • „Writing data success.”, majd „Matching completed!”
+   *   • a készülék külön figyelmeztet, hogy a programozót ki kell venni
+   *     az autóból, mielőtt a kulcs nélküli funkciót tesztelik, mert
+   *     zavarhatja: ez a mondat bekerült a cikkbe, mert jól mutatja,
+   *     hogy a munka végén a tesztelés is a feladat része
+   *
+   * ⚠️ A tulajdonos „(UVB)” rövidítést írt a kulcs nélküli nyitásra.
+   *    Nem tudjuk biztosan, mire gondolt, ezért a cikk NEM használ
+   *    rövidítést: egyszerű magyar leírás szerepel helyette, egyetlen
+   *    helyen a KESSY névvel, ami a Volkswagen csoport saját elnevezése
+   *    erre a rendszerre.
+   *
+   * ⚠️ FOTÓK: vágás, takarás és elmosás nélkül kerültek fel. Teljes
+   *    felbontáson ellenőrizve: alvázszám és rendszám nincs rajtuk. A
+   *    készülék sorszáma a tulajdonos saját eszközéé.
+   */
+  {
+    slug: "skoda-octavia-elveszett-kulcs-potlasa",
+    title: "Škoda Octavia elveszett kulcs pótlása a helyszínen",
+    excerpt:
+      "Egy 2022-es Škoda Octavia elveszett kulcsát pótoltuk a helyszínen, egy óra alatt. Gyári kulcs készült, az elveszett kulcs pedig kikerült az autóból.",
+    category: "elveszett-kulcs",
+    date: "2026-12-03",
+    image: {
+      src: "/images/blog/skoda-octavia-elveszett-kulcs.jpg",
+      alt: "A 2022-es Škoda Octavia két kulcsa a kész munka után, az autó előtt",
+    },
+    metaTitle: "Škoda Octavia elveszett kulcs pótlása, Budapest",
+    metaDescription:
+      "Elveszett a Škoda Octavia kulcsa? Egy 2022-es Octaviánál a helyszínen, egy óra alatt készült gyári pótkulcs, az elveszett kulcs törlésével együtt.",
+    readingMinutes: 5,
+    lead:
+      "Egy 2022-es Škoda Octavia tulajdonosa elvesztette az autókulcsát. A " +
+      "pótlás a helyszínen, egy óra alatt elkészült. Gyári kulcsot kapott, " +
+      "amiben a kulcs nélküli nyitás is működik, az elveszett kulcs pedig " +
+      "kikerült a járműből. Ez utóbbi legalább olyan fontos, mint maga az " +
+      "új kulcs.",
+    sections: [
+      {
+        heading: "Az elveszett kulcsot nem elég pótolni, törölni is kell",
+        paragraphs: [
+          "A legtöbben csak annyit kérnek, hogy legyen új kulcs. Ez érthető, " +
+            "mert az autó addig használhatatlan. A munkának viszont van egy " +
+            "másik fele is, amiről kevesebb szó esik.",
+          "Az elveszett kulcs ugyanis addig működik, amíg benne van a jármű " +
+            "kulcsmemóriájában. Aki megtalálja, azzal ki tudja nyitni és el " +
+            "tudja indítani az autót, akkor is, ha Önnek közben már van új " +
+            "kulcsa.",
+          "Ezért ennél az Octaviánál az elveszett kulcs kikerült az autóból. " +
+            "Onnantól az a kulcs semmit nem ér, akárhol is van, akárki is " +
+            "találja meg.",
+        ],
+      },
+      {
+        heading: "Kulcs nélküli nyitásnál ez még fontosabb",
+        paragraphs: [
+          "Ennél az autónál a kulcsot nem is kell elővenni. Elég, ha a " +
+            "zsebében van: ahogy az autóhoz lép és megfogja a kilincset, a " +
+            "jármű kinyílik, az indítás pedig gombnyomásra megy. A " +
+            "Volkswagen csoport autóinál ezt a rendszert KESSY néven is " +
+            "emlegetik.",
+          "Ez kényelmes, de gondoljon bele, mit jelent ez egy elveszett " +
+            "kulcsnál. Aki megtalálja, annak elég a kocsi közelébe sétálnia, " +
+            "semmit nem kell tudnia hozzá, semmit nem kell előszednie.",
+          "Pont ezért nem szabad annyiban hagyni egy elveszett kulcsot. A " +
+            "pótlás és a törlés együtt ad megoldást, külön-külön egyik sem.",
+        ],
+        image: {
+          src: "/images/blog/skoda-octavia-ket-kulcs.jpg",
+          alt: "A Škoda Octavia két kulcsa a műszerfal előtt, a kész munka után",
+        },
+      },
+      {
+        heading: "Gyári kulcsot kapott, nem utángyártottat",
+        paragraphs: [
+          "Az ügyfél eredeti, gyári kulcsot kapott. Ennek két oka van. Az " +
+            "egyik, hogy a gyári kulcs programozása kiszámítható és " +
+            "megbízható, nem kell utólag meglepetésekre számítani.",
+          "A másik az, hogy a kulcs nélküli nyitás ebben működik rendesen. " +
+            "Ez az a funkció, amiért a tulajdonos annak idején fizetett. Egy " +
+            "pótkulccsal se szeretné elveszíteni.",
+        ],
+      },
+      {
+        heading: "Így zajlott a munka, a helyszínen",
+        paragraphs: [
+          "Az autót nem kellett sehova vinni, a munkát ott végeztük el, ahol " +
+            "a jármű állt. A szükséges adatot a kulcs paneljéről olvastuk ki: " +
+            "a panel kiszerelve, közvetlenül bekötve került a programozóra.",
+          "Ezután az adat bekerült az új, gyári kulcsba, majd következett a " +
+            "betanítás a jármű rendszerébe. A készülék mindkét lépést " +
+            "visszaigazolta.",
+          "A végén a programozó külön figyelmeztet, hogy ki kell venni az " +
+            "autóból, mielőtt a kulcs nélküli nyitást kipróbáljuk, mert a " +
+            "közelében lévő eszköz zavarhatja a mérést. Ez a tesztelés is a " +
+            "munka része: csak akkor adjuk át a kulcsot, ha nyit, zár, indít " +
+            "és a kulcs nélküli nyitás is működik.",
+        ],
+        image: {
+          src: "/images/blog/skoda-octavia-kulcs-adatiras.jpg",
+          alt: "A Škoda kulcs panelje a munkapadon, az adat írása közben",
+        },
+      },
+      {
+        heading: "Egy óra alatt kész, az autó a helyén maradt",
+        paragraphs: [
+          "A teljes munka egy óra alatt elkészült, a kiolvasástól a " +
+            "tesztelésig. Az autót nem kellett elvontatni, a tulajdonosnak " +
+            "nem kellett sehova mennie és várakoznia.",
+          "Ez az, amiért az ilyen munkát érdemes helyszíni szakemberre " +
+            "bízni: a jármű ott indul el, ahol áll.",
+        ],
+        image: {
+          src: "/images/blog/skoda-octavia-kulcs-betanitas.jpg",
+          alt: "A programozó visszaigazolja, hogy a Škoda Octavia betanulta az új kulcsot",
+        },
+      },
+      {
+        heading: "Elveszett a Škoda kulcsa?",
+        paragraphs: [
+          "Škodához is készítünk kulcsot, a kulcs nélküli nyitású " +
+            "modellekhez is, akkor is, ha a kulcs elveszett. Ha van még " +
+            "működő kulcsa, az a könnyebb eset, de ha egy sem maradt, az sem " +
+            "zsákutca.",
+          "Mondja meg telefonon a pontos típust, az évjáratot és azt, hogy " +
+            "hány kulcsa van. Megmondjuk, mi a megoldás és mibe kerül, még a " +
+            "munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Elveszett a kulcsom, elég egy újat csináltatni?",
+        a:
+          "Önmagában nem. Az elveszett kulcs addig működik, amíg benne van a " +
+          "jármű kulcsmemóriájában, tehát aki megtalálja, használni tudja. " +
+          "Ezért a pótlás mellett az elveszett kulcsot ki is kell léptetni " +
+          "az autóból.",
+      },
+      {
+        q: "El kell vinnem az autót a kulcspótláshoz?",
+        a:
+          "A legtöbb esetben nem. Ennél a Škoda Octaviánál is a helyszínen " +
+          "készült el a kulcs, az autó végig ott maradt, ahol állt.",
+      },
+      {
+        q: "Mennyi idő egy ilyen kulcspótlás?",
+        a:
+          "Ennél a 2022-es Octaviánál a teljes munka egy óra volt, a " +
+          "kiolvasástól a tesztelésig. A pontos időt a típus, az évjárat és " +
+          "az dönti el, hogy maradt-e működő kulcs.",
+      },
+      {
+        q: "Gyári vagy utángyártott kulcsot kapok?",
+        a:
+          "Ennél az Octaviánál eredeti, gyári kulcs készült. A gyári kulcs " +
+          "programozása megbízható, a kulcs nélküli nyitás pedig rendesen " +
+          "működik benne. Hogy az adott járműhöz mi a jó megoldás, azt a " +
+          "típus és az évjárat alapján mondjuk meg.",
+      },
+      {
+        q: "Mennyibe kerül egy Škoda Octavia kulcspótlás?",
+        a:
+          "Az ár a típustól, az évjárattól és attól függ, hogy maradt-e " +
+          "működő kulcs. Pontos árat telefonon, WhatsAppon vagy Viberen " +
+          "mondunk, még a munka megkezdése előtt.",
+      },
+    ],
+    relatedServices: [
+      "elveszett-autokulcs",
+      "autokulcs-keszites",
+      "autokulcs-programozas",
+      "autokulcs-masolas",
+    ],
+  },
+
+  /**
    * Az esetet és a fotókat a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • Audi A6, 2015-ös évjárat, keyless kulcs programozása
