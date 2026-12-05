@@ -555,6 +555,36 @@
     ],
     "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABABoJZQAAscnFy1bzgAA/tGWQvqwabwl3++Xi6GWQ2DvrBnYZ3kKByvK/b5mWDjNv7STiiJXGsRKpfAB6IZTYVAA"
   },
+  "/images/blog/toyota-corolla-kulcs-keszites.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkABABoJQApgAeJ+CliffQA/uo5V19lVb5C5Jqro0tNhXWhBwxXnYQPTTb6VJnp5JQqLM/U6sdQaP1ksMixPeGTv9k0GAAAAA=="
+  },
+  "/images/blog/toyota-corolla-potkulcs-eladaskor.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkABABoJYwAArO817fS44AA/tujNn5l1WN7bx5l8/mTN4mrCat4kR7oHRcwE/kiiFG//34rCg5yXl+c/XvXVICqMWQb/KCgAA=="
+  },
+  "/images/blog/toyota-corolla-tavriranyito-tanitas.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkABABoJYwC7AEQBxX/+AD+8T9Y32lF3VJOyE7wkq+rXDu7EjKqBvzzSfDKH7rwmz4YCIuwbx4QMn7/AOAA"
+  },
   "/images/blog/volkswagen-keyless-autokulcs-programozas.jpg": {
     "width": 1932,
     "height": 1087,

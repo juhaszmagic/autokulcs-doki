@@ -100,6 +100,189 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • 2019-es Toyota Corolla, pótkulcs készítés a HELYSZÍNEN
+   *   • a tulajdonos épp eladta az autót. Azt kérte, hogy a VEVŐ
+   *     SZEME LÁTTÁRA készüljön el az új kulcs a régi helyett
+   *   • az új kulcs 20 perc alatt elkészült
+   *   • a régi kulcs törölve lett
+   *   • friss, újabb autónál is megoldható, biztonságosan
+   *   • letesztelve átadva, a vevő két működő kulccsal vitte el az autót
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • a készülék kijelzőjén „COROLLA/Blade Key/2019-”, tehát
+   *     kihajtható, bicskakulcsos változat, nem kulcs nélküli indítású
+   *   • „Remote control learning / Learning succeeded.”
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy semmit ne takarjunk
+   *    ki. Így is van: vágás, takarás és elmosás nélkül kerültek fel.
+   *    (A programozó képernyőjén olvasható a jármű alvázszáma. A
+   *    tulajdonos ezt tudja, többször is kérte, hogy maradjon minden
+   *    érintetlenül, ezért nincs rajta takarás. Ha egyszer mégis kell,
+   *    a két készülékes képen van, a bal alsó sarokban.)
+   */
+  {
+    slug: "toyota-corolla-potkulcs-auto-eladasakor",
+    title: "Toyota Corolla pótkulcs az autó eladásakor, a vevő előtt",
+    excerpt:
+      "Egy 2019-es Toyota Corollához a helyszínen készült pótkulcs, a vevő szeme láttára, 20 perc alatt. A régi kulcs kikerült a járműből, a vevő két működő kulccsal hajtott el.",
+    category: "kulcsmasolas",
+    date: "2026-12-05",
+    image: {
+      src: "/images/blog/toyota-corolla-potkulcs-eladaskor.jpg",
+      alt: "A 2019-es Toyota Corolla két kulcsa a kész munka után, a jármű utasterében",
+    },
+    metaTitle: "Toyota Corolla pótkulcs az autó eladásakor",
+    metaDescription:
+      "Autót ad el vagy vesz? Egy 2019-es Toyota Corollánál a vevő előtt készült pótkulcs 20 perc alatt, a régi kulcs törlésével. Így lesz rendezett a kulcsok sorsa.",
+    readingMinutes: 5,
+    lead:
+      "Egy 2019-es Toyota Corollához készítettünk pótkulcsot ott, ahol az " +
+      "autó állt. A helyzet nem a megszokott volt: a tulajdonos épp eladta " +
+      "a kocsit, azt kérte, hogy az új kulcs a vevő szeme láttára " +
+      "készüljön el. Húsz perc alatt megvolt, a régi kulcs pedig kikerült " +
+      "a járműből. A vevő két működő kulccsal hajtott el.",
+    sections: [
+      {
+        heading: "Adásvételnél a kulcs is a megállapodás része",
+        paragraphs: [
+          "Az autó átadásánál mindenki a papírokra figyel. A kulcsok " +
+            "jellemzően annyiban merülnek ki, hogy az eladó átnyújt egyet és " +
+            "annyiban maradnak.",
+          "Pedig a vevő szempontjából ez nyitott kérdés marad: hány kulcs " +
+            "van betanítva a járműbe, hol vannak a többiek? Ezt kívülről " +
+            "nem lehet megmondani, az autó pedig nem köti az orrára.",
+          "Ennél a Corollánál a két fél ezt a kérdést együtt zárta le, még " +
+            "az átadás előtt. Szerintünk ez a legjobb, ami egy adásvételnél " +
+            "a kulcsokkal történhet.",
+        ],
+      },
+      {
+        heading: "Mit nyer ezzel a vevő?",
+        paragraphs: [
+          "Egyrészt két működő kulcsot kap egy helyett, tehát nem neki kell " +
+            "majd pótkulccsal foglalkoznia az első hónapokban.",
+          "Másrészt, ami még fontosabb, a régi kulcs kikerült a járműből. " +
+            "Onnantól az a kulcs nem indítja az autót, akárhol is van, " +
+            "akárkinél is maradt. Ez az a bizonyosság, amit egy adásvételnél " +
+            "amúgy nem lehet megszerezni.",
+          "A végén minden kulcsot kipróbáltunk a vevő előtt, tehát nem egy " +
+            "ígéretet kapott, hanem látta működni mindkettőt.",
+        ],
+        image: {
+          src: "/images/blog/toyota-corolla-tavriranyito-tanitas.jpg",
+          alt: "A készülék visszaigazolja, hogy a Toyota Corolla betanulta az új kulcs távirányítóját",
+        },
+      },
+      {
+        heading: "Mit nyer vele az eladó?",
+        paragraphs: [
+          "Bizalmat, méghozzá a legjobb pillanatban. Az adásvétel az a " +
+            "helyzet, ahol két idegen ember néhány óra alatt dönt egy nagy " +
+            "összegről. Minden gesztus számít, ami azt mutatja, hogy az " +
+            "eladónak nincs rejtegetnivalója.",
+          "Ez a gesztus ráadásul nem szöveg, hanem látható tett: a vevő " +
+            "végignézi, ahogy az új kulcs elkészül és ahogy a régi kikerül " +
+            "az autóból.",
+          "Praktikus haszna is van. Így nem marad nyitott kérdés, amin a " +
+            "vevő utólag akadhat fenn. Az eladót sem keresi majd két hét " +
+            "múlva egy kulcsügy miatt.",
+        ],
+      },
+      {
+        heading: "Húsz perc, a helyszínen",
+        paragraphs: [
+          "Az autót nem kellett elvinni sehova. A munka ott zajlott, ahol a " +
+            "jármű állt, a két fél pedig végig ott volt mellette.",
+          "A készülékkel azonosítottuk a járművet, elkészült az új kulcs, " +
+            "majd következett a betanítás a jármű rendszerébe. Ezt követte a " +
+            "régi kulcs kiléptetése, végül a tesztelés: nyit, zár, indít, " +
+            "mindkét kulccsal.",
+          "A teljes munka húsz percet vett igénybe. Ennyi idő alatt rendezve " +
+            "lett egy olyan kérdés, ami később komoly bosszúságot okozhatott " +
+            "volna.",
+        ],
+        image: {
+          src: "/images/blog/toyota-corolla-kulcs-keszites.jpg",
+          alt: "Autókulcs készítés a Toyota Corolla utasterében, a helyszínen",
+        },
+      },
+      {
+        heading: "Újabb autónál sem akadály",
+        paragraphs: [
+          "Sokan azt gondolják, hogy egy pár éves autóhoz csak a " +
+            "márkakereskedés tud kulcsot adni. Ez nem így van.",
+          "Az újabb járműveknél tényleg összetettebb a feladat, mint " +
+            "régen, de megfelelő eszközzel és gyakorlattal biztonságosan " +
+            "elvégezhető. Ennél a 2019-es Corollánál is ez történt, a " +
+            "helyszínen, húsz perc alatt.",
+          "Hogy az adott autónál mi a megoldás, azt a típus és az évjárat " +
+            "dönti el. Ezért kérdezzük meg ezeket telefonon, még mielőtt " +
+            "elindulnánk.",
+        ],
+      },
+      {
+        heading: "Autót ad el vagy vesz? Érdemes a kulcsokat is rendezni",
+        paragraphs: [
+          "Ha eladja az autóját, a kulcsok rendbetétele olcsó módja annak, " +
+            "hogy a vevő bizalmát megnyerje. Ha vásárol, akkor Önnek áll " +
+            "érdekében, hogy ez megtörténjen, mielőtt elhajt a kocsival.",
+          "Mondja meg telefonon a pontos típust, az évjáratot és azt, hogy " +
+            "hány kulcs van. Megmondjuk, mi a megoldás és mibe kerül, még a " +
+            "munka megkezdése előtt. Ha kell, kimegyünk oda, ahol az átadás " +
+            "zajlik.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Eladom az autómat, mire figyeljek a kulcsoknál?",
+        a:
+          "Arra, hogy a vevő tudja, hány kulcs van betanítva a járműbe. Ha " +
+          "valamelyik kulcs nincs meg, azt érdemes kiléptetni az autóból, " +
+          "lehetőleg még az átadás előtt. Ez a vevőnek biztonság, Önnek " +
+          "pedig bizalmat épít.",
+      },
+      {
+        q: "Vevőként mit kérjek az eladótól?",
+        a:
+          "Kérdezze meg, hány kulcs tartozik az autóhoz és mindegyik megvan-e. " +
+          "Ha nem, érdemes még az átadás előtt pótkulcsot készíttetni és a " +
+          "hiányzó kulcsot kiléptetni. Ennél a Corollánál pont ez történt, a " +
+          "vevő szeme láttára.",
+      },
+      {
+        q: "Tényleg ki lehet léptetni a régi kulcsot az autóból?",
+        a:
+          "Igen. A jármű kulcsmemóriája úgy állítható be, hogy csak azok a " +
+          "kulcsok maradjanak benne, amik ténylegesen megvannak. A többi " +
+          "onnantól nem indítja az autót.",
+      },
+      {
+        q: "Mennyi idő egy ilyen pótkulcs készítés?",
+        a:
+          "Ennél a 2019-es Toyota Corollánál a teljes munka húsz perc volt, a " +
+          "tesztelést is beleértve. A pontos időt a típus és az évjárat " +
+          "dönti el.",
+      },
+      {
+        q: "Újabb autóhoz is tudnak kulcsot készíteni?",
+        a:
+          "Igen. Az újabb járműveknél összetettebb a feladat, de megfelelő " +
+          "eszközzel és gyakorlattal biztonságosan elvégezhető. Mondja meg a " +
+          "típust és az évjáratot, mi pedig megmondjuk, mi a megoldás.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-masolas",
+      "autokulcs-programozas",
+      "autokulcs-keszites",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
    * Az esetet és a négy fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2022-es Škoda Octavia, elveszett kulcs pótlása a HELYSZÍNEN
