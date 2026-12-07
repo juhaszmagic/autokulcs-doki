@@ -295,6 +295,26 @@
     ],
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAkABABoJZQAAwBd4TmsykAA/vNEI+Pv5YdXJYRSwejRv0Unu6DqrIxYB4X6Jqnd/hH0b2oYY9AYuY+CigAA"
   },
+  "/images/blog/mercedes-w210-infras-kulcsok.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAkABABoJZgCdG1/tv8DdAt19qgA/tD66fQaFlDGT9HBDyyx2Ob+inIl8CMBWE/D6ynGruhdL7qpNRcV3pJVgqNephaufe0ne7trJmkT9z6A8UAAAA=="
+  },
+  "/images/blog/mercedes-w210-potkulcs.jpg": {
+    "width": 1932,
+    "height": 1087,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABABoJZwAArI8bmxgAAD+7MPMqYI+XbLYmQnY+LtLutDgS0NNzOfW1kd1yelGaUu1isnN/Vho2jxXGJQPAAA="
+  },
   "/images/blog/nissan-cabstar-elveszett-kulcs.jpg": {
     "width": 1932,
     "height": 1087,
