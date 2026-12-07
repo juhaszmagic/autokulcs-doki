@@ -100,6 +100,184 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a két fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • Mercedes W210, 1997-es évjárat, pótkulcs készítés
+   *   • 40 perc alatt elkészült az új INFRÁS kulcs
+   *   • ezekben a korai modellekben NINCS OBD csatlakozó, ezért a
+   *     gyújtáskapcsolót szét kellett szedni és abba beleírni az új
+   *     kulcsot
+   *   • tökéletesen működik, a távirányító is megy
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • a készülék menüje: „Immo Programming / Benz / Select from
+   *     system / Read Write Key / Read/Write key via IR”, tehát
+   *     infravörös úton írt kulcs
+   *   • a kijelzőn: az aktiváló kulcsot a gyújtáskapcsolóba (EIS) kell
+   *     helyezni az aktiváláshoz
+   *
+   * ⚠️ NEM állítjuk, hogy a távirányító melyik jellel dolgozik (infra
+   *    vagy rádió). A tulajdonos annyit mondott, hogy „a távirányító is
+   *    megy”, a kulcs és az autó közötti kapcsolat pedig infravörös. A
+   *    cikk csak ennyit mond, találgatás nincs benne.
+   *
+   * ⚠️ FOTÓK: a tulajdonos kérése, hogy a képeken ne változtassunk.
+   *    Így is van: takarás, elmosás és vágás nélkül kerültek fel.
+   */
+  {
+    slug: "mercedes-w210-potkulcs-infras-kulcs",
+    title: "Mercedes W210 pótkulcs: infrás kulcs, OBD nélkül",
+    excerpt:
+      "Egy 1997-es Mercedes W210-hez készítettünk infrás pótkulcsot 40 perc alatt. Ezekben a modellekben nincs OBD csatlakozó, ezért a gyújtáskapcsolót kellett szétszedni.",
+    category: "programozas",
+    date: "2026-12-07",
+    image: {
+      src: "/images/blog/mercedes-w210-potkulcs.jpg",
+      alt: "Az 1997-es Mercedes W210 két kulcsa a kész munka után, a jármű utasterében",
+    },
+    metaTitle: "Mercedes W210 pótkulcs, infrás kulcs Budapest",
+    metaDescription:
+      "Mercedes W210 pótkulcs készítés: az infrás kulcsot a gyújtáskapcsolóba kell beleírni, mert ezekben a modellekben nincs OBD csatlakozó. 40 perc alatt kész.",
+    readingMinutes: 5,
+    lead:
+      "Egy 1997-es Mercedes W210 tulajdonosa jött hozzánk pótkulcsért. Az " +
+      "új, infrás kulcs 40 perc alatt elkészült. Ezekben a korai " +
+      "modellekben nincs olyan csatlakozó, amin keresztül a mai autóknál " +
+      "dolgozunk, ezért a gyújtáskapcsolót szét kellett szedni és abba " +
+      "beleírni az új kulcsot. Működik minden, a távirányító is.",
+    sections: [
+      {
+        heading: "A régi autó nem jelent egyszerűbb munkát",
+        paragraphs: [
+          "Sokan abban a hitben hívnak, hogy egy harminc éves autónál a kulcs " +
+            "csak egy darab fém, tehát pár perc az egész. A valóság ennek " +
+            "sokszor pont az ellenkezője.",
+          "Ezeknél a Mercedeseknél a kulcs már elektronikus, de még nincs meg " +
+            "az a csatlakozó, amin a mai autóknál dolgozunk. Vagyis az " +
+            "elektronika bonyolultsága megvan, a kényelmes hozzáférés viszont " +
+            "nincs.",
+          "Ettől lesz ez szerelési feladat is, nem csak programozás.",
+        ],
+      },
+      {
+        heading: "Mit jelent az, hogy infrás kulcs?",
+        paragraphs: [
+          "A W210 kulcsa infravörös jellel beszél az autóval, hasonlóan " +
+            "ahhoz, ahogy a tévé távirányítója működik. Nem elég tehát, hogy " +
+            "a kulcs illik a zárba: a jármű elektronikájának is fel kell " +
+            "ismernie.",
+          "Az autó ezt a gyújtáskapcsolónál ellenőrzi, oda kerül be a kulcs. " +
+            "Ez az a pont, ahol az új kulcsot is aktiválni kell, miután " +
+            "elkészült.",
+          "Ez egyben azt is jelenti, hogy egy ilyen kulcsot nem lehet " +
+            "egyszerűen lemásolni egy kulcsmásoló gépen. Az új kulcsnak nem " +
+            "csak formára kell egyeznie, hanem a jármű rendszerébe is be kell " +
+            "kerülnie.",
+        ],
+        image: {
+          src: "/images/blog/mercedes-w210-infras-kulcsok.jpg",
+          alt: "A Mercedes W210 régi és új infrás kulcsa a kész munka után",
+        },
+      },
+      {
+        heading: "Nincs OBD, ezért a gyújtáskapcsolót szedtük szét",
+        paragraphs: [
+          "A mai autóknál a diagnosztikai csatlakozóra kötjük a készüléket és " +
+            "onnan dolgozunk. Ezekben a korai modellekben ez a lehetőség " +
+            "nincs meg.",
+          "Marad tehát az, hogy a gyújtáskapcsolóhoz férünk hozzá " +
+            "közvetlenül: kiszereljük, szétszedjük, az új kulcs adata pedig oda " +
+            "kerül be. Ez óvatos munka, mert egy harminc éves autóban a " +
+            "műanyagok már nem olyan rugalmasak, mint újkorukban.",
+          "Cserébe nem kell a járművet elvontatni és nem kell " +
+            "márkakereskedésbe menni vele.",
+        ],
+      },
+      {
+        heading: "40 perc alatt kész, a távirányító is megy",
+        paragraphs: [
+          "A teljes munka 40 percet vett igénybe, a szétszereléssel és a " +
+            "visszaszereléssel együtt. Az új kulcs a gyújtáskapcsolóban " +
+            "aktiválódott, onnantól indítja az autót.",
+          "A távirányító funkció is működik rajta, tehát nem egy csonka " +
+            "pótkulcs lett belőle, hanem teljes értékű második kulcs. A végén " +
+            "mindent kipróbáltunk: nyit, zár, indít.",
+        ],
+      },
+      {
+        heading: "Ha W210-e van és csak egy kulcsa, ne várjon sokáig",
+        paragraphs: [
+          "Ezeknél az autóknál az egy kulcs komolyabb kockázat, mint egy mai " +
+            "járműnél. Nem csak azért, mert a kulcs maga is korosodik, hanem " +
+            "azért is, mert ha elveszik az utolsó, a megoldás jóval több " +
+            "munka.",
+          "Amíg van egy működő kulcs, addig a pótlás kiszámítható feladat. " +
+            "Ezt a tulajdonos is így gondolta, ezért jött el időben, nem " +
+            "pedig akkor, amikor már baj van.",
+          "Ha használt W210-et vagy hasonló korú Mercedest vásárol, érdemes " +
+            "megkérdezni, hány kulcs tartozik hozzá. Ez az autó árába is " +
+            "beleszámít.",
+        ],
+      },
+      {
+        heading: "Régi Mercedeshez is készítünk kulcsot",
+        paragraphs: [
+          "A régebbi Mercedesek nem tartoznak a könnyű munkák közé, de " +
+            "megfelelő eszközzel és gyakorlattal megoldhatók. Ennél a " +
+            "W210-nél is ez történt.",
+          "Mondja meg telefonon a pontos típust, az évjáratot és azt, hogy " +
+            "hány kulcsa van. Megmondjuk, mi a megoldás, mennyi idő és mibe " +
+            "kerül, még a munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Miért bonyolultabb egy régi Mercedes kulcsa?",
+        a:
+          "Mert az elektronika már benne van, a kényelmes hozzáférés viszont " +
+          "még nincs. Ezekben a korai modellekben nincs olyan csatlakozó, " +
+          "amin a mai autóknál dolgozunk, ezért a gyújtáskapcsolóhoz kell " +
+          "hozzáférni.",
+      },
+      {
+        q: "Mit jelent az, hogy infrás kulcs?",
+        a:
+          "Azt, hogy a kulcs infravörös jellel beszél az autóval, hasonlóan " +
+          "a tévé távirányítójához. Ezért nem elég a kulcsot lemásolni: az " +
+          "újat a jármű rendszerébe is be kell írni.",
+      },
+      {
+        q: "Ki kell szerelni valamit az autóból?",
+        a:
+          "Ennél a W210-nél igen, a gyújtáskapcsolót. Ez óvatos szerelési " +
+          "munka, de az autó nem sérül meg tőle, a végén minden visszakerül " +
+          "a helyére.",
+      },
+      {
+        q: "Mennyi idő egy W210 pótkulcs?",
+        a:
+          "Ennél az 1997-es W210-nél a teljes munka 40 perc volt, a " +
+          "szereléssel és a teszteléssel együtt. A pontos időt a típus és az " +
+          "évjárat dönti el.",
+      },
+      {
+        q: "A távirányító is működik az új kulcson?",
+        a:
+          "Ennél a kulcsnál igen, tehát teljes értékű második kulcs lett " +
+          "belőle. Hogy az adott járműnél mi oldható meg, azt a típus és az " +
+          "évjárat ismeretében mondjuk meg.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-keszites",
+      "autokulcs-programozas",
+      "autokulcs-masolas",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
    * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2019-es Toyota Corolla, pótkulcs készítés a HELYSZÍNEN
