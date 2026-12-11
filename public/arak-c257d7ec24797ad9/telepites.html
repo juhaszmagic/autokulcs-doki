@@ -140,9 +140,13 @@
     <div class="tartalom">
       <header class="fo">
         <h1>Árkereső, tudnivalók</h1>
-        <p class="lead">
+        <p class="lead" data-mod="szerk">
           Az alkalmazás be van állítva és működik. Ez az oldal arra van, hogy
           utána is tudja, mi hogyan működik, és mit tegyen, ha valami elakad.
+        </p>
+        <p class="lead" data-mod="nezo">
+          Ez a telefon megtekintésre van beállítva: az árakat látja, de
+          átírni nem tud semmit. Ez az oldal röviden leírja a használatát.
         </p>
         <a class="vissza" href="./">‹ Vissza az alkalmazáshoz</a>
       </header>
@@ -150,21 +154,27 @@
       <section>
         <h2><span class="szam">1</span> Mi hol van</h2>
         <p>
-          Az árak egy közös adatbázisban vannak (a neve Supabase). Mindkét
-          telefon ugyanazt az adatbázist használja, jelszó nélkül: a hosszú,
-          kitalálhatatlan link maga a kulcs.
+          Az árak egy közös adatbázisban vannak. Mindkét telefon ugyanazt az
+          adatbázist használja, jelszó nélkül: a hosszú, kitalálhatatlan link
+          maga a kulcs.
         </p>
-        <ul>
+        <ul data-mod="szerk">
           <li>Amit Ön átír, azt a kollégája a következő megnyitáskor látja.</li>
           <li>Amit ő ír át, azt Ön látja ugyanígy.</li>
           <li>Térerő nélkül is elindul, ilyenkor a legutóbb letöltött árakat
             mutatja és a szerkesztés ki van kapcsolva.</li>
         </ul>
+        <ul data-mod="nezo">
+          <li>Mindig a legfrissebb árak jelennek meg, amiket Marcell vezet.</li>
+          <li>Megnyitáskor frissül, tehát ha közben változott egy ár, azt
+            legközelebb már az újat látja.</li>
+          <li>Térerő nélkül is elindul, ilyenkor a legutóbb letöltött árakat
+            mutatja.</li>
+        </ul>
         <div class="figyelem">
           <p>
-            A linket csak Önök ketten kapták meg. Aki megkapja, az látja és át
-            is tudja írni az árakat, ezért ne tegye ki közösségi oldalra és ne
-            küldje tovább.
+            A linket csak ketten kapták meg. Aki megkapja, az látja az árakat,
+            ezért ne kerüljön közösségi oldalra és ne menjen tovább senkinek.
           </p>
         </div>
       </section>
@@ -172,9 +182,11 @@
       <section>
         <h2><span class="szam">2</span> Új telefonra feltenni</h2>
         <ol>
-          <li>Nyissa meg <strong>Safariban</strong> a beállító linket. Azt a
-            Beállítások képernyőn a <strong>Beállító link a kollégának</strong>
-            gombbal bármikor újra ki tudja másolni.</li>
+          <li data-mod="szerk">Nyissa meg <strong>Safariban</strong> a beállító
+            linket. Azt a Beállítások képernyőn a <strong>Link a saját másik
+            telefonomra</strong> gombbal bármikor újra ki tudja másolni.</li>
+          <li data-mod="nezo">Nyissa meg <strong>Safariban</strong> azt a
+            linket, amit Marcelltől kapott. Ha elveszett, kérje el újra.</li>
           <li>Alul a <strong>megosztás</strong> ikon, az a felfelé mutató nyíl
             a négyzetben.</li>
           <li><strong>Főképernyőhöz adás</strong>, majd jobbra fent
@@ -185,27 +197,22 @@
             Az iPhone külön kezeli a Safarit és a főképernyőre tett
             alkalmazást. Ha a főképernyős ikonnál a Beállítások, Állapot
             résznél mégis az áll, hogy <em>bemutató</em>, akkor ott egyszer
-            nyissa meg a beállító linket is, vagy a Közös adatbázis résznél
-            illessze be a projekt címét és a kulcsot.
+            nyissa meg a kapott linket is.
           </p>
         </div>
       </section>
 
       <section>
-        <h2><span class="szam">3</span> Szerkesztés</h2>
+        <h2><span class="szam">3</span> Keresés</h2>
         <ul>
-          <li><strong>Ár átírása:</strong> koppintson a számra, az egész
-            kijelölődik, írja be az újat. Magától mentődik.</li>
-          <li><strong>Alapárak:</strong> a fogaskerék alatt. Ezek jelennek meg
-            mindenhol, ahol az autóhoz nincs külön ár. Ha egy autónál beír
-            sajátot, ott az lesz érvényes.</li>
-          <li><strong>Ellenőrizve:</strong> koppintson a narancssárga
-            <em>ellenőrizendő</em> címkére, és zöldre vált.</li>
-          <li><strong>Megjegyzés:</strong> a kártya alján a
-            <em>+ Megjegyzés</em> gombbal.</li>
+          <li>Írja be az autót, akár évjárattal: <em>golf 2015</em>,
+            <em>astra k</em>, <em>bmw f10</em>.</li>
+          <li>Ha nem ír be semmit, a márkák listájából is lehet válogatni.</li>
+          <li><strong>Add Key:</strong> pótkulcs a meglévő mellé.
+            <strong>AKL:</strong> ha az összes kulcs elveszett.</li>
         </ul>
         <div class="figyelem">
-          <p>
+          <p data-mod="szerk">
             <strong>A kulcstípusok ellenőrizendő állapotban vannak.</strong>
             Az alkalmazás évjárat alapján javasolja, hogy egy autóhoz milyen
             kulcs tartozik. Ez csak javaslat: nincs olyan megbízható forrás,
@@ -213,11 +220,41 @@
             Amikor egy autóval dolgozik és látja, mi a valóság, koppintson a
             címkére. Így a saját munkájából épül fel egy megbízható lista.
           </p>
+          <p data-mod="nezo">
+            <strong>A narancssárga ELLENŐRIZENDŐ felirat azt jelenti</strong>,
+            hogy az a kulcstípus még nincs megerősítve: nem biztos, hogy pont
+            olyan kulcs van abban az autóban. Ilyenkor érdemes rákérdezni az
+            ügyfélnél, vagy szólni Marcellnek.
+          </p>
         </div>
       </section>
 
-      <section>
-        <h2><span class="szam">4</span> Mentés, kiírás</h2>
+      <section data-mod="szerk">
+        <h2><span class="szam">4</span> Szerkesztés</h2>
+        <ul>
+          <li><strong>Ár átírása:</strong> koppintson a számra, az egész
+            kijelölődik, írja be az újat. Magától mentődik, alul felvillan,
+            hogy <em>Mentve</em>.</li>
+          <li><strong>Alapárak:</strong> a fogaskerék alatt. Ezek jelennek meg
+            mindenhol, ahol az autóhoz nincs külön ár.</li>
+          <li><strong>Ellenőrizve:</strong> koppintson a narancssárga
+            <em>ellenőrizendő</em> címkére, és zöldre vált.</li>
+          <li><strong>Megjegyzés:</strong> a kártya alján a
+            <em>+ Megjegyzés</em> gombbal.</li>
+        </ul>
+      </section>
+
+      <section data-mod="nezo">
+        <h2><span class="szam">4</span> Átírni nem kell semmit</h2>
+        <p>
+          Ezen a telefonon nincsenek beírómezők, tehát véletlenül sem tud
+          elállítani egy árat. Az árakat és a megjegyzéseket Marcell vezeti.
+          Ha valami nem stimmel vagy hiányzik, szóljon neki.
+        </p>
+      </section>
+
+      <section data-mod="szerk">
+        <h2><span class="szam">5</span> Mentés, kiírás</h2>
         <ul>
           <li><strong>Biztonsági mentés:</strong> egy fájlba kiírja az összes
             adatot. Érdemes időnként elkészíteni és elküldeni magának
@@ -230,49 +267,61 @@
       </section>
 
       <section>
-        <h2><span class="szam">5</span> Ha nem jönnek be az árak</h2>
+        <h2><span class="szam" data-mod="szerk">6</span><span class="szam" data-mod="nezo">5</span> Ha nem jönnek be az árak</h2>
         <p>
           Ilyenkor az alkalmazás kiírja, hogy nem érte el a közös adatbázist,
           és ad egy <strong>Újrapróbálom</strong> gombot. Két oka lehet:
         </p>
         <ol>
-          <li><strong>Nincs térerő.</strong> Ez a gyakoribb. Egy helyben
-            állva, jobb térerőnél próbálja újra.</li>
-          <li><strong>Alszik az adatbázis.</strong> Az ingyenes csomagban a
-            Supabase alvó állapotba teheti a projektet, ha egy hétig senki nem
-            nyitja meg. Lépjen be a supabase.com oldalon, és a projektnél egy
-            gombbal vissza lehet indítani. Ha hetente használják, ez fel sem
-            merül.</li>
+          <li><strong>Nincs térerő.</strong> Ez a gyakoribb. Jobb térerőnél
+            próbálja újra.</li>
+          <li data-mod="szerk"><strong>Alszik az adatbázis.</strong> Az
+            ingyenes csomagban a Supabase alvó állapotba teheti a projektet,
+            ha egy hétig senki nem nyitja meg. Lépjen be a supabase.com
+            oldalon, és a projektnél egy gombbal vissza lehet indítani.</li>
+          <li data-mod="nezo"><strong>Alszik az adatbázis.</strong> Ez akkor
+            fordulhat elő, ha hetekig senki nem nyitotta meg. Ilyenkor szóljon
+            Marcellnek, egy gombbal vissza tudja indítani.</li>
         </ol>
         <p>
           Addig is, amit korábban letöltött, azt látja: a keresés és az árak
-          működnek, csak szerkeszteni nem lehet.
+          működnek.
         </p>
       </section>
 
       <footer>
-        <p>
+        <p data-mod="szerk">
           Ha bármelyik lépésnél elakad, írja meg, melyik számnál, és mi
           látszik a képernyőn.
+        </p>
+        <p data-mod="nezo">
+          Ha valami nem világos vagy hibásnak tűnik, szóljon Marcellnek.
         </p>
         <p><a href="./">‹ Vissza az alkalmazáshoz</a></p>
       </footer>
     </div>
 
     <script>
-      /* Másoló gomb. Ha a böngésző nem engedi, a szöveg kijelölhető kézzel. */
-      document.addEventListener("click", async (e) => {
-        const gomb = e.target.closest("[data-masol]");
-        if (!gomb) return;
-        const szoveg = document.getElementById(gomb.dataset.masol)?.textContent ?? "";
+      /**
+       * Az útmutatót ugyanarról a címről nyitja meg a tulajdonos és a
+       * kollégája is, csak nekik nem ugyanaz a dolguk vele. A telefonon
+       * tárolt beállításból derül ki, melyikről van szó: a csak nézős
+       * linkkel beállított telefonon a szerkesztésről szóló részek
+       * kimaradnak, hiszen ott nincs is mit szerkeszteni.
+       */
+      (function () {
+        let nezo = false;
         try {
-          await navigator.clipboard.writeText(szoveg);
-          gomb.textContent = "Kimásolva";
+          const adat = JSON.parse(localStorage.getItem("autokulcsdoki.kapcsolat.v1"));
+          nezo = adat?.nezo === true;
         } catch {
-          gomb.textContent = "Nem sikerült, jelölje ki kézzel";
+          nezo = false;
         }
-        setTimeout(() => (gomb.textContent = "Szöveg másolása"), 2500);
-      });
+        const kihagy = nezo ? "szerk" : "nezo";
+        for (const elem of document.querySelectorAll(`[data-mod="${kihagy}"]`)) {
+          elem.remove();
+        }
+      })();
     </script>
   </body>
 </html>
