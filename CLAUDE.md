@@ -193,6 +193,14 @@ Amire figyelni kell:
   mind `ellenorizendo` állapotban. Ez szándékos: ellenőrizhető forrás
   nincs, kitalálni pedig tilos. Az alkalmazásban a tulajdonos egy
   koppintással teszi ellenőrzötté, amit a saját munkájából tud.
+- **Hiányzó adat az adatbázisban?** A Beállítások képernyőn a **Hiányzó
+  adatok pótlása** gomb összeveti a beépített autólistát az adatbázissal
+  és csak a hiányzókat szúrja be, semmit nem ír felül. Megtörtént eset,
+  2026-12-11: az első feltöltéskor a kulcssorok 1000-es adagokban mentek
+  fel, és a második adag elveszett, ezért a Peugeot 208-tól a lista
+  végéig (a Renault is) ár nélkül maradt minden autó. Azóta 250-es
+  adagok mennek, hiba esetén egy újrapróbálással, és a hiba kiírva
+  jelenik meg a felületen.
 - **`js/supabase.js` gépi úton készült fájl**, a Supabase könyvtár egy
   fájlba fordítva. Kézzel ne szerkessze, a fejlécében ott az
   újrakészítés parancsa. Azért van helyben, hogy térerő nélkül is

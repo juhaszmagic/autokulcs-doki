@@ -320,107 +320,160 @@ export async function alapArMentes(tipus, mezo, ertek) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Autóadatbázis feltöltése az online adatbázisba                     */
+/*  Autóadatbázis feltöltése és pótlása                                */
 /* ------------------------------------------------------------------ */
 
 /**
- * Egyszeri művelet: a beépített autólistát feltölti a Supabase-be.
- * Csak akkor fut le, ha az adatbázis még üres, tehát véletlenül sem
- * írja felül a tulajdonos saját, kézzel javított adatait.
+ * Beszúrás kisebb adagokban, egy újrapróbálással.
+ *
+ * ⚠️ Megtörtént eset, 2026-12-11: az első feltöltéskor a kulcssorok
+ *    1000-es adagokban mentek fel, és a második adag elveszett. A
+ *    Peugeot 208-tól a lista végéig (a Renault is) ár nélkül maradt
+ *    minden autó. Azóta kisebb adagok mennek, hiba esetén újra
+ *    próbáljuk, és ha úgy sem megy, szólunk a felületen.
+ */
+async function kotegeltBeszuras(c, tabla, sorok, oszlopok, halad, szoveg) {
+  const MERET = 250;
+  const eredmeny = [];
+
+  for (let i = 0; i < sorok.length; i += MERET) {
+    const resz = sorok.slice(i, i + MERET);
+    let valasz = await c.from(tabla).insert(resz).select(oszlopok);
+    if (valasz.error) valasz = await c.from(tabla).insert(resz).select(oszlopok);
+    if (valasz.error) throw new Error(`${szoveg}: ${valasz.error.message}`);
+    eredmeny.push(...(valasz.data ?? []));
+    halad(`${szoveg} ${Math.min(i + MERET, sorok.length)} / ${sorok.length}`);
+  }
+
+  return eredmeny;
+}
+
+/**
+ * Összeveti a beépített autólistát a közös adatbázissal, és CSAK a
+ * hiányzókat szúrja be. Semmit nem ír felül és nem töröl, tehát a
+ * tulajdonos saját árait, megjegyzéseit és ellenőrzött jelöléseit nem
+ * bántja. Üres adatbázison ugyanez a művelet a teljes feltöltés.
  *
  * @param {(szoveg: string) => void} halad  visszajelzés a felületnek
  */
-export async function feltoltes(halad) {
+export async function potlas(halad) {
   if (allapot.mod !== "online") {
-    return { ok: false, uzenet: "Ehhez előbb be kell állítani az online adatbázist." };
+    return { ok: false, uzenet: "Ehhez előbb be kell kapcsolni a közös adatbázist." };
   }
   if (allapot.szerep !== "admin") {
-    return { ok: false, uzenet: "Ehhez adminisztrátori belépés kell." };
+    return { ok: false, uzenet: "Ehhez szerkesztői link kell." };
   }
 
   const c = await kliens();
-  const { count } = await c.from("markak").select("id", { count: "exact", head: true });
-  if (count > 0) {
-    return {
-      ok: false,
-      uzenet: `Az adatbázisban már van ${count} márka. A feltöltés csak üres adatbázisba megy, nehogy felülírja a saját adatait.`,
-    };
-  }
 
-  const forras = epitsAdatokat();
+  try {
+    halad("Adatbázis beolvasása…");
+    await adatokBetolt();
 
-  halad("Márkák feltöltése…");
-  const { data: markaSorok, error: h1 } = await c
-    .from("markak")
-    .insert(forras.map((m) => ({ nev: m.nev })))
-    .select("id, nev");
-  if (h1) return { ok: false, uzenet: h1.message };
+    const forras = epitsAdatokat();
 
-  const markaId = new Map(markaSorok.map((s) => [s.nev, s.id]));
-
-  halad("Modellek feltöltése…");
-  const modellBe = [];
-  for (const m of forras) {
-    for (const o of m.modellek) {
-      modellBe.push({ marka: markaId.get(m.nev), nev: o.nev, _gen: o.generaciok });
+    /* ---- márkák ---- */
+    const markaId = new Map(allapot.markak.map((m) => [m.nev, m.id]));
+    const ujMarkak = forras.filter((m) => !markaId.has(m.nev)).map((m) => ({ nev: m.nev }));
+    if (ujMarkak.length) {
+      const sorok = await kotegeltBeszuras(c, "markak", ujMarkak, "id, nev", halad, "Márkák");
+      for (const sor of sorok) markaId.set(sor.nev, sor.id);
     }
-  }
-  const { data: modellSorok, error: h2 } = await c
-    .from("modellek")
-    .insert(modellBe.map(({ marka, nev }) => ({ marka, nev })))
-    .select("id, marka, nev");
-  if (h2) return { ok: false, uzenet: h2.message };
 
-  // A visszakapott sorok sorrendje nem garantált, ezért kulcsoljuk.
-  const modellId = new Map(modellSorok.map((s) => [`${s.marka}|${s.nev}`, s.id]));
-
-  halad("Generációk feltöltése…");
-  const genBe = [];
-  for (const m of forras) {
-    for (const o of m.modellek) {
-      const mid = modellId.get(`${markaId.get(m.nev)}|${o.nev}`);
-      for (const g of o.generaciok) {
-        genBe.push({ modell: mid, nev: g.nev, tol: g.tol, ig: g.ig, megjegyzes: "", _kulcsok: g.kulcsok });
+    /* ---- modellek ---- */
+    const modellId = new Map();
+    for (const m of allapot.markak) {
+      for (const o of m.modellek) modellId.set(`${m.id}|${o.nev}`, o.id);
+    }
+    const ujModellek = [];
+    for (const m of forras) {
+      const mid = markaId.get(m.nev);
+      for (const o of m.modellek) {
+        if (!modellId.has(`${mid}|${o.nev}`)) ujModellek.push({ marka: mid, nev: o.nev });
       }
     }
-  }
-
-  const genId = new Map();
-  for (let i = 0; i < genBe.length; i += 500) {
-    const resz = genBe.slice(i, i + 500);
-    const { data, error } = await c
-      .from("generaciok")
-      .insert(resz.map(({ modell, nev, tol, ig, megjegyzes }) => ({ modell, nev, tol, ig, megjegyzes })))
-      .select("id, modell, nev, tol");
-    if (error) return { ok: false, uzenet: error.message };
-    for (const s of data) genId.set(`${s.modell}|${s.nev}|${s.tol}`, s.id);
-    halad(`Generációk feltöltése… ${Math.min(i + 500, genBe.length)} / ${genBe.length}`);
-  }
-
-  halad("Kulcstípusok feltöltése…");
-  const kulcsBe = [];
-  for (const g of genBe) {
-    const gid = genId.get(`${g.modell}|${g.nev}|${g.tol}`);
-    for (const k of g._kulcsok) {
-      kulcsBe.push({
-        generacio: gid,
-        tipus: k.tipus,
-        elerhetoseg: k.elerhetoseg,
-        allapot: "ellenorizendo",
-        add_key: null,
-        akl: null,
-      });
+    if (ujModellek.length) {
+      const sorok = await kotegeltBeszuras(c, "modellek", ujModellek, "id, marka, nev", halad, "Modellek");
+      for (const sor of sorok) modellId.set(`${sor.marka}|${sor.nev}`, sor.id);
     }
-  }
-  for (let i = 0; i < kulcsBe.length; i += 1000) {
-    const { error } = await c.from("kulcsok").insert(kulcsBe.slice(i, i + 1000));
-    if (error) return { ok: false, uzenet: error.message };
-    halad(`Kulcstípusok feltöltése… ${Math.min(i + 1000, kulcsBe.length)} / ${kulcsBe.length}`);
-  }
 
-  halad("Kész, adatok újratöltése…");
-  await adatokBetolt();
-  return { ok: true, uzenet: `Feltöltve: ${forras.length} márka, ${genBe.length} generáció.` };
+    /* ---- generációk ---- */
+    const genId = new Map();
+    const genKulcsai = new Map();
+    for (const m of allapot.markak) {
+      for (const o of m.modellek) {
+        for (const g of o.generaciok) {
+          genId.set(`${o.id}|${g.nev}|${g.tol}`, g.id);
+          genKulcsai.set(g.id, new Set(g.kulcsok.map((k) => k.tipus)));
+        }
+      }
+    }
+    const ujGeneraciok = [];
+    for (const m of forras) {
+      const mid = markaId.get(m.nev);
+      for (const o of m.modellek) {
+        const oid = modellId.get(`${mid}|${o.nev}`);
+        for (const g of o.generaciok) {
+          if (!genId.has(`${oid}|${g.nev}|${g.tol}`)) {
+            ujGeneraciok.push({ modell: oid, nev: g.nev, tol: g.tol, ig: g.ig, megjegyzes: "" });
+          }
+        }
+      }
+    }
+    if (ujGeneraciok.length) {
+      const sorok = await kotegeltBeszuras(
+        c, "generaciok", ujGeneraciok, "id, modell, nev, tol", halad, "Generációk",
+      );
+      for (const sor of sorok) {
+        genId.set(`${sor.modell}|${sor.nev}|${sor.tol}`, sor.id);
+        genKulcsai.set(sor.id, new Set());
+      }
+    }
+
+    /* ---- kulcssorok ---- */
+    const ujKulcsok = [];
+    for (const m of forras) {
+      const mid = markaId.get(m.nev);
+      for (const o of m.modellek) {
+        const oid = modellId.get(`${mid}|${o.nev}`);
+        for (const g of o.generaciok) {
+          const gid = genId.get(`${oid}|${g.nev}|${g.tol}`);
+          const megvan = genKulcsai.get(gid) ?? new Set();
+          for (const k of g.kulcsok) {
+            if (megvan.has(k.tipus)) continue;
+            ujKulcsok.push({
+              generacio: gid,
+              tipus: k.tipus,
+              elerhetoseg: k.elerhetoseg,
+              allapot: "ellenorizendo",
+              add_key: null,
+              akl: null,
+            });
+          }
+        }
+      }
+    }
+    if (ujKulcsok.length) {
+      await kotegeltBeszuras(c, "kulcsok", ujKulcsok, "id", halad, "Kulcstípusok");
+    }
+
+    halad("Adatok újratöltése…");
+    await adatokBetolt();
+
+    const semmi = !ujMarkak.length && !ujModellek.length && !ujGeneraciok.length && !ujKulcsok.length;
+    return {
+      ok: true,
+      uzenet: semmi
+        ? "Az adatbázis teljes, nem hiányzott semmi."
+        : `Pótolva: ${ujMarkak.length} márka, ${ujModellek.length} modell, ` +
+          `${ujGeneraciok.length} generáció, ${ujKulcsok.length} kulcssor.`,
+    };
+  } catch (hiba) {
+    return {
+      ok: false,
+      uzenet: `${hiba.message}. Próbálja újra, a már feltöltött részt nem kezdi elölről.`,
+    };
+  }
 }
 
 /* ------------------------------------------------------------------ */

@@ -19,7 +19,7 @@ import {
   mentesFajlba,
   csvExport,
   visszatoltes,
-  feltoltes,
+  potlas,
 } from "./adatok.js";
 import { KULCS_NEVEK, KULCS_SORREND, darabszam } from "../adatok/autok.js";
 import {
@@ -422,12 +422,13 @@ function adminNezet() {
     ${
       allapot.mod === "online" && admin()
         ? `<section class="blokk">
-             <h2>Autóadatbázis feltöltése</h2>
-             <p class="sugo">Egyszeri művelet, az első beállításkor. A beépített
-               autólistát tölti fel a közös adatbázisba. Ha már van benne adat,
-               nem csinál semmit, tehát nem írhatja felül a saját javításait.</p>
-             <button class="gomb" id="feltoltes">Autóadatbázis feltöltése</button>
-             <p class="sugo" id="feltoltes-allapot"></p>
+             <h2>Autóadatbázis ellenőrzése</h2>
+             <p class="sugo">Összeveti a beépített autólistát az adatbázissal, és
+               csak a hiányzókat tölti fel. A saját árait, megjegyzéseit és
+               ellenőrzött jelöléseit nem írja felül. Akkor futtassa, ha egy
+               autónál nem lát árakat.</p>
+             <button class="gomb" id="potlas">Hiányzó adatok pótlása</button>
+             <p class="sugo" id="potlas-allapot"></p>
            </section>`
         : ""
     }
@@ -714,13 +715,14 @@ app.addEventListener("click", async (e) => {
     return;
   }
 
-  if (t.id === "feltoltes") {
-    const ki = $("#feltoltes-allapot");
+  if (t.id === "potlas") {
+    const ki = $("#potlas-allapot");
     t.disabled = true;
-    const v = await feltoltes((szoveg) => { ki.textContent = szoveg; });
-    ki.textContent = v.uzenet ?? "";
+    const v = await potlas((szoveg) => { ki.textContent = szoveg; });
     t.disabled = false;
     if (v.ok) rajzol();
+    const kiUj = $("#potlas-allapot");
+    if (kiUj) kiUj.textContent = v.uzenet ?? "";
     return;
   }
 
