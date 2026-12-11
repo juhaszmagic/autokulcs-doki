@@ -92,7 +92,28 @@ if (clientComponents.length > 0) {
 /*  1. HTML tisztítása                                                */
 /* ------------------------------------------------------------------ */
 
-const htmlFiles = await walk(OUT, (n) => n.endsWith(".html"));
+/**
+ * ⚠️ KIVÉTEL: a /kulcsarak/ mappa.
+ *
+ * Ott nem a weboldal egy aloldala van, hanem a tulajdonos belső
+ * árkereső alkalmazása (a `public/kulcsarak/` mappából kerül ide).
+ * Az működéséhez tényleg kell JavaScript, és nem is a Next.js
+ * készítette. Ha innen kiszednénk a <script> hivatkozást, az
+ * alkalmazás üres képernyőt adna.
+ *
+ * A weboldal saját oldalain ettől semmi nem változik: azok továbbra
+ * is 0 kB kliensoldali JavaScripttel mennek ki.
+ */
+const KIHAGYOTT_MAPPAK = ["kulcsarak"];
+
+const kihagyando = (file) => {
+  const rel = path.relative(OUT, file).split(path.sep);
+  return KIHAGYOTT_MAPPAK.includes(rel[0]);
+};
+
+const htmlFiles = (await walk(OUT, (n) => n.endsWith(".html"))).filter(
+  (f) => !kihagyando(f)
+);
 
 if (htmlFiles.length === 0) {
   console.error("\n  Nincs mit tisztítani: az out/ mappa üres. Előbb: npm run build\n");

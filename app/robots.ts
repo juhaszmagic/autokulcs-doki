@@ -26,6 +26,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        /**
+         * A /kulcsarak/ a tulajdonos belső árkereső alkalmazása,
+         * nem a weboldal része. Jelszó védi, a keresőkben nincs
+         * keresnivalója.
+         */
+        disallow: "/kulcsarak/",
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,

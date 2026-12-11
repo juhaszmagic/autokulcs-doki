@@ -53,7 +53,20 @@ function routeOf(file) {
 
 /* ---------------- futtatás ---------------- */
 
-const files = (await walk(OUT, ".html")).sort();
+/**
+ * ⚠️ KIVÉTEL: a /kulcsarak/ mappa.
+ *
+ * Ott a tulajdonos belső árkereső alkalmazása van (a
+ * `public/kulcsarak/` mappából), nem a weboldal egy aloldala. Nincs
+ * canonical linkje és a keresőkben sincs keresnivalója (noindex),
+ * ezért a SEO-ellenőrzésből kimarad. A `strip-js.mjs` ugyanígy
+ * kihagyja.
+ */
+const KIHAGYOTT_MAPPAK = ["kulcsarak"];
+
+const files = (await walk(OUT, ".html"))
+  .filter((file) => !KIHAGYOTT_MAPPAK.includes(path.relative(OUT, file).split(path.sep)[0]))
+  .sort();
 const routes = new Set(files.map(routeOf));
 
 const titles = new Map();

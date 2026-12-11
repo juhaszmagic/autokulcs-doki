@@ -147,6 +147,55 @@ felsorolja a cikkeket, a cikkoldal alján pedig megjelenik egy átvezető
 blokk, ha a cikk szerepel valamelyik márka listájában. Ehhez elég a
 `brands.ts`-ben felvenni a cikk slugját, a cikkben nincs teendő.
 
+## A belső árkereső alkalmazás: `public/kulcsarak/`
+
+⚠️ **Ez nem a weboldal része, csak ugyanonnan szolgáljuk ki.** A
+tulajdonos és a kollégája belső munkaeszköze: autó keresése, kulcstípus,
+Add Key és AKL ár. Címe: `autokulcsdoki.hu/kulcsarak/`, jelszó védi,
+`noindex`, a weboldalról **nem hivatkozunk rá** és ne is hivatkozzunk.
+
+Miért a `public/` mappában van: így a weboldal buildje viszi ki, tehát a
+tulajdonosnak nem kell külön tárhely, külön domain, külön regisztráció.
+Egy helyen készül, egy lépésben megy ki.
+
+Ehhez három helyen van kivétel, ezeket **ne vegye ki senki**:
+
+| Hol | Mi | Mi történik, ha eltűnik |
+|---|---|---|
+| `scripts/strip-js.mjs` | `KIHAGYOTT_MAPPAK` | kiszedné az alkalmazás JS-ét, üres képernyő |
+| `scripts/audit.mjs` | `KIHAGYOTT_MAPPAK` | SEO-hibát jelentene egy nem SEO-oldalra |
+| `app/robots.ts` | `disallow: "/kulcsarak/"` | a Google indexelni kezdené |
+
+A **0 kB kliensoldali JavaScript** szabály a weboldalra vonatkozik és
+továbbra is érvényes: az audit most is 0 kB-ot mér a 45 oldalon. Az
+alkalmazás ettől külön él, annak a működéséhez kell a JavaScript.
+
+Két üzemmódja van:
+
+- **Bemutató mód:** nincs beállítva adatbázis, minden a telefon saját
+  tárhelyén van. Így indul alapból, kipróbálható regisztráció nélkül.
+- **Online mód:** Supabase, közös adatbázis, két belépés (a tulajdonos
+  adminként írhat, a kolléga csak olvas). A kapcsolat két adata vagy a
+  telefonon van beírva (Beállítások képernyő), vagy beépítve a
+  `js/beallitas.js` tetején. Ha a tulajdonos megadja a két adatot, érdemes
+  beépíteni: akkor az új telefonon már csak belépés kell.
+
+Amire figyelni kell:
+
+- **A kulcstípusok nem ellenőrzött adatok.** Évjárat alapú javaslatok,
+  mind `ellenorizendo` állapotban. Ez szándékos: ellenőrizhető forrás
+  nincs, kitalálni pedig tilos. Az alkalmazásban a tulajdonos egy
+  koppintással teszi ellenőrzötté, amit a saját munkájából tud.
+- **`js/supabase.js` gépi úton készült fájl**, a Supabase könyvtár egy
+  fájlba fordítva. Kézzel ne szerkessze, a fejlécében ott az
+  újrakészítés parancsa. Azért van helyben, hogy térerő nélkül is
+  elinduljon az alkalmazás.
+- **Ha az alkalmazás bármelyik fájlja módosul, a `sw.js` tetején a
+  `VERZIO` számot növelni kell**, különben a telefonokon a régi változat
+  marad.
+- A telepítési útmutató a `telepites.html`, a tulajdonosnak írva. Ha a
+  beállítás menete változik, azt is frissíteni kell.
+
 ## Build és ellenőrzés
 
 ```bash
