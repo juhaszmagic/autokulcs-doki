@@ -16,7 +16,7 @@
  * ============================================================================
  */
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY, vanOnline } from "./beallitas.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, vanOnline, csakNezo } from "./beallitas.js";
 import { epitsAdatokat, ALAP_ARAK } from "../adatok/autok.js";
 
 const TAR_KULCS = "autokulcsdoki.arak.v1";
@@ -154,7 +154,7 @@ export async function indulas() {
    * telefon ugyanazt látja és szerkeszteni is tud.
    */
   allapot.belepve = true;
-  allapot.szerep = "admin";
+  allapot.szerep = csakNezo() ? "nezo" : "admin";
   allapot.email = "közös adatbázis";
 
   try {

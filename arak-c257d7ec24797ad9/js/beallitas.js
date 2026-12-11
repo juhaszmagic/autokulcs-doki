@@ -63,7 +63,8 @@ function linkbolOlvas() {
   try {
     const adat = JSON.parse(atob(decodeURIComponent(location.hash.slice(jel.length))));
     if (!adat?.u || !adat?.k) return null;
-    const tiszta = { url: String(adat.u), kulcs: String(adat.k) };
+    /** Az `n` jelzi, hogy ez csak nézős link: azzal nem lehet szerkeszteni. */
+    const tiszta = { url: String(adat.u), kulcs: String(adat.k), nezo: Boolean(adat.n) };
     localStorage.setItem(TAR_KULCS, JSON.stringify(tiszta));
     history.replaceState(null, "", location.pathname + location.search);
     return tiszta;
@@ -76,6 +77,15 @@ const helyi = linkbolOlvas() ?? helyiKapcsolat();
 
 export const SUPABASE_URL = (helyi?.url ?? BEEPITETT_URL).trim();
 export const SUPABASE_ANON_KEY = (helyi?.kulcs ?? BEEPITETT_KULCS).trim();
+
+/**
+ * Igaz, ha ez a telefon csak nézni tudja az árakat.
+ *
+ * ⚠️ Ez a kolléga véletlen elírásai ellen véd, nem egy zár. A kulcs a
+ * linkben van, tehát aki ért hozzá, meg tudja kerülni. A valódi
+ * védelem továbbra is az, hogy a linket csak ők ketten ismerik.
+ */
+export const csakNezo = () => helyi?.nezo === true;
 
 /** Igaz, ha a kapcsolat ezen a telefonon volt beállítva, nem beépített. */
 export const helyiBeallitas = () => helyi !== null;
@@ -111,10 +121,11 @@ export function kapcsolatMentes(url, kulcs) {
  * A kollégának küldhető beállító link. Aki megnyitja, annak a
  * telefonja ugyanazt a közös adatbázist kezdi használni.
  */
-export function beallitoLink() {
+export function beallitoLink(nezo = false) {
   if (!vanOnline()) return "";
-  const csomag = btoa(JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_ANON_KEY }));
-  return `${location.origin}${location.pathname}#b=${csomag}`;
+  const adat = { u: SUPABASE_URL, k: SUPABASE_ANON_KEY };
+  if (nezo) adat.n = 1;
+  return `${location.origin}${location.pathname}#b=${btoa(JSON.stringify(adat))}`;
 }
 
 /** Törli a telefonról a kapcsolatot, tehát visszaáll a bemutató mód. */
