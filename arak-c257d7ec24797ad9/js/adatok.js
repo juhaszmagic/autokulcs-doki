@@ -148,83 +148,24 @@ export async function indulas() {
     return;
   }
 
-  const c = await kliens();
-
-  let vanMunkamenet = false;
-  try {
-    const { data } = await c.auth.getSession();
-    vanMunkamenet = Boolean(data?.session);
-  } catch {
-    vanMunkamenet = false;
-  }
-
-  if (!vanMunkamenet) {
-    // Lejárt vagy frissíthetetlen munkamenet térerő nélkül: ha van
-    // korábbi letöltés, azt mutatjuk, különben jön a belépés.
-    if (!navigator.onLine) offlineRaall();
-    return;
-  }
+  /**
+   * Online mód, belépés nélkül. A tulajdonos döntése: aki ismeri a
+   * beállító linket, az használhatja. Jelszó tehát nincs, mindkét
+   * telefon ugyanazt látja és szerkeszteni is tud.
+   */
+  allapot.belepve = true;
+  allapot.szerep = "admin";
+  allapot.email = "közös adatbázis";
 
   try {
-    await belepesUtan();
+    await adatokBetolt();
+    allapot.offline = false;
   } catch (hiba) {
+    // Nincs hálózat vagy alszik az adatbázis: a legutóbb letöltött
+    // árakat mutatjuk, szerkesztés nélkül.
     if (offlineRaall()) return;
     throw hiba;
   }
-}
-
-export async function belepes(email, jelszo) {
-  if (allapot.mod === "bemutato") return { ok: true };
-  const c = await kliens();
-  const { error } = await c.auth.signInWithPassword({ email, password: jelszo });
-  if (error) {
-    /**
-     * Ha a hiba abból jön, hogy nem sikerült elérni a szervert, azt ne
-     * hívjuk rossz jelszónak: a tulajdonos a jelszavát kezdené
-     * keresgélni, pedig csak a térerő hiányzik.
-     */
-    const halozati =
-      !navigator.onLine ||
-      error.name === "AuthRetryableFetchError" ||
-      error.status === 0 ||
-      /fetch|network/i.test(error.message ?? "");
-    return {
-      ok: false,
-      uzenet: halozati
-        ? "Nem sikerült elérni az adatbázist. Ellenőrizze a térerőt."
-        : "Hibás e-mail cím vagy jelszó.",
-    };
-  }
-  await belepesUtan();
-  return { ok: true };
-}
-
-export async function kilepes() {
-  if (allapot.mod === "bemutato") return;
-  const c = await kliens();
-  await c.auth.signOut();
-  allapot.belepve = false;
-  allapot.markak = [];
-}
-
-async function belepesUtan() {
-  const c = await kliens();
-  const { data: user, error } = await c.auth.getUser();
-  if (error || !user?.user) {
-    throw new Error("Nem sikerült elérni az adatbázist.");
-  }
-  allapot.email = user.user.email ?? "";
-
-  const { data: profil } = await c
-    .from("profilok")
-    .select("szerep")
-    .eq("felhasznalo", user.user.id)
-    .maybeSingle();
-
-  allapot.szerep = profil?.szerep === "admin" ? "admin" : "nezo";
-  allapot.belepve = true;
-  allapot.offline = false;
-  await adatokBetolt();
 }
 
 async function adatokBetolt() {

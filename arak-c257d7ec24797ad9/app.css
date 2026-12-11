@@ -432,6 +432,20 @@ button.cimke.figyelem {
   border-color: var(--accent-600);
 }
 
+/* Kimásolható link szövegként, ha a vágólap nem működik. */
+.link-szoveg {
+  display: block;
+  margin-top: 6px;
+  padding: 8px;
+  background: var(--ink-100);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
 /* A fájlválasztó gombnak kinéző címkéje. */
 .fajl-gomb {
   display: inline-block;

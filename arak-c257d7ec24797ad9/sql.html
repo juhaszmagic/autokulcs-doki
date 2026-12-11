@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Adatbázis szövege</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1f2421" />
+    <link rel="icon" href="ikonok/favicon-32.png" sizes="32x32" />
+    <style>
+      :root { --ink-900:#1f2421; --ink-600:#566159; --ink-300:#c2c8c3; --ink-200:#dfe3df;
+              --ink-100:#edefeb; --ink-50:#f5f6f3; --brand-600:#3f5f4a; --accent-600:#c44e07;
+              --accent-50:#fdf3eb; --lap:#fff; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:0 16px calc(40px + env(safe-area-inset-bottom));
+             background:var(--ink-50); color:var(--ink-900);
+             font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+             -webkit-text-size-adjust:100%; }
+      .tartalom { max-width:44rem; margin:0 auto; }
+      h1 { font-size:24px; margin:calc(24px + env(safe-area-inset-top)) 0 8px; }
+      p, ol { margin:0 0 14px; }
+      ol { padding-left:22px; }
+      li { margin-bottom:8px; }
+      a { color:var(--brand-600); }
+      .masol { position:sticky; top:12px; z-index:2; width:100%; padding:16px;
+               border:0; border-radius:12px; background:var(--accent-600); color:#fff;
+               font:inherit; font-size:18px; font-weight:700; margin:0 0 16px; }
+      pre { background:var(--ink-900); color:#e9efe9; border-radius:10px; padding:12px;
+            overflow-x:auto; font-size:11px; line-height:1.5; }
+      .figyelem { background:var(--accent-50); border-left:4px solid var(--accent-600);
+                  border-radius:8px; padding:12px 14px; margin:0 0 16px; }
+      @media (prefers-color-scheme: dark) {
+        :root { --ink-50:#141713; --ink-100:#2c322a; --ink-900:#f2f4f0; --ink-600:#a8b0a6;
+                --accent-50:#33231a; }
+        body { background:var(--ink-50); color:var(--ink-900); }
+        a { color:#9dc3a8; }
+        pre { background:#0f120e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tartalom">
+      <h1>Az adatbázis szövege</h1>
+      <p>Ezt a szöveget kell bemásolni a Supabase SQL Editorába. Érteni nem kell hozzá.</p>
+      <button class="masol" id="masol">Szöveg másolása</button>
+      <ol>
+        <li>Nyomja meg a fenti narancssárga gombot.</li>
+        <li>Menjen vissza a Supabase lapra, bal oldali menü: <strong>SQL Editor</strong>.</li>
+        <li>Koppintson a nagy üres mezőbe, tartsa nyomva, majd <strong>Beillesztés</strong>.</li>
+        <li>Nyomja meg a <strong>Run</strong> gombot.</li>
+      </ol>
+      <div class="figyelem">
+        <p>Ha a válasz <strong>Success</strong>, kész. Ez a szöveg kétszer is
+          lefuttatható, nem csinál kárt.</p>
+      </div>
+      <pre id="sql">-- ===========================================================================
+--  AUTÓKULCS DOKI, ÁRKERESŐ  ·  adatbázis
+-- ===========================================================================
+--
+--  Ezt a teljes szöveget egyben kell bemásolni a Supabase SQL Editorába
+--  és lefuttatni. A telepites.html útmutató leírja, hol van ez.
+--
+--  Mit csinál:
+--   • létrehozza a táblákat az autóknak, a kulcstípusoknak és az áraknak,
+--   • beállítja, hogy az alkalmazás olvasni és írni is tudjon,
+--   • beírja a három alapárat.
+--
+--  ⚠️ Kétszer is lefuttatható, nem csinál kárt.
+--
+--  ⚠️ BELÉPÉS NÉLKÜLI HASZNÁLAT
+--  A tulajdonos döntése szerint az alkalmazásban nincs jelszó: aki
+--  ismeri a beállító linket, az látja és szerkeszti is az árakat. Ezért
+--  a linket csak a tulajdonos és a kollégája kapja meg. A link és benne
+--  a kulcs SEHOL nem kerül nyilvános helyre.
+-- ===========================================================================
+
+-- ---------------------------------------------------------------------------
+--  1. Táblák
+-- ---------------------------------------------------------------------------
+create table if not exists public.alap_arak (
+  tipus   text primary key check (tipus in (&#x27;mechanikus&#x27;, &#x27;taviranyitos&#x27;, &#x27;keyless&#x27;)),
+  add_key integer,
+  akl     integer
+);
+
+create table if not exists public.markak (
+  id  uuid primary key default gen_random_uuid(),
+  nev text not null unique
+);
+
+create table if not exists public.modellek (
+  id    uuid primary key default gen_random_uuid(),
+  marka uuid not null references public.markak (id) on delete cascade,
+  nev   text not null
+);
+
+create table if not exists public.generaciok (
+  id         uuid primary key default gen_random_uuid(),
+  modell     uuid not null references public.modellek (id) on delete cascade,
+  nev        text not null,
+  tol        integer not null,
+  ig         integer,
+  megjegyzes text default &#x27;&#x27;
+);
+
+create table if not exists public.kulcsok (
+  id          uuid primary key default gen_random_uuid(),
+  generacio   uuid not null references public.generaciok (id) on delete cascade,
+  tipus       text not null check (tipus in (&#x27;mechanikus&#x27;, &#x27;taviranyitos&#x27;, &#x27;keyless&#x27;)),
+  elerhetoseg text not null default &#x27;gyari&#x27; check (elerhetoseg in (&#x27;gyari&#x27;, &#x27;opcionalis&#x27;)),
+  -- ⚠️ Minden kulcstípus ELLENŐRIZENDŐ állapotban indul. Csak akkor
+  --    válhat ellenőrzötté, ha a tulajdonos saját tapasztalatból
+  --    megerősíti. Kitalált adat nem kerülhet ki ügyfél elé.
+  allapot     text not null default &#x27;ellenorizendo&#x27; check (allapot in (&#x27;ellenorizve&#x27;, &#x27;ellenorizendo&#x27;)),
+  add_key     integer,
+  akl         integer,
+  unique (generacio, tipus)
+);
+
+create index if not exists modellek_marka_idx on public.modellek (marka);
+create index if not exists generaciok_modell_idx on public.generaciok (modell);
+create index if not exists kulcsok_generacio_idx on public.kulcsok (generacio);
+
+-- ---------------------------------------------------------------------------
+--  2. Hozzáférés
+-- ---------------------------------------------------------------------------
+do $$
+declare t text;
+begin
+  foreach t in array array[&#x27;alap_arak&#x27;, &#x27;markak&#x27;, &#x27;modellek&#x27;, &#x27;generaciok&#x27;, &#x27;kulcsok&#x27;]
+  loop
+    execute format(&#x27;alter table public.%I enable row level security&#x27;, t);
+
+    execute format(&#x27;drop policy if exists &quot;arkereso&quot; on public.%I&#x27;, t);
+    execute format(
+      &#x27;create policy &quot;arkereso&quot; on public.%I for all to anon, authenticated
+         using (true) with check (true)&#x27;, t);
+
+    execute format(&#x27;grant select, insert, update, delete on public.%I to anon, authenticated&#x27;, t);
+  end loop;
+end $$;
+
+grant usage on schema public to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+--  3. Alapárak  ·  a tulajdonos árai, forintban
+-- ---------------------------------------------------------------------------
+insert into public.alap_arak (tipus, add_key, akl) values
+  (&#x27;mechanikus&#x27;,    25000, null),
+  (&#x27;taviranyitos&#x27;,  45000, null),
+  (&#x27;keyless&#x27;,       60000, null)
+on conflict (tipus) do nothing;
+
+-- ===========================================================================
+--  KÉSZ.
+--
+--  Ami még hátravan, és a telepites.html leírja:
+--   1. A projekt két adatának beillesztése az alkalmazás Beállítások
+--      képernyőjén (cím és nyilvános kulcs).
+--   2. Az autóadatbázis feltöltése: ezt már az alkalmazás végzi, a
+--      „Autóadatbázis feltöltése&quot; gombbal.
+--   3. A beállító link elküldése a kollégának.
+-- ===========================================================================
+</pre>
+    </div>
+    <script>
+      const gomb = document.getElementById("masol");
+      gomb.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("sql").textContent);
+          gomb.textContent = "Kimásolva, jöhet a beillesztés";
+        } catch {
+          gomb.textContent = "Nem sikerült, jelölje ki kézzel lent";
+        }
+        setTimeout(() => (gomb.textContent = "Szöveg másolása"), 4000);
+      });
+    </script>
+  </body>
+</html>

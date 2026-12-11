@@ -15,12 +15,13 @@
  * ============================================================================
  */
 
-const VERZIO = "autokulcs-arak-v3";
+const VERZIO = "autokulcs-arak-v4";
 
 const FAJLOK = [
   "./",
   "./index.html",
   "./telepites.html",
+  "./sql.html",
   "./app.css",
   "./manifest.webmanifest",
   "./js/main.js",

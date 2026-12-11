@@ -1,46 +1,26 @@
 -- ===========================================================================
---  AUTÓKULCS DOKI, ÁRKERESŐ  —  adatbázis
+--  AUTÓKULCS DOKI, ÁRKERESŐ  ·  adatbázis
 -- ===========================================================================
 --
---  Ezt a teljes fájlt egyben kell bemásolni a Supabase SQL Editorába és
---  lefuttatni. A telepites.html útmutató lépésről lépésre leírja, hol van ez.
+--  Ezt a teljes szöveget egyben kell bemásolni a Supabase SQL Editorába
+--  és lefuttatni. A telepites.html útmutató leírja, hol van ez.
 --
 --  Mit csinál:
---   • létrehozza a táblákat,
---   • bekapcsolja a sorszintű jogosultságot (RLS), tehát az adatbázis
---     kívülről NEM olvasható, csak bejelentkezve,
---   • beállítja, hogy írni csak az adminisztrátor tudjon, a kolléga
---     csak olvasni.
+--   • létrehozza a táblákat az autóknak, a kulcstípusoknak és az áraknak,
+--   • beállítja, hogy az alkalmazás olvasni és írni is tudjon,
+--   • beírja a három alapárat.
 --
 --  ⚠️ Kétszer is lefuttatható, nem csinál kárt.
+--
+--  ⚠️ BELÉPÉS NÉLKÜLI HASZNÁLAT
+--  A tulajdonos döntése szerint az alkalmazásban nincs jelszó: aki
+--  ismeri a beállító linket, az látja és szerkeszti is az árakat. Ezért
+--  a linket csak a tulajdonos és a kollégája kapja meg. A link és benne
+--  a kulcs SEHOL nem kerül nyilvános helyre.
 -- ===========================================================================
 
 -- ---------------------------------------------------------------------------
---  1. Felhasználói szerepek
--- ---------------------------------------------------------------------------
-create table if not exists public.profilok (
-  felhasznalo uuid primary key references auth.users (id) on delete cascade,
-  szerep      text not null default 'nezo' check (szerep in ('admin', 'nezo')),
-  nev         text
-);
-
--- Segédfüggvény: a belépett felhasználó adminisztrátor-e?
--- A `security definer` kell, hogy a szabályokban is használható legyen.
-create or replace function public.az_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.profilok
-    where felhasznalo = auth.uid() and szerep = 'admin'
-  );
-$$;
-
--- ---------------------------------------------------------------------------
---  2. Árak és autóadatbázis
+--  1. Táblák
 -- ---------------------------------------------------------------------------
 create table if not exists public.alap_arak (
   tipus   text primary key check (tipus in ('mechanikus', 'taviranyitos', 'keyless')),
@@ -87,41 +67,28 @@ create index if not exists generaciok_modell_idx on public.generaciok (modell);
 create index if not exists kulcsok_generacio_idx on public.kulcsok (generacio);
 
 -- ---------------------------------------------------------------------------
---  3. Jogosultságok
+--  2. Hozzáférés
 -- ---------------------------------------------------------------------------
-alter table public.profilok   enable row level security;
-alter table public.alap_arak  enable row level security;
-alter table public.markak     enable row level security;
-alter table public.modellek   enable row level security;
-alter table public.generaciok enable row level security;
-alter table public.kulcsok    enable row level security;
-
--- Saját profil olvasása.
-drop policy if exists "sajat profil" on public.profilok;
-create policy "sajat profil" on public.profilok
-  for select to authenticated
-  using (felhasznalo = auth.uid() or public.az_admin());
-
--- Olvasni minden bejelentkezett felhasználó tud.
--- Írni csak az adminisztrátor.
 do $$
 declare t text;
 begin
   foreach t in array array['alap_arak', 'markak', 'modellek', 'generaciok', 'kulcsok']
   loop
-    execute format('drop policy if exists "olvasas" on public.%I', t);
-    execute format(
-      'create policy "olvasas" on public.%I for select to authenticated using (true)', t);
+    execute format('alter table public.%I enable row level security', t);
 
-    execute format('drop policy if exists "iras" on public.%I', t);
+    execute format('drop policy if exists "arkereso" on public.%I', t);
     execute format(
-      'create policy "iras" on public.%I for all to authenticated
-         using (public.az_admin()) with check (public.az_admin())', t);
+      'create policy "arkereso" on public.%I for all to anon, authenticated
+         using (true) with check (true)', t);
+
+    execute format('grant select, insert, update, delete on public.%I to anon, authenticated', t);
   end loop;
 end $$;
 
+grant usage on schema public to anon, authenticated;
+
 -- ---------------------------------------------------------------------------
---  4. Alapárak  —  a tulajdonos árai, forintban
+--  3. Alapárak  ·  a tulajdonos árai, forintban
 -- ---------------------------------------------------------------------------
 insert into public.alap_arak (tipus, add_key, akl) values
   ('mechanikus',    25000, null),
@@ -132,13 +99,10 @@ on conflict (tipus) do nothing;
 -- ===========================================================================
 --  KÉSZ.
 --
---  Ami még hátravan és a telepites.html leírja:
---   1. A két felhasználó létrehozása (Authentication → Users).
---   2. Mindkettőhöz egy sor a profilok táblába, szereppel:
---
---        insert into public.profilok (felhasznalo, szerep, nev)
---        values ('IDE-A-FELHASZNALO-AZONOSITOJA', 'admin', 'Marcell');
---
---   3. Az autóadatbázis feltöltése: ezt már az alkalmazás végzi, a
---      Beállítások képernyő „Autóadatbázis feltöltése" gombjával.
+--  Ami még hátravan, és a telepites.html leírja:
+--   1. A projekt két adatának beillesztése az alkalmazás Beállítások
+--      képernyőjén (cím és nyilvános kulcs).
+--   2. Az autóadatbázis feltöltése: ezt már az alkalmazás végzi, a
+--      „Autóadatbázis feltöltése" gombbal.
+--   3. A beállító link elküldése a kollégának.
 -- ===========================================================================

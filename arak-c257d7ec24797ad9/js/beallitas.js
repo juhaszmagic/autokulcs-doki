@@ -49,7 +49,30 @@ function helyiKapcsolat() {
   return null;
 }
 
-const helyi = helyiKapcsolat();
+/**
+ * Beállító link: a cím végén `#b=...` alakban viszi a két adatot.
+ *
+ * Ez teszi egyszerűvé a kolléga telefonját: egyszer megnyitja a
+ * linket, és onnantól ugyanazt az adatbázist használja, beírás
+ * nélkül. A `#` utáni rész a böngészőben marad, a webszerverhez el
+ * sem jut, és megnyitás után rögtön ki is vesszük a címsorból.
+ */
+function linkbolOlvas() {
+  const jel = "#b=";
+  if (!location.hash.startsWith(jel)) return null;
+  try {
+    const adat = JSON.parse(atob(decodeURIComponent(location.hash.slice(jel.length))));
+    if (!adat?.u || !adat?.k) return null;
+    const tiszta = { url: String(adat.u), kulcs: String(adat.k) };
+    localStorage.setItem(TAR_KULCS, JSON.stringify(tiszta));
+    history.replaceState(null, "", location.pathname + location.search);
+    return tiszta;
+  } catch {
+    return null;
+  }
+}
+
+const helyi = linkbolOlvas() ?? helyiKapcsolat();
 
 export const SUPABASE_URL = (helyi?.url ?? BEEPITETT_URL).trim();
 export const SUPABASE_ANON_KEY = (helyi?.kulcs ?? BEEPITETT_KULCS).trim();
@@ -82,6 +105,16 @@ export function kapcsolatMentes(url, kulcs) {
     return { ok: false, uzenet: "A telefon nem engedte elmenteni a beállítást." };
   }
   return { ok: true };
+}
+
+/**
+ * A kollégának küldhető beállító link. Aki megnyitja, annak a
+ * telefonja ugyanazt a közös adatbázist kezdi használni.
+ */
+export function beallitoLink() {
+  if (!vanOnline()) return "";
+  const csomag = btoa(JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_ANON_KEY }));
+  return `${location.origin}${location.pathname}#b=${csomag}`;
 }
 
 /** Törli a telefonról a kapcsolatot, tehát visszaáll a bemutató mód. */
