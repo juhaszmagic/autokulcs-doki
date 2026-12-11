@@ -139,298 +139,120 @@
   <body>
     <div class="tartalom">
       <header class="fo">
-        <h1>Árkereső, beállítás lépésről lépésre</h1>
+        <h1>Árkereső, tudnivalók</h1>
         <p class="lead">
-          Az alkalmazás már most működik, semmit nem kell beállítani hozzá.
-          Az alábbi lépések ahhoz kellenek, hogy a kolléga telefonján is
-          ugyanazok az árak jelenjenek meg, mint az Önén.
+          Az alkalmazás be van állítva és működik. Ez az oldal arra van, hogy
+          utána is tudja, mi hogyan működik, és mit tegyen, ha valami elakad.
         </p>
         <a class="vissza" href="./">‹ Vissza az alkalmazáshoz</a>
       </header>
 
       <section>
-        <h2><span class="szam">0</span> Mi mire jó</h2>
+        <h2><span class="szam">1</span> Mi hol van</h2>
         <p>
-          Az alkalmazás kétféleképpen tud működni:
+          Az árak egy közös adatbázisban vannak (a neve Supabase). Mindkét
+          telefon ugyanazt az adatbázist használja, jelszó nélkül: a hosszú,
+          kitalálhatatlan link maga a kulcs.
         </p>
         <ul>
-          <li>
-            <strong>Bemutató mód.</strong> Ez az induló állapot. Minden
-            működik, de amit beír, az csak azon a telefonon marad meg. A
-            kolléga nem látja.
-          </li>
-          <li>
-            <strong>Közös adatbázis.</strong> Mindkét telefon ugyanazt az
-            adatbázist használja. Ha Ön átír egy árat, a kolléga a következő
-            megnyitáskor már az újat látja. Ehhez kell egy ingyenes Supabase
-            fiók, ezt állítja be a 2. lépéstől kezdve.
-          </li>
+          <li>Amit Ön átír, azt a kollégája a következő megnyitáskor látja.</li>
+          <li>Amit ő ír át, azt Ön látja ugyanígy.</li>
+          <li>Térerő nélkül is elindul, ilyenkor a legutóbb letöltött árakat
+            mutatja és a szerkesztés ki van kapcsolva.</li>
         </ul>
-        <p>
-          Az 1. lépés mindkét esetben kell és egyedül is elég ahhoz, hogy
-          holnap már használja.
-        </p>
+        <div class="figyelem">
+          <p>
+            A linket csak Önök ketten kapták meg. Aki megkapja, az látja és át
+            is tudja írni az árakat, ezért ne tegye ki közösségi oldalra és ne
+            küldje tovább.
+          </p>
+        </div>
       </section>
 
       <section>
-        <h2><span class="szam">1</span> Az alkalmazás a telefon főképernyőjére</h2>
-        <p>Ezt mindkét telefonon el kell végezni, az Önén és a kollégáén is.</p>
+        <h2><span class="szam">2</span> Új telefonra feltenni</h2>
         <ol>
-          <li>Nyissa meg <strong>Safariban</strong> ezt a címet:
-            <code>autokulcsdoki.hu/arak-c257d7ec24797ad9/</code></li>
-          <li>Alul koppintson a <strong>megosztás</strong> ikonra, az a
-            felfelé mutató nyíl a négyszögben.</li>
-          <li>Keresse meg a listában: <strong>Főképernyőhöz adás</strong>.</li>
-          <li>Jobbra fent: <strong>Hozzáadás</strong>.</li>
+          <li>Nyissa meg <strong>Safariban</strong> a beállító linket. Azt a
+            Beállítások képernyőn a <strong>Beállító link a kollégának</strong>
+            gombbal bármikor újra ki tudja másolni.</li>
+          <li>Alul a <strong>megosztás</strong> ikon, az a felfelé mutató nyíl
+            a négyzetben.</li>
+          <li><strong>Főképernyőhöz adás</strong>, majd jobbra fent
+            <strong>Hozzáadás</strong>.</li>
         </ol>
         <div class="figyelem">
           <p>
-            <strong>Safariban kell megnyitni</strong>, nem Chrome-ban. iPhone-on
-            csak a Safari tudja a főképernyőre tenni az alkalmazásokat.
-          </p>
-        </div>
-        <div class="kesz">
-          <p>
-            Ezután az ikonról indul, böngészősáv nélkül és akkor is elindul,
-            ha nincs térerő. A keresés és az árak térerő nélkül is működnek, az
-            utolsó betöltött állapottal.
+            Az iPhone külön kezeli a Safarit és a főképernyőre tett
+            alkalmazást. Ha a főképernyős ikonnál a Beállítások, Állapot
+            résznél mégis az áll, hogy <em>bemutató</em>, akkor ott egyszer
+            nyissa meg a beállító linket is, vagy a Közös adatbázis résznél
+            illessze be a projekt címét és a kulcsot.
           </p>
         </div>
       </section>
 
       <section>
-        <h2><span class="szam">2</span> Ingyenes Supabase fiók</h2>
-        <p>
-          A Supabase az a szolgáltatás, ami a közös adatbázist adja. Ingyenes,
-          bankkártya nem kell hozzá. Ezt a lépést számítógépen egyszerűbb.
-        </p>
-        <ol>
-          <li>Nyissa meg: <code>supabase.com</code>, majd
-            <strong>Start your project</strong>.</li>
-          <li>Regisztráljon e-mail címmel vagy GitHub fiókkal.</li>
-          <li>Ha szervezetet (organization) kér, adjon meg bármilyen nevet,
-            például <code>Autokulcs Doki</code>, a díjcsomag maradjon a
-            <strong>Free</strong>.</li>
-          <li>Hozzon létre egy projektet: <strong>New project</strong>.
-            <ul>
-              <li>Név: <code>autokulcs-arak</code></li>
-              <li>Adatbázis jelszó: kérjen generáltat, vagy adjon meg egy
-                sajátot. <strong>Mentse el magának</strong>, például írja be a
-                telefon jegyzeteibe. Ez nem ugyanaz, mint a belépési jelszó
-                és később nem látszik újra.</li>
-              <li>Régió (region): a legközelebbi európai, például
-                <strong>Frankfurt</strong> vagy <strong>Central EU</strong>.</li>
-            </ul>
-          </li>
-          <li>Indítsa el és várjon 1, 2 percet, amíg elkészül.</li>
-        </ol>
-        <div class="figyelem">
-          <p>
-            Az ingyenes csomagban a Supabase alvó állapotba teheti a projektet,
-            ha egy hétig senki nem nyitja meg. Ilyenkor az alkalmazás nem éri
-            el az adatokat és a legutóbb letöltött árakat mutatja. A
-            supabase.com oldalon egy gombbal vissza lehet indítani. Ha
-            hetente használják, ez fel sem merül.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2><span class="szam">3</span> A táblák létrehozása</h2>
-        <p>
-          Ez egy bemásolás, érteni nem kell hozzá. Ettől lesznek az
-          adatbázisban a megfelelő helyek az autóknak és az áraknak és ettől
-          lesz az adatbázis kívülről zárt.
-        </p>
-        <ol>
-          <li>A Supabase bal oldali menüjében:
-            <strong>SQL Editor</strong>.</li>
-          <li><strong>New query</strong> vagy a nagy üres beírómező.</li>
-          <li>Nyissa meg másik lapon ezt a fájlt:
-            <a href="supabase.sql">supabase.sql</a>, jelölje ki az egészet és
-            másolja ki.</li>
-          <li>Illessze be az SQL Editorba, majd <strong>Run</strong>.</li>
-        </ol>
-        <p>
-          Ha a válasz <em>Success</em>, kész. Ez a fájl kétszer is
-          lefuttatható, nem csinál kárt.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="szam">4</span> A két belépés létrehozása</h2>
-        <p>Egy Önnek, egy a kollégának.</p>
-        <ol>
-          <li>Bal oldali menü: <strong>Authentication</strong>, majd
-            <strong>Users</strong>.</li>
-          <li><strong>Add user</strong>, azon belül
-            <strong>Create new user</strong>.</li>
-          <li>Adja meg az e-mail címet és egy jelszót. Ha van
-            <strong>Auto Confirm User</strong> jelölő, kapcsolja be: így nem
-            kell e-mailt visszaigazolni.</li>
-          <li>Hozza létre, majd ugyanígy a másodikat is.</li>
-        </ol>
-        <div class="figyelem">
-          <p>
-            A kolléga jelszavát <strong>ne SMS-ben küldje el</strong>, hanem
-            mondja el neki. Ezzel a jelszóval a munkadíjakat látja, tehát
-            érdemes másikat adni, mint amit máshol használ.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2><span class="szam">5</span> Ki írhatja át az árakat</h2>
-        <p>
-          Alapból senki. Ebben a lépésben állítja be, hogy Ön legyen az
-          adminisztrátor, a kolléga pedig csak olvasni tudjon. Enélkül az
-          alkalmazásban nem fog megjelenni a szerkesztés.
-        </p>
-        <ol>
-          <li>Menjen vissza az <strong>SQL Editor</strong>ba, új beírómezőbe.</li>
-          <li>Másolja be az alábbi sorokat, de előbb
-            <strong>írja át a saját e-mail címét</strong> a megfelelő helyen.</li>
-          <li><strong>Run</strong>.</li>
-        </ol>
-<pre id="szerep-sql">insert into public.profilok (felhasznalo, szerep, nev)
-select id,
-       case when email = 'ide-a-sajat-email-cime' then 'admin' else 'nezo' end,
-       split_part(email, '@', 1)
-from auth.users
-on conflict (felhasznalo) do update set szerep = excluded.szerep;</pre>
-        <button class="masol" data-masol="szerep-sql">Szöveg másolása</button>
-        <p>
-          Ettől minden létező belépés megkapja a szerepét: az Ön címe
-          adminisztrátort, minden más nézőt. Ha később új belépést hoz létre,
-          ezt a részt futtassa le újra.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="szam">6</span> A két adat beillesztése az alkalmazásba</h2>
-        <p>
-          Az alkalmazásnak meg kell tudnia, melyik adatbázishoz kapcsolódjon.
-          Ehhez két adat kell a Supabase projektből.
-        </p>
-        <ol>
-          <li>A Supabase-ben nyissa meg a projekt beállításait: a bal oldali
-            menü alján <strong>Project Settings</strong> vagy a fogaskerék,
-            azon belül <strong>API</strong> vagy <strong>API Keys</strong>.</li>
-          <li>Keresse meg ezt a kettőt:
-            <ul>
-              <li><strong>Project URL</strong>: így néz ki:
-                <code>https://valami.supabase.co</code></li>
-              <li>A <strong>nyilvános kulcs</strong>. A neve a felületen
-                <code>anon</code>, <code>anon public</code> vagy
-                <code>publishable</code>. Egy hosszú karaktersor. Fontos: NEM
-                a <code>service_role</code> vagy <code>secret</code> nevű,
-                azt soha ne adja ki.</li>
-            </ul>
-          </li>
-          <li>Az árkereső alkalmazásban koppintson jobbra fent a
-            <strong>fogaskerékre</strong>, majd a <strong>Közös adatbázis</strong>
-            résznél illessze be a két adatot és nyomja meg a
-            <strong>Bekapcsolás</strong> gombot.</li>
-        </ol>
-        <div class="kesz">
-          <p>
-            Az alkalmazás újraindul és belépést kér. Lépjen be azzal az
-            e-mail címmel és jelszóval, amit a 4. lépésben létrehozott.
-          </p>
-        </div>
-        <div class="figyelem">
-          <p>
-            Ez a két adat nem titok, a nyilvános kulcs pont erre való. A
-            védelmet a belépés adja: jelszó nélkül senki nem látja az árakat.
-          </p>
-          <p>
-            Ha nem találja ezt a két adatot, vagy mást lát a képernyőn, mint
-            ami itt le van írva, küldjön egy képernyőképet és megmondom, hol
-            keresse. A két adatot nyugodtan át is küldheti: ha beépítem az
-            alkalmazásba, akkor a kolléga telefonján már nem kell beilleszteni
-            semmit, csak belépni.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2><span class="szam">7</span> Az autólista feltöltése</h2>
-        <p>
-          Az új adatbázis még üres. Az alkalmazásba beépített autólistát egy
-          koppintással fel tudja tölteni.
-        </p>
-        <ol>
-          <li>Fogaskerék, majd <strong>Autóadatbázis feltöltése</strong>.</li>
-          <li>Várja meg, amíg végez. Ez egy, két percig tarthat, a telefon
-            maradjon bekapcsolva.</li>
-        </ol>
-        <p>
-          Csak egyszer kell és csak akkor tölt fel bármit, ha az adatbázis
-          még üres. Vagyis nem tudja véletlenül felülírni a saját
-          javításait.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="szam">8</span> A kolléga telefonja</h2>
-        <ol>
-          <li>Az 1. lépés szerint tegye fel a főképernyőre.</li>
-          <li>Ha a két adat be van építve az alkalmazásba, csak belépés kell.
-            Ha nincs, a 6. lépés szerint illessze be ott is a két adatot.</li>
-          <li>Lépjen be a kolléga e-mail címével és jelszavával.</li>
-        </ol>
-        <p>
-          A kolléga mindent lát, de nem tud átírni semmit. Így nem fordulhat
-          elő, hogy véletlenül elállítódik egy ár.
-        </p>
-      </section>
-
-      <section>
-        <h2><span class="szam">9</span> Mentés és kiírás</h2>
+        <h2><span class="szam">3</span> Szerkesztés</h2>
         <ul>
-          <li><strong>Biztonsági mentés</strong>: egy fájlba kiírja az összes
-            adatot. Érdemes időnként elküldeni magának e-mailben. Ha az
-            adatbázissal bármi történne, ebből visszaállítható.</li>
-          <li><strong>Kiírás CSV-be</strong>: Excelben megnyitható táblázat az
-            összes autóval és árral.</li>
+          <li><strong>Ár átírása:</strong> koppintson a számra, az egész
+            kijelölődik, írja be az újat. Magától mentődik.</li>
+          <li><strong>Alapárak:</strong> a fogaskerék alatt. Ezek jelennek meg
+            mindenhol, ahol az autóhoz nincs külön ár. Ha egy autónál beír
+            sajátot, ott az lesz érvényes.</li>
+          <li><strong>Ellenőrizve:</strong> koppintson a narancssárga
+            <em>ellenőrizendő</em> címkére, és zöldre vált.</li>
+          <li><strong>Megjegyzés:</strong> a kártya alján a
+            <em>+ Megjegyzés</em> gombbal.</li>
         </ul>
-        <p>Mindkettő a fogaskerék alatt van.</p>
-      </section>
-
-      <section>
-        <h2><span class="szam">10</span> Amit tudni kell az árakról</h2>
         <div class="figyelem">
           <p>
             <strong>A kulcstípusok ellenőrizendő állapotban vannak.</strong>
-            Az alkalmazás évjárat alapján javasolja, hogy egy autóhoz
-            távirányítós vagy keyless kulcs tartozik-e. Ez csak javaslat:
-            nincs olyan megbízható adatbázis, amiből ezt ki lehetett volna
-            venni, kitalálni pedig nem szabad.
-          </p>
-          <p>
-            Ezért minden kulcstípus mellett narancssárga
-            <strong>ELLENŐRIZENDŐ</strong> jelzés áll. Amikor egy autóval
-            dolgozik és látja, hogy a valóságban mi tartozik hozzá,
-            koppintson a jelzésre: onnantól ellenőrzöttként jelenik meg. Ami
-            nem jó, azt javítsa vagy törölje.
-          </p>
-          <p>
-            Így néhány hónap alatt a saját munkájából épül fel egy
-            megbízható lista, kitalált adat nélkül.
+            Az alkalmazás évjárat alapján javasolja, hogy egy autóhoz milyen
+            kulcs tartozik. Ez csak javaslat: nincs olyan megbízható forrás,
+            amiből ezt ki lehetett volna venni, kitalálni pedig nem szabad.
+            Amikor egy autóval dolgozik és látja, mi a valóság, koppintson a
+            címkére. Így a saját munkájából épül fel egy megbízható lista.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2><span class="szam">4</span> Mentés, kiírás</h2>
+        <ul>
+          <li><strong>Biztonsági mentés:</strong> egy fájlba kiírja az összes
+            adatot. Érdemes időnként elkészíteni és elküldeni magának
+            e-mailben.</li>
+          <li><strong>Kiírás CSV-be:</strong> Excelben megnyitható táblázat.</li>
+          <li><strong>Mentés visszatöltése:</strong> ha egyszer baj lenne,
+            ebből áll vissza minden.</li>
+        </ul>
+        <p>Mindhárom a fogaskerék alatt van.</p>
+      </section>
+
+      <section>
+        <h2><span class="szam">5</span> Ha nem jönnek be az árak</h2>
         <p>
-          Az árak az Ön által megadott alapárakkal indulnak: a távirányító
-          nélküli, a távirányítós és a keyless kulcs Add Key ára. Az AKL
-          (minden kulcs elvesztve) ár egyelőre üres, mert ezt nem adta meg.
-          Autónként is megadható külön ár, ilyenkor az alapár helyett az
-          jelenik meg.
+          Ilyenkor az alkalmazás kiírja, hogy nem érte el a közös adatbázist,
+          és ad egy <strong>Újrapróbálom</strong> gombot. Két oka lehet:
+        </p>
+        <ol>
+          <li><strong>Nincs térerő.</strong> Ez a gyakoribb. Egy helyben
+            állva, jobb térerőnél próbálja újra.</li>
+          <li><strong>Alszik az adatbázis.</strong> Az ingyenes csomagban a
+            Supabase alvó állapotba teheti a projektet, ha egy hétig senki nem
+            nyitja meg. Lépjen be a supabase.com oldalon, és a projektnél egy
+            gombbal vissza lehet indítani. Ha hetente használják, ez fel sem
+            merül.</li>
+        </ol>
+        <p>
+          Addig is, amit korábban letöltött, azt látja: a keresés és az árak
+          működnek, csak szerkeszteni nem lehet.
         </p>
       </section>
 
       <footer>
         <p>
-          Ha bármelyik lépésnél elakad, írja meg, melyik számnál és mi
+          Ha bármelyik lépésnél elakad, írja meg, melyik számnál, és mi
           látszik a képernyőn.
         </p>
         <p><a href="./">‹ Vissza az alkalmazáshoz</a></p>
