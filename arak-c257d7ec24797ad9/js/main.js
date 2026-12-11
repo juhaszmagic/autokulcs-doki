@@ -524,10 +524,54 @@ app.addEventListener("focusin", (e) => {
 
 app.addEventListener("focusout", (e) => {
   const t = e.target;
-  if (!t.classList?.contains("ar-mezo")) return;
-  const tisztitott = t.value.replace(/\D/g, "");
-  t.value = tisztitott ? Number(tisztitott).toLocaleString("hu-HU") : "";
+  if (t.classList?.contains("ar-mezo")) {
+    const tisztitott = t.value.replace(/\D/g, "");
+    t.value = tisztitott ? Number(tisztitott).toLocaleString("hu-HU") : "";
+  }
+  // Kilépett a mezőből: ne várjunk tovább, mentsük azonnal.
+  if (t.classList?.contains("ar-mezo") || t.classList?.contains("mezo-megjegyzes")) {
+    mentesekAzonnal();
+  }
 });
+
+/* ------------------------------------------------------------------ */
+/*  Mentés ütemezése                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Gépelés közben nem minden leütésnél mentünk, hanem egy pillanattal
+ * utána. Ez a rövid várakozás viszont veszélyes, ha a tulajdonos közben
+ * kilép az alkalmazásból: az iPhone ilyenkor megállíthatja a
+ * visszaszámlálást, és a beírt szöveg elveszne.
+ *
+ * Ezért a függő mentéseket itt tartjuk nyilván, és azonnal elküldjük
+ * őket, amint a mezőből kilép, vagy ha az alkalmazás háttérbe kerül.
+ */
+const fuggoMentesek = new Map();
+
+function mentesUtemez(azonosito, mentes, kesleltetes) {
+  const regi = fuggoMentesek.get(azonosito);
+  if (regi) clearTimeout(regi.ido);
+  const ido = setTimeout(() => {
+    fuggoMentesek.delete(azonosito);
+    mentes().then(mentesJelzes);
+  }, kesleltetes);
+  fuggoMentesek.set(azonosito, { ido, mentes });
+}
+
+function mentesekAzonnal() {
+  for (const [azonosito, elem] of fuggoMentesek) {
+    clearTimeout(elem.ido);
+    fuggoMentesek.delete(azonosito);
+    elem.mentes().then(mentesJelzes);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) mentesekAzonnal();
+});
+
+window.addEventListener("pagehide", mentesekAzonnal);
 
 let gepelesIdozito = null;
 
@@ -548,9 +592,9 @@ app.addEventListener("input", (e) => {
     const tisztitott = t.value.replace(/\D/g, "");
     const ertek = tisztitott === "" ? null : Number(tisztitott);
     const mezo = t.classList.contains("mezo-addkey") ? "addKey" : "akl";
-    clearTimeout(t._ido);
-    t._ido = setTimeout(
-      () => kulcsMentes(gen, kulcs, { [mezo]: ertek }).then(mentesJelzes),
+    mentesUtemez(
+      `kulcs:${t.dataset.gen}:${t.dataset.kulcs}:${mezo}`,
+      () => kulcsMentes(gen, kulcs, { [mezo]: ertek }),
       500,
     );
     return;
@@ -559,9 +603,8 @@ app.addEventListener("input", (e) => {
   if (t.classList.contains("mezo-megjegyzes")) {
     const { gen } = keresGen(t.dataset.gen, null);
     if (!gen) return;
-    clearTimeout(t._ido);
     const szoveg = t.value;
-    t._ido = setTimeout(() => megjegyzesMentes(gen, szoveg).then(mentesJelzes), 600);
+    mentesUtemez(`megjegyzes:${t.dataset.gen}`, () => megjegyzesMentes(gen, szoveg), 600);
     return;
   }
 
@@ -569,8 +612,7 @@ app.addEventListener("input", (e) => {
     const tipus = t.closest(".alapar-sor").dataset.tipus;
     const mezo = t.classList.contains("alap-addkey") ? "addKey" : "akl";
     const ertek = t.value === "" ? null : Number(t.value);
-    clearTimeout(t._ido);
-    t._ido = setTimeout(() => alapArMentes(tipus, mezo, ertek).then(mentesJelzes), 500);
+    mentesUtemez(`alapar:${tipus}:${mezo}`, () => alapArMentes(tipus, mezo, ertek), 500);
   }
 });
 
@@ -757,7 +799,9 @@ function keresGen(genId, kulcsId) {
   if (allapot.mod === "online" && allapot.belepve) {
     // Előtérbe hozáskor frissítünk, hogy a másik telefon módosítása is látszódjon.
     document.addEventListener("visibilitychange", async () => {
-      if (!document.hidden) {
+      // Csak akkor töltünk újra, ha nincs elküldetlen módosítás:
+      // különben a frissen beírt szöveget írná felül a régi adat.
+      if (!document.hidden && fuggoMentesek.size === 0) {
         await ujratolt();
         rajzol();
       }
