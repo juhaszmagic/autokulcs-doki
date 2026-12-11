@@ -52,10 +52,18 @@ function helyiKapcsolat() {
 /**
  * Beállító link: a cím végén `#b=...` alakban viszi a két adatot.
  *
- * Ez teszi egyszerűvé a kolléga telefonját: egyszer megnyitja a
- * linket, és onnantól ugyanazt az adatbázist használja, beírás
- * nélkül. A `#` utáni rész a böngészőben marad, a webszerverhez el
- * sem jut, és megnyitás után rögtön ki is vesszük a címsorból.
+ * Ez teszi egyszerűvé a másik telefont: egyszer megnyitja a linket, és
+ * onnantól ugyanazt az adatbázist használja, beírás nélkül. A `#` utáni
+ * rész a böngészőben marad, a webszerverhez el sem jut.
+ *
+ * ⚠️ A címsorban SZÁNDÉKOSAN ott hagyjuk. Az iPhone külön tárolót ad a
+ *    Safarinak és a főképernyőre tett alkalmazásnak, ezért a Safariban
+ *    elvégzett beállítás az ikonos változathoz nem jut el. Ha viszont a
+ *    cím a `#b=` résszel együtt kerül ki a főképernyőre, az alkalmazás
+ *    minden indításkor magától beállítja magát.
+ *
+ *    Megtörtént eset, 2026-12-11: Safariban ment a szerkesztés, az
+ *    ikonról indítva viszont a bemutató változat jött elő.
  */
 function linkbolOlvas() {
   const jel = "#b=";
@@ -66,7 +74,6 @@ function linkbolOlvas() {
     /** Az `n` jelzi, hogy ez csak nézős link: azzal nem lehet szerkeszteni. */
     const tiszta = { url: String(adat.u), kulcs: String(adat.k), nezo: Boolean(adat.n) };
     localStorage.setItem(TAR_KULCS, JSON.stringify(tiszta));
-    history.replaceState(null, "", location.pathname + location.search);
     return tiszta;
   } catch {
     return null;
