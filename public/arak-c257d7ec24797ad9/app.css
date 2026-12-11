@@ -372,61 +372,93 @@ body {
   color: var(--ink-500);
 }
 
-/* ---- Szerkesztés (csak adminnak) ---- */
+/* ---- Szerkesztés: maguk az árak a beírómezők ---- */
 
-.szerkeszto {
-  margin-top: 14px;
-  border-top: 1px solid var(--ink-100);
-  padding-top: 10px;
+/**
+ * Nincs külön szerkesztő képernyő: a tulajdonos rákoppint az árra és
+ * átírja. Ezért az ár mező látszatra ugyanolyan, mint a kiírt ár,
+ * csak egy halvány vonal jelzi alatta, hogy írható.
+ */
+label.ar-doboz {
+  display: block;
+  position: relative;
+  cursor: text;
 }
 
-.szerkeszto > summary {
-  list-style: none;
-  cursor: pointer;
+input.ar-mezo {
+  width: 100%;
+  margin: 0;
+  padding: 0 22px 0 0;
+  border: 0;
+  border-bottom: 2px dashed var(--ink-300);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-900);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  -webkit-appearance: none;
+}
+
+input.ar-mezo::placeholder {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+input.ar-mezo:focus {
+  outline: none;
+  border-bottom-color: var(--brand-600);
+}
+
+.ar-ft {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 15px;
   font-weight: 700;
+  color: var(--ink-500);
+  pointer-events: none;
+}
+
+/* Koppintásra váltó címkék. */
+button.cimke {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.cimke.figyelem {
+  border-color: var(--accent-600);
+}
+
+/* A fájlválasztó gombnak kinéző címkéje. */
+.fajl-gomb {
+  display: inline-block;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.megjegyzes-gomb {
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: 1px dashed var(--ink-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-600);
+  font: inherit;
   font-size: 14px;
-  color: var(--brand-600);
-  padding: 6px 0;
 }
 
-.szerkeszto > summary::-webkit-details-marker {
-  display: none;
-}
-
-.szerkeszto > summary::before {
-  content: "✎ ";
-}
-
-.szerkeszto[open] > summary::before {
-  content: "✕ ";
-}
-
-.ar-szerk,
 .megjegyzes-szerk {
-  margin-top: 10px;
+  margin-top: 12px;
   padding: 11px;
   background: var(--ink-50);
   border-radius: 12px;
   border: 1px dashed var(--ink-300);
-}
-
-.szerk-nev {
-  margin: 0 0 8px;
-  font-weight: 700;
-  font-size: 14.5px;
-}
-
-.szerk-mezok {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-}
-
-.ar-szerk .kapcsolok {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 9px;
 }
 
 /* Sikertelen mentés jelzése, a képernyő alján. */
@@ -643,7 +675,6 @@ textarea {
     color: #f2f4f0;
   }
   .ar-doboz,
-  .ar-szerk,
   .megjegyzes-szerk {
     background: #262b23;
     border-color: #3a4136;
@@ -663,6 +694,17 @@ textarea {
   .kulcs-rajz {
     background: #24332a;
     color: #9dc3a8;
+  }
+  input.ar-mezo {
+    color: #f2f4f0;
+    border-bottom-color: #3f4840;
+  }
+  input.ar-mezo:focus {
+    border-bottom-color: #9dc3a8;
+  }
+  .megjegyzes-gomb {
+    border-color: #3a4136;
+    color: #a8b0a6;
   }
   .bemutato-sav {
     background: #33231a;

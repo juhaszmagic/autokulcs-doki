@@ -505,6 +505,40 @@ export function mentesFajlba() {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Biztonsági mentés visszatöltése. Ez az ellenpárja a mentésnek: ha a
+ * telefonról bármiért eltűnnének az adatok (törölt alkalmazás, új
+ * telefon), ebből állnak vissza.
+ *
+ * ⚠️ Felülírja a jelenlegi adatokat, ezért a felület rákérdez.
+ */
+export async function visszatoltes(fajl) {
+  if (allapot.mod !== "bemutato") {
+    return {
+      ok: false,
+      uzenet: "A közös adatbázisba visszatölteni csak segítséggel lehet, szóljon.",
+    };
+  }
+
+  let adat;
+  try {
+    adat = JSON.parse(await fajl.text());
+  } catch {
+    return { ok: false, uzenet: "Ez a fájl nem biztonsági mentés." };
+  }
+
+  if (!adat?.markak?.length) {
+    return { ok: false, uzenet: "A fájlban nincsenek autók." };
+  }
+
+  allapot.markak = adat.markak;
+  if (adat.alapArak) allapot.alapArak = adat.alapArak;
+  helyiMent();
+
+  const db = adat.markak.length;
+  return { ok: true, uzenet: `Visszatöltve, ${db} márka.` };
+}
+
 /** CSV az árakról, Excelben is megnyitható. */
 export function csvExport() {
   const sorok = [["Márka", "Modell", "Generáció", "Évtől", "Évig", "Kulcstípus", "Elérhetőség", "Állapot", "Add Key (Ft)", "AKL (Ft)", "Megjegyzés"]];
