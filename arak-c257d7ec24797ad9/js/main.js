@@ -36,7 +36,7 @@ import {
  * telefonos segítségnél egyértelmű legyen, melyik változat fut.
  * Frissítéskor a `sw.js` VERZIO sorával együtt kell növelni.
  */
-const VALTOZAT = "v11";
+const VALTOZAT = "v12";
 
 const $ = (s) => document.querySelector(s);
 const app = $("#app");
