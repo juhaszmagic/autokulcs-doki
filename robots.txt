@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
+Disallow: /kulcsarak/
 
 Host: https://autokulcsdoki.hu
 Sitemap: https://autokulcsdoki.hu/sitemap.xml
