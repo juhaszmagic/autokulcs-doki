@@ -15,7 +15,7 @@
  * ============================================================================
  */
 
-const VERZIO = "autokulcs-arak-v5";
+const VERZIO = "autokulcs-arak-v6";
 
 const FAJLOK = [
   "./",
