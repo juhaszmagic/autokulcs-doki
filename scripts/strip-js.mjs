@@ -93,10 +93,10 @@ if (clientComponents.length > 0) {
 /* ------------------------------------------------------------------ */
 
 /**
- * ⚠️ KIVÉTEL: a /kulcsarak/ mappa.
+ * ⚠️ KIVÉTEL: a /arak-c257d7ec24797ad9/ mappa.
  *
  * Ott nem a weboldal egy aloldala van, hanem a tulajdonos belső
- * árkereső alkalmazása (a `public/kulcsarak/` mappából kerül ide).
+ * árkereső alkalmazása (a `public/arak-c257d7ec24797ad9/` mappából kerül ide).
  * Az működéséhez tényleg kell JavaScript, és nem is a Next.js
  * készítette. Ha innen kiszednénk a <script> hivatkozást, az
  * alkalmazás üres képernyőt adna.
@@ -104,7 +104,7 @@ if (clientComponents.length > 0) {
  * A weboldal saját oldalain ettől semmi nem változik: azok továbbra
  * is 0 kB kliensoldali JavaScripttel mennek ki.
  */
-const KIHAGYOTT_MAPPAK = ["kulcsarak"];
+const KIHAGYOTT_MAPPAK = ["arak-c257d7ec24797ad9"];
 
 const kihagyando = (file) => {
   const rel = path.relative(OUT, file).split(path.sep);

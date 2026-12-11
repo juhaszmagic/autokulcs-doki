@@ -54,15 +54,15 @@ function routeOf(file) {
 /* ---------------- futtatás ---------------- */
 
 /**
- * ⚠️ KIVÉTEL: a /kulcsarak/ mappa.
+ * ⚠️ KIVÉTEL: a /arak-c257d7ec24797ad9/ mappa.
  *
  * Ott a tulajdonos belső árkereső alkalmazása van (a
- * `public/kulcsarak/` mappából), nem a weboldal egy aloldala. Nincs
+ * `public/arak-c257d7ec24797ad9/` mappából), nem a weboldal egy aloldala. Nincs
  * canonical linkje és a keresőkben sincs keresnivalója (noindex),
  * ezért a SEO-ellenőrzésből kimarad. A `strip-js.mjs` ugyanígy
  * kihagyja.
  */
-const KIHAGYOTT_MAPPAK = ["kulcsarak"];
+const KIHAGYOTT_MAPPAK = ["arak-c257d7ec24797ad9"];
 
 const files = (await walk(OUT, ".html"))
   .filter((file) => !KIHAGYOTT_MAPPAK.includes(path.relative(OUT, file).split(path.sep)[0]))

@@ -147,24 +147,31 @@ felsorolja a cikkeket, a cikkoldal alján pedig megjelenik egy átvezető
 blokk, ha a cikk szerepel valamelyik márka listájában. Ehhez elég a
 `brands.ts`-ben felvenni a cikk slugját, a cikkben nincs teendő.
 
-## A belső árkereső alkalmazás: `public/kulcsarak/`
+## A belső árkereső alkalmazás: `public/arak-c257d7ec24797ad9/`
 
 ⚠️ **Ez nem a weboldal része, csak ugyanonnan szolgáljuk ki.** A
 tulajdonos és a kollégája belső munkaeszköze: autó keresése, kulcstípus,
-Add Key és AKL ár. Címe: `autokulcsdoki.hu/kulcsarak/`, jelszó védi,
+Add Key és AKL ár. Címe: `autokulcsdoki.hu/arak-c257d7ec24797ad9/`, jelszó védi,
 `noindex`, a weboldalról **nem hivatkozunk rá** és ne is hivatkozzunk.
 
 Miért a `public/` mappában van: így a weboldal buildje viszi ki, tehát a
 tulajdonosnak nem kell külön tárhely, külön domain, külön regisztráció.
 Egy helyen készül, egy lépésben megy ki.
 
-Ehhez három helyen van kivétel, ezeket **ne vegye ki senki**:
+Ehhez két helyen van kivétel, ezeket **ne vegye ki senki**:
 
 | Hol | Mi | Mi történik, ha eltűnik |
 |---|---|---|
 | `scripts/strip-js.mjs` | `KIHAGYOTT_MAPPAK` | kiszedné az alkalmazás JS-ét, üres képernyő |
 | `scripts/audit.mjs` | `KIHAGYOTT_MAPPAK` | SEO-hibát jelentene egy nem SEO-oldalra |
-| `app/robots.ts` | `disallow: "/kulcsarak/"` | a Google indexelni kezdené |
+
+⚠️ **A mappa neve maga a védelem**, ezért a cím nem kerülhet olyan
+helyre, ami nyilvános: se a `robots.txt`-be (azt bárki megnyithatja),
+se a sitemapbe, se egyetlen oldal szövegébe vagy linkjébe. A keresőktől
+az alkalmazás `noindex` jelzése és az védi, hogy semmi nem hivatkozik
+rá. Ha a cím valahogy mégis kikerülne, új véletlen nevet kell adni a
+mappának (`openssl rand -hex 8`), és a tulajdonosnak újra ki kell
+tennie a főképernyőre.
 
 A **0 kB kliensoldali JavaScript** szabály a weboldalra vonatkozik és
 továbbra is érvényes: az audit most is 0 kB-ot mér a 45 oldalon. Az

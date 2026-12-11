@@ -301,6 +301,18 @@ body {
   font-weight: 700;
 }
 
+/* Rajz a kulcsfajtáról, az ár fölött. */
+.kulcs-rajz {
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--brand-100);
+  color: var(--brand-600);
+}
+
 .cimke {
   font-size: 11.5px;
   font-weight: 700;
@@ -565,6 +577,9 @@ textarea {
 .alapar-nev {
   grid-column: 1 / -1;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ---- Belépés ---- */
@@ -644,6 +659,10 @@ textarea {
   }
   .sugo em {
     background: #2c322a;
+  }
+  .kulcs-rajz {
+    background: #24332a;
+    color: #9dc3a8;
   }
   .bemutato-sav {
     background: #33231a;
