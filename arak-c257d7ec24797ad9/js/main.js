@@ -31,6 +31,13 @@ import {
   SUPABASE_URL,
 } from "./beallitas.js";
 
+/**
+ * Az alkalmazás változatszáma. A Beállítások képernyőn látszik, hogy
+ * telefonos segítségnél egyértelmű legyen, melyik változat fut.
+ * Frissítéskor a `sw.js` VERZIO sorával együtt kell növelni.
+ */
+const VALTOZAT = "v11";
+
 const $ = (s) => document.querySelector(s);
 const app = $("#app");
 
@@ -442,7 +449,8 @@ function adminNezet() {
             ? "Szerkesztés: <strong>bekapcsolva</strong>, minden árat át tud írni"
             : `Szerkesztés: <strong>${csakNezo() ? "kikapcsolva, csak megtekintés" : "bekapcsolva"}</strong>`
         }<br>
-        Adatbázis: ${db.marka} márka, ${db.modell} modell, ${db.gen} generáció
+        Adatbázis: ${db.marka} márka, ${db.modell} modell, ${db.gen} generáció<br>
+        Változat: <strong>${VALTOZAT}</strong>
       </p>
 
     </section>

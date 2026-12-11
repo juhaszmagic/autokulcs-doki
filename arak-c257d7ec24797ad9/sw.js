@@ -15,7 +15,7 @@
  * ============================================================================
  */
 
-const VERZIO = "autokulcs-arak-v10";
+const VERZIO = "autokulcs-arak-v11";
 
 const FAJLOK = [
   "./",
@@ -60,13 +60,20 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
   if (e.request.method !== "GET") return;
 
-  // Az alkalmazás saját fájljai: előbb a hálózat, ha nincs, a tárolt
-  // változat. Így a frissítés azonnal látszik, offline pedig működik.
+  /**
+   * Az alkalmazás saját fájljai: előbb a hálózat, ha nincs, a tárolt
+   * változat. Így a frissítés azonnal látszik, offline pedig működik.
+   *
+   * ⚠️ A `cache: "reload"` fontos. Enélkül a böngésző saját gyorsítótára
+   *    még akár tíz percig a régi fájlt adja vissza, és a telefonon a
+   *    régi változat marad, pedig a frissítés már kint van. Megtörtént
+   *    eset, 2026-12-11.
+   */
   e.respondWith(
-    fetch(e.request)
+    fetch(new Request(e.request.url, { cache: "reload", credentials: "same-origin" }))
       .then((valasz) => {
         const masolat = valasz.clone();
-        caches.open(VERZIO).then((c) => c.put(e.request, masolat));
+        caches.open(VERZIO).then((c) => c.put(e.request, masolat)).catch(() => {});
         return valasz;
       })
       .catch(() => caches.match(e.request).then((v) => v ?? caches.match("./index.html"))),
