@@ -20,6 +20,7 @@ import {
   alapArMentes,
   mentesFajlba,
   csvExport,
+  visszatoltes,
   feltoltes,
 } from "./adatok.js";
 import { KULCS_NEVEK, KULCS_SORREND, darabszam } from "../adatok/autok.js";
@@ -66,6 +67,9 @@ const norm = (s) =>
  * kolléga telefonján úgysem jelenne meg.
  */
 const admin = () => allapot.szerep === "admin" && !allapot.offline;
+
+/** Ugyanaz, csak beszédesebb néven ott, ahol a szerkesztésről van szó. */
+const szerkeszthet = admin;
 
 /**
  * Ha egy mentés nem sikerült (például elment a térerő), azt látni kell.
@@ -165,58 +169,89 @@ function kulcsRajz(tipus) {
     stroke-linecap="round" stroke-linejoin="round">${alak}</svg>`;
 }
 
-function arSor(k) {
-  const addKey = ft(k.addKey ?? allapot.alapArak[k.tipus]?.addKey);
-  const akl = ft(k.akl ?? allapot.alapArak[k.tipus]?.akl);
+/** Szám szóközös alakban, Ft nélkül: 45 000 */
+const szam = (n) =>
+  n == null || n === "" ? "" : Number(n).toLocaleString("hu-HU");
+
+/**
+ * Egy kulcstípus sora az árakkal.
+ *
+ * Szerkeszthető módban az árak maguk a beírómezők: nincs külön
+ * szerkesztő képernyő, rákoppint a számra és átírja. A címkék
+ * (ellenőrizve, felszereltségfüggő) ugyanígy koppintásra váltanak.
+ */
+function arSor(g, k) {
+  const sajatAdd = k.addKey != null;
+  const sajatAkl = k.akl != null;
+  const addErtek = k.addKey ?? allapot.alapArak[k.tipus]?.addKey;
+  const aklErtek = k.akl ?? allapot.alapArak[k.tipus]?.akl;
   const ellenorizendo = k.allapot !== "ellenorizve";
+  const azon = `data-gen="${esc(g.id)}" data-kulcs="${esc(k.id ?? k.tipus)}"`;
+
+  const doboz = (cimke, ertek, sajat, osztaly, uresSzoveg) =>
+    szerkeszthet()
+      ? `<label class="ar-doboz">
+           <span class="ar-cimke">${cimke}${sajat ? "" : ertek != null ? " · alapár" : ""}</span>
+           <input class="ar-szam ar-mezo ${osztaly}" type="text" inputmode="numeric"
+                  enterkeyhint="done" ${azon}
+                  value="${szam(ertek)}" placeholder="${uresSzoveg}">
+           <span class="ar-ft">${ertek != null ? "Ft" : ""}</span>
+         </label>`
+      : `<div class="ar-doboz">
+           <span class="ar-cimke">${cimke}</span>
+           <span class="ar-szam${ertek == null ? " ures" : ""}">${ft(ertek) ?? uresSzoveg}</span>
+         </div>`;
 
   return `
     <div class="ar-sor">
       <div class="ar-fej">
         ${kulcsRajz(k.tipus)}
         <span class="ar-tipus">${esc(KULCS_NEVEK[k.tipus] ?? k.tipus)}</span>
-        ${k.elerhetoseg === "opcionalis" ? '<span class="cimke halvany">felszereltségfüggő</span>' : ""}
-        ${ellenorizendo ? '<span class="cimke figyelem">ellenőrizendő</span>' : '<span class="cimke rendben">ellenőrizve</span>'}
+        ${
+          szerkeszthet()
+            ? `<button class="cimke ${k.elerhetoseg === "opcionalis" ? "halvany" : "rendben"}"
+                       data-muvelet="elerhetoseg" ${azon}>
+                 ${k.elerhetoseg === "opcionalis" ? "felszereltségfüggő" : "gyári alap"}
+               </button>
+               <button class="cimke ${ellenorizendo ? "figyelem" : "rendben"}"
+                       data-muvelet="ellenoriz" ${azon}>
+                 ${ellenorizendo ? "ellenőrizendő" : "✓ ellenőrizve"}
+               </button>`
+            : `${k.elerhetoseg === "opcionalis" ? '<span class="cimke halvany">felszereltségfüggő</span>' : ""}
+               ${ellenorizendo ? '<span class="cimke figyelem">ellenőrizendő</span>' : '<span class="cimke rendben">ellenőrizve</span>'}`
+        }
       </div>
       <div class="ar-ertekek">
-        <div class="ar-doboz">
-          <span class="ar-cimke">Add Key</span>
-          <span class="ar-szam">${addKey ?? "nincs megadva"}</span>
-        </div>
-        <div class="ar-doboz">
-          <span class="ar-cimke">AKL</span>
-          <span class="ar-szam${akl ? "" : " ures"}">${akl ?? "nincs megadva"}</span>
-        </div>
+        ${doboz("Add Key", addErtek, sajatAdd, "mezo-addkey", "nincs megadva")}
+        ${doboz("AKL", aklErtek, sajatAkl, "mezo-akl", "nincs megadva")}
       </div>
     </div>`;
 }
 
-/** A szerkesztő mezők egy kulcstípushoz. Csak adminnak, összecsukva. */
-function arSzerk(g, k) {
-  const ellenorizendo = k.allapot !== "ellenorizve";
+/**
+ * A megjegyzés az autóhoz. Ha van szövege, látszik. Ha nincs, csak egy
+ * halvány gomb, hogy ne foglaljon helyet a keresés közben.
+ */
+function megjegyzesBlokk(gen) {
+  if (!szerkeszthet()) {
+    return gen.megjegyzes
+      ? `<div class="megjegyzes"><strong>Megjegyzés</strong><p>${esc(gen.megjegyzes)}</p></div>`
+      : "";
+  }
+
+  const nyitva = gen.megjegyzes || nyitottSzerkesztok.has(gen.id);
+  if (!nyitva) {
+    return `<button class="megjegyzes-gomb" data-megjegyzes="${esc(gen.id)}">
+              + Megjegyzés
+            </button>`;
+  }
+
   return `
-    <div class="ar-szerk" data-gen="${esc(g.id)}" data-kulcs="${esc(k.id ?? k.tipus)}">
-      <p class="szerk-nev">${esc(KULCS_NEVEK[k.tipus] ?? k.tipus)}</p>
-      <div class="szerk-mezok">
-        <label>Add Key
-          <input type="number" inputmode="numeric" class="mezo-addkey"
-                 value="${k.addKey ?? ""}"
-                 placeholder="${allapot.alapArak[k.tipus]?.addKey ?? ""}">
-        </label>
-        <label>AKL
-          <input type="number" inputmode="numeric" class="mezo-akl"
-                 value="${k.akl ?? ""}"
-                 placeholder="${allapot.alapArak[k.tipus]?.akl ?? "nincs"}">
-        </label>
-      </div>
-      <div class="kapcsolok">
-        <button class="gomb kicsi${ellenorizendo ? " halvany" : " aktiv"}" data-muvelet="ellenoriz">
-          ${ellenorizendo ? "Ellenőrzöttnek jelölöm" : "✓ Ellenőrizve"}
-        </button>
-        <button class="gomb kicsi halvany" data-muvelet="elerhetoseg">
-          ${k.elerhetoseg === "opcionalis" ? "Felszereltségfüggő" : "Gyári alap"}
-        </button>
-      </div>
+    <div class="megjegyzes-szerk">
+      <label>Megjegyzés
+        <textarea rows="3" class="mezo-megjegyzes" data-gen="${esc(gen.id)}"
+          placeholder="Programozási tudnivaló, eltérés, árazási megjegyzés…">${esc(gen.megjegyzes)}</textarea>
+      </label>
     </div>`;
 }
 
@@ -232,26 +267,8 @@ function talalatKartya(t) {
         <h2>${esc(marka.nev)} ${esc(modell.nev)}</h2>
         <p class="alcim">${esc(gen.nev)} · ${esc(evek(gen))}</p>
       </header>
-      ${kulcsok.map((k) => arSor(k)).join("")}
-      ${
-        gen.megjegyzes
-          ? `<div class="megjegyzes"><strong>Megjegyzés</strong><p>${esc(gen.megjegyzes)}</p></div>`
-          : ""
-      }
-      ${
-        admin()
-          ? `<details class="szerkeszto" data-gen="${esc(gen.id)}"${nyitottSzerkesztok.has(gen.id) ? " open" : ""}>
-               <summary>Szerkesztés</summary>
-               ${kulcsok.map((k) => arSzerk(gen, k)).join("")}
-               <div class="megjegyzes-szerk">
-                 <label>Megjegyzés
-                   <textarea rows="3" class="mezo-megjegyzes" data-gen="${esc(gen.id)}"
-                     placeholder="Programozási tudnivaló, eltérés, árazási megjegyzés…">${esc(gen.megjegyzes)}</textarea>
-                 </label>
-               </div>
-             </details>`
-          : ""
-      }
+      ${kulcsok.map((k) => arSor(gen, k)).join("")}
+      ${megjegyzesBlokk(gen)}
     </article>`;
 }
 
@@ -270,9 +287,7 @@ function keresoNezet() {
    */
   const bemutatoSav =
     allapot.mod === "bemutato"
-      ? `<p class="bemutato-sav">Bemutató mód: az itt beírt árak csak ezen a
-           telefonon vannak meg. A közös adatbázis bekapcsolása:
-           <a href="telepites.html">útmutató</a>.</p>`
+      ? ""
       : allapot.offline
         ? `<p class="bemutato-sav">Nincs kapcsolat az adatbázissal. A legutóbb
              letöltött árakat látja, szerkeszteni most nem lehet.</p>`
@@ -292,7 +307,11 @@ function keresoNezet() {
           )
           .join("")}
       </div>
-      <p class="laberc">${db.marka} márka · ${db.modell} modell · ${db.gen} generáció</p>`;
+      <p class="laberc">${db.marka} márka · ${db.modell} modell · ${db.gen} generáció${
+        allapot.mod === "bemutato"
+          ? "<br>Az átírt árak ezen a telefonon maradnak meg."
+          : ""
+      }</p>`;
   } else if (lista.length === 0) {
     torzs = `<p class="ures">Nincs találat. Próbálja rövidebben, például csak a modell nevével.</p>`;
   } else {
@@ -366,8 +385,14 @@ function adminNezet() {
         <button class="gomb" id="mentes-json">Biztonsági mentés</button>
         <button class="gomb halvany" id="mentes-csv">Kiírás CSV-be</button>
       </div>
-      <p class="sugo">A CSV Excelben megnyitható. A biztonsági mentés minden adatot
-        tartalmaz, ezt érdemes időnként elküldeni magának e-mailben.</p>
+      <p class="sugo">⚠️ Az árak ezen a telefonon vannak megmentve, ezért a
+        biztonsági mentés fontos: készítse el időnként és küldje el magának
+        e-mailben. Új telefonon abból áll vissza minden. A CSV Excelben
+        megnyitható táblázat.</p>
+      <label class="gomb halvany fajl-gomb">Mentés visszatöltése
+        <input type="file" id="visszatoltes" accept="application/json,.json" hidden>
+      </label>
+      <p class="sugo" id="visszatoltes-allapot"></p>
     </section>
 
     ${
@@ -387,7 +412,11 @@ function adminNezet() {
       <h2>Állapot</h2>
       <p class="sugo">
         Mód: <strong>${allapot.mod === "online" ? "online, közös adatbázis" : "bemutató, csak ezen a telefonon"}</strong>${allapot.offline ? ", <strong>jelenleg nincs kapcsolat</strong>" : ""}<br>
-        Belépve: <strong>${esc(allapot.email)}</strong> (${admin() ? "adminisztrátor" : "megtekintő"})<br>
+        ${
+          allapot.mod === "bemutato"
+            ? "Szerkesztés: <strong>bekapcsolva</strong>, minden árat át tud írni"
+            : `Belépve: <strong>${esc(allapot.email)}</strong> (${admin() ? "adminisztrátor" : "megtekintő"})`
+        }<br>
         Adatbázis: ${db.marka} márka, ${db.modell} modell, ${db.gen} generáció
       </p>
       ${allapot.mod === "online" ? '<button class="gomb halvany" id="kilepes">Kijelentkezés</button>' : ""}
@@ -491,6 +520,30 @@ function rajzol() {
 /*  Események                                                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Ármezőbe lépve a puszta szám látszik (45000), hogy könnyen át
+ * lehessen írni, kilépve pedig a jól olvasható alak (45 000).
+ */
+app.addEventListener("focusin", (e) => {
+  const t = e.target;
+  if (!t.classList?.contains("ar-mezo")) return;
+  /**
+   * Belépéskor az egész szám kijelölve: egy koppintás, és már írhatja
+   * az újat, nem kell törölgetnie. A mező tartalmát szándékosan NEM
+   * írjuk át, mert az elvenné a kijelölést és a beírt szám a régi
+   * mögé kerülne.
+   */
+  t.select();
+  setTimeout(() => t.select(), 0);
+});
+
+app.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (!t.classList?.contains("ar-mezo")) return;
+  const tisztitott = t.value.replace(/\D/g, "");
+  t.value = tisztitott ? Number(tisztitott).toLocaleString("hu-HU") : "";
+});
+
 let gepelesIdozito = null;
 
 app.addEventListener("input", (e) => {
@@ -504,10 +557,11 @@ app.addEventListener("input", (e) => {
   }
 
   if (t.classList.contains("mezo-addkey") || t.classList.contains("mezo-akl")) {
-    const doboz = t.closest(".ar-szerk");
-    const { gen, kulcs } = keresGen(doboz.dataset.gen, doboz.dataset.kulcs);
-    if (!gen) return;
-    const ertek = t.value === "" ? null : Number(t.value);
+    const { gen, kulcs } = keresGen(t.dataset.gen, t.dataset.kulcs);
+    if (!gen || !kulcs) return;
+    /** Csak a számjegyek számítanak, hogy a szóköz se zavarjon be. */
+    const tisztitott = t.value.replace(/\D/g, "");
+    const ertek = tisztitott === "" ? null : Number(tisztitott);
     const mezo = t.classList.contains("mezo-addkey") ? "addKey" : "akl";
     clearTimeout(t._ido);
     t._ido = setTimeout(
@@ -534,13 +588,6 @@ app.addEventListener("input", (e) => {
     t._ido = setTimeout(() => alapArMentes(tipus, mezo, ertek).then(mentesJelzes), 500);
   }
 });
-
-app.addEventListener("toggle", (e) => {
-  const d = e.target;
-  if (!d.classList?.contains("szerkeszto")) return;
-  if (d.open) nyitottSzerkesztok.add(d.dataset.gen);
-  else nyitottSzerkesztok.delete(d.dataset.gen);
-}, true);
 
 app.addEventListener("click", async (e) => {
   const t = e.target.closest("button");
@@ -589,10 +636,16 @@ app.addEventListener("click", async (e) => {
     return;
   }
 
+  if (t.dataset.megjegyzes) {
+    nyitottSzerkesztok.add(t.dataset.megjegyzes);
+    rajzol();
+    document.querySelector(`.mezo-megjegyzes[data-gen="${t.dataset.megjegyzes}"]`)?.focus();
+    return;
+  }
+
   if (t.dataset.muvelet) {
-    const doboz = t.closest(".ar-szerk");
-    const { gen, kulcs } = keresGen(doboz.dataset.gen, doboz.dataset.kulcs);
-    if (!gen) return;
+    const { gen, kulcs } = keresGen(t.dataset.gen, t.dataset.kulcs);
+    if (!gen || !kulcs) return;
 
     if (t.dataset.muvelet === "ellenoriz") {
       mentesJelzes(
@@ -640,6 +693,25 @@ app.addEventListener("click", async (e) => {
  * A közös adatbázis bekapcsolása a telefonon. Mentés után újratöltjük
  * az alkalmazást, mert a kapcsolat induláskor épül fel.
  */
+/** Biztonsági mentés visszatöltése fájlból. */
+app.addEventListener("change", async (e) => {
+  if (e.target.id !== "visszatoltes") return;
+  const fajl = e.target.files?.[0];
+  e.target.value = "";
+  if (!fajl) return;
+
+  const ki = $("#visszatoltes-allapot");
+  if (!confirm("A visszatöltés felülírja a most látható árakat. Folytatjuk?")) return;
+
+  ki.textContent = "Visszatöltés…";
+  const v = await visszatoltes(fajl);
+  // A sikeres visszatöltés után újrarajzoljuk a képernyőt, ezért az
+  // üzenetet csak utána tesszük ki, különben eltűnne.
+  if (v.ok) rajzol();
+  const kiUj = $("#visszatoltes-allapot");
+  if (kiUj) kiUj.textContent = v.uzenet;
+});
+
 app.addEventListener("submit", (e) => {
   if (e.target.id !== "kapcsolat-urlap") return;
   e.preventDefault();
