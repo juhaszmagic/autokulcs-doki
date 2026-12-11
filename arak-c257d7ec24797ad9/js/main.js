@@ -118,6 +118,53 @@ function talalatok(szoveg) {
 /*  Megjelenítés: árblokk                                              */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/*  Kulcsrajzok                                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Rajz a három kulcsfajtáról, hogy ránézésre látszódjon, melyikről van
+ * szó. Szándékosan rajz és nem fotó: egy konkrét autóhoz tartozó
+ * valódi kulcsfotót csak akkor tehetünk ki, ha az a mi munkánkról
+ * készült. Egy netről szedett, esetleg más típushoz tartozó fotó
+ * rosszabb a semminél, mert félrevezetné a telefonáló ügyfelet.
+ *
+ * Ha a tulajdonos lefotózza a kulcsokat, ezek a rajzok lecserélhetők
+ * a saját fotóira.
+ */
+const KULCS_RAJZOK = {
+  /* Hagyományos kulcs: kerek fej, fogazott szár, gomb nélkül. */
+  mechanikus: `
+    <circle cx="14" cy="24" r="8.5"/>
+    <circle cx="14" cy="24" r="3"/>
+    <path d="M22.5 24H42"/>
+    <path d="M34 24v5"/>
+    <path d="M39 24v6.5"/>`,
+  /* Távirányítós kulcs: gombos fej, kihajtott szár. */
+  taviranyitos: `
+    <rect x="5" y="13" width="21" height="22" rx="5"/>
+    <circle cx="15.5" cy="20" r="2.2"/>
+    <circle cx="15.5" cy="28" r="2.2"/>
+    <path d="M26 24h16"/>
+    <path d="M35 24v5"/>
+    <path d="M40 24v6.5"/>`,
+  /* Keyless: szár nélküli, gombos távirányító. */
+  keyless: `
+    <rect x="13" y="7" width="22" height="34" rx="8"/>
+    <path d="M24 7V4"/>
+    <circle cx="24" cy="17" r="2.4"/>
+    <circle cx="24" cy="24" r="2.4"/>
+    <circle cx="24" cy="31" r="2.4"/>`,
+};
+
+function kulcsRajz(tipus) {
+  const alak = KULCS_RAJZOK[tipus];
+  if (!alak) return "";
+  return `<svg class="kulcs-rajz" viewBox="0 0 48 48" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="2.4"
+    stroke-linecap="round" stroke-linejoin="round">${alak}</svg>`;
+}
+
 function arSor(k) {
   const addKey = ft(k.addKey ?? allapot.alapArak[k.tipus]?.addKey);
   const akl = ft(k.akl ?? allapot.alapArak[k.tipus]?.akl);
@@ -126,6 +173,7 @@ function arSor(k) {
   return `
     <div class="ar-sor">
       <div class="ar-fej">
+        ${kulcsRajz(k.tipus)}
         <span class="ar-tipus">${esc(KULCS_NEVEK[k.tipus] ?? k.tipus)}</span>
         ${k.elerhetoseg === "opcionalis" ? '<span class="cimke halvany">felszereltségfüggő</span>' : ""}
         ${ellenorizendo ? '<span class="cimke figyelem">ellenőrizendő</span>' : '<span class="cimke rendben">ellenőrizve</span>'}
@@ -299,7 +347,7 @@ function adminNezet() {
       ${KULCS_SORREND.map(
         (tip) => `
         <div class="alapar-sor" data-tipus="${tip}">
-          <span class="alapar-nev">${esc(KULCS_NEVEK[tip])}</span>
+          <span class="alapar-nev">${kulcsRajz(tip)}${esc(KULCS_NEVEK[tip])}</span>
           <label>Add Key
             <input type="number" inputmode="numeric" class="alap-addkey"
                    value="${allapot.alapArak[tip]?.addKey ?? ""}">
