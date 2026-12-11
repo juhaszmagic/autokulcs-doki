@@ -71,21 +71,30 @@ const admin = () => allapot.szerep === "admin" && !allapot.offline;
 const szerkeszthet = admin;
 
 /**
- * Ha egy mentés nem sikerült (például elment a térerő), azt látni kell.
- * Némán elveszni egy átírt ár nem veszhet el: a tulajdonos azt hinné,
- * hogy a kolléga telefonján már az új ár van.
+ * Visszajelzés mentés után.
+ *
+ * Nincs mentés gomb: ami beírt, az magától megy el az adatbázisba.
+ * Ezért kell látni is, hogy megtörtént. A sikeres mentés egy rövid
+ * zöld jelzés, a sikertelen pedig piros és tovább marad kint, mert
+ * azzal dolga van: némán nem veszhet el egy átírt ár.
  */
 function mentesJelzes(valasz) {
-  if (!valasz || valasz.ok) return;
-  let sav = document.getElementById("mentes-hiba");
+  if (!valasz) return;
+  let sav = document.getElementById("mentes-jelzes");
   if (!sav) {
     sav = document.createElement("div");
-    sav.id = "mentes-hiba";
+    sav.id = "mentes-jelzes";
     document.body.appendChild(sav);
   }
-  sav.textContent = `Nem sikerült menteni: ${valasz.uzenet ?? "nincs kapcsolat"}`;
+  if (valasz.ok) {
+    sav.className = "siker";
+    sav.textContent = "✓ Mentve";
+  } else {
+    sav.className = "hiba";
+    sav.textContent = `Nem sikerült menteni: ${valasz.uzenet ?? "nincs kapcsolat"}`;
+  }
   clearTimeout(sav._ido);
-  sav._ido = setTimeout(() => sav.remove(), 6000);
+  sav._ido = setTimeout(() => sav.remove(), valasz.ok ? 1600 : 6000);
 }
 
 /* ------------------------------------------------------------------ */
