@@ -12,8 +12,6 @@
 import {
   allapot,
   indulas,
-  belepes,
-  kilepes,
   ujratolt,
   kulcsMentes,
   megjegyzesMentes,
@@ -28,6 +26,7 @@ import {
   kapcsolatMentes,
   kapcsolatTorles,
   helyiBeallitas,
+  beallitoLink,
   SUPABASE_URL,
 } from "./beallitas.js";
 
@@ -419,19 +418,26 @@ function adminNezet() {
         }<br>
         Adatbázis: ${db.marka} márka, ${db.modell} modell, ${db.gen} generáció
       </p>
-      ${allapot.mod === "online" ? '<button class="gomb halvany" id="kilepes">Kijelentkezés</button>' : ""}
+
     </section>
 
     <section class="blokk">
       <h2>Közös adatbázis</h2>
       ${
         allapot.mod === "online"
-          ? `<p class="sugo">Be van kapcsolva${helyiBeallitas() ? ", ezen a telefonon beírt adatokkal" : ""}.<br>
+          ? `<p class="sugo">Be van kapcsolva, mindkét telefon ugyanezt az
+               adatbázist használja.<br>
                Projekt: <strong>${esc(SUPABASE_URL)}</strong></p>
+             <button class="gomb" id="beallito-link">Beállító link a kollégának</button>
+             <p class="sugo" id="beallito-link-allapot">Megnyomásra a vágólapra kerül
+               egy link. Küldje el a kollégájának, ő egyszer megnyitja, és onnantól
+               ugyanezt az adatbázist látja. ⚠️ Ez a link egyben a kulcs is, tehát
+               ne tegye ki közösségi oldalra.</p>
              ${
                helyiBeallitas()
                  ? `<button class="gomb halvany" id="kapcsolat-torles">Kapcsolat törlése</button>
-                    <p class="sugo">Törlés után az alkalmazás újra bemutató módban indul.</p>`
+                    <p class="sugo">Törlés után az alkalmazás újra bemutató módban indul,
+                      a közös adatbázis adatai megmaradnak.</p>`
                  : ""
              }`
           : `<p class="sugo">Most bemutató módban fut, az adatok csak ezen a telefonon
@@ -458,41 +464,11 @@ function adminNezet() {
     </section>`;
 }
 
-function belepesNezet() {
-  return `
-    <div class="belepes">
-      <img src="ikonok/logo.png" alt="" class="belepes-logo">
-      <h1>Autókulcs Doki</h1>
-      <p class="sugo">Árkereső. Kérjük, jelentkezzen be.</p>
-      <form id="belepes-urlap">
-        <label>E-mail cím
-          <input type="email" id="email" autocomplete="username" required>
-        </label>
-        <label>Jelszó
-          <input type="password" id="jelszo" autocomplete="current-password" required>
-        </label>
-        <button class="gomb nagy" type="submit">Belépés</button>
-        <p class="hiba" id="belepes-hiba"></p>
-      </form>
-    </div>`;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Rajzolás                                                           */
 /* ------------------------------------------------------------------ */
 
 function rajzol() {
-  if (!allapot.belepve) {
-    app.innerHTML = belepesNezet();
-    $("#belepes-urlap")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const v = await belepes($("#email").value.trim(), $("#jelszo").value);
-      if (v.ok) rajzol();
-      else $("#belepes-hiba").textContent = v.uzenet;
-    });
-    return;
-  }
-
   let torzs = "";
   if (nezet.nev === "kereses") torzs = keresoNezet();
   else if (nezet.nev === "marka") torzs = markaNezet(nezet.adat.marka);
@@ -677,9 +653,17 @@ app.addEventListener("click", async (e) => {
   if (t.id === "mentes-json") return mentesFajlba();
   if (t.id === "mentes-csv") return csvExport();
 
-  if (t.id === "kilepes") {
-    await kilepes();
-    rajzol();
+  if (t.id === "beallito-link") {
+    const link = beallitoLink();
+    const ki = $("#beallito-link-allapot");
+    try {
+      await navigator.clipboard.writeText(link);
+      ki.textContent = "Kimásolva. Illessze be a kollégájának küldött üzenetbe.";
+    } catch {
+      // Ha a böngésző nem engedi a vágólapot, kiírjuk, hogy kijelölhesse.
+      ki.innerHTML = `A másolás nem sikerült, jelölje ki és másolja ki kézzel:<br>
+        <span class="link-szoveg">${esc(link)}</span>`;
+    }
     return;
   }
 
@@ -743,8 +727,21 @@ function keresGen(genId, kulcsId) {
 (async function () {
   try {
     await indulas();
-  } catch (hiba) {
-    app.innerHTML = `<p class="ures">Nem sikerült betölteni az adatokat.<br>${esc(hiba.message)}</p>`;
+  } catch {
+    /**
+     * Idáig akkor jutunk, ha a közös adatbázis nem érhető el és
+     * korábbi letöltés sincs a telefonon. A tulajdonosnak nem
+     * hibakódot kell látnia, hanem azt, hogy mit tegyen.
+     */
+    app.innerHTML = `
+      <div class="ures">
+        <p><strong>Nem sikerült elérni a közös adatbázist.</strong></p>
+        <p class="sugo">Ellenőrizze a térerőt. Ha hetek óta nem használták,
+          az adatbázis alvó állapotba kerülhetett: a supabase.com oldalon
+          egy gombbal vissza lehet indítani.</p>
+        <button class="gomb" id="ujra">Újrapróbálom</button>
+      </div>`;
+    $("#ujra").addEventListener("click", () => location.reload());
     return;
   }
   rajzol();
