@@ -168,27 +168,59 @@ export async function indulas() {
   }
 }
 
+/**
+ * Egy tábla ÖSSZES sora, ezres adagokban.
+ *
+ * ⚠️ Ez nem kényelmi megoldás, hanem kötelező. A Supabase egy
+ *    lekérdezésre alapból legfeljebb 1000 sort ad vissza. A
+ *    kulcssorokból több van ennél, ezért egyetlen lekérdezéssel a
+ *    lista vége egyszerűen hiányzott volna.
+ *
+ *    Megtörtént eset, 2026-12-11: a Peugeot 208-tól a lista végéig
+ *    (a Renault is) nem látszott egyetlen ár sem, pedig az adatbázisban
+ *    ott volt minden. Az alkalmazás csak az első ezer kulcssort kapta
+ *    meg. A sorrend `id` szerint rögzített, különben az adagok
+ *    átfedhetnék egymást.
+ */
+async function osszesSor(c, tabla, rendezo = "id") {
+  const MERET = 1000;
+  const ki = [];
+
+  for (let eleje = 0; ; eleje += MERET) {
+    const { data, error } = await c
+      .from(tabla)
+      .select("*")
+      .order(rendezo)
+      .range(eleje, eleje + MERET - 1);
+
+    /**
+     * ⚠️ A Supabase nem dob kivételt, ha nincs hálózat: hibával és üres
+     * adattal tér vissza. Ha ezt nem néznénk meg, az alkalmazás
+     * „kiürítené" a képernyőt, pedig csak a térerő hiányzik.
+     */
+    if (error) throw new Error(error.message || "Nem sikerült elérni az adatbázist.");
+
+    ki.push(...(data ?? []));
+    if (!data || data.length < MERET) return ki;
+  }
+}
+
 async function adatokBetolt() {
   const c = await kliens();
 
-  const valaszok = await Promise.all([
-    c.from("alap_arak").select("*"),
-    c.from("markak").select("*").order("nev"),
-    c.from("modellek").select("*").order("nev"),
-    c.from("generaciok").select("*").order("tol"),
-    c.from("kulcsok").select("*"),
+  const [arak, markak, modellek, generaciok, kulcsok] = await Promise.all([
+    osszesSor(c, "alap_arak", "tipus"),
+    osszesSor(c, "markak"),
+    osszesSor(c, "modellek"),
+    osszesSor(c, "generaciok"),
+    osszesSor(c, "kulcsok"),
   ]);
 
-  /**
-   * ⚠️ A Supabase nem dob kivételt, ha nincs hálózat: minden lekérdezés
-   * hibával és üres adattal tér vissza. Ha ezt nem néznénk meg, az
-   * alkalmazás „kiürítené" a képernyőt, pedig csak a térerő hiányzik.
-   */
-  const hibas = valaszok.find((v) => v.error);
-  if (hibas) throw new Error(hibas.error.message || "Nem sikerült elérni az adatbázist.");
-
-  const [{ data: arak }, { data: markak }, { data: modellek }, { data: generaciok }, { data: kulcsok }] =
-    valaszok;
+  // A sorrendet itt állítjuk be, mert a lekérdezés `id` szerint megy.
+  const abc = (a, b) => String(a.nev).localeCompare(String(b.nev), "hu");
+  markak.sort(abc);
+  modellek.sort(abc);
+  generaciok.sort((a, b) => a.tol - b.tol);
 
   if (arak?.length) {
     for (const sor of arak) {
