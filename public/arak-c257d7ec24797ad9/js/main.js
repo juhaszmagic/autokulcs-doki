@@ -27,6 +27,7 @@ import {
   kapcsolatTorles,
   helyiBeallitas,
   beallitoLink,
+  csakNezo,
   SUPABASE_URL,
 } from "./beallitas.js";
 
@@ -375,14 +376,25 @@ function adminNezet() {
         (tip) => `
         <div class="alapar-sor" data-tipus="${tip}">
           <span class="alapar-nev">${kulcsRajz(tip)}${esc(KULCS_NEVEK[tip])}</span>
-          <label>Add Key
-            <input type="number" inputmode="numeric" class="alap-addkey"
-                   value="${allapot.alapArak[tip]?.addKey ?? ""}">
-          </label>
-          <label>AKL
-            <input type="number" inputmode="numeric" class="alap-akl"
-                   value="${allapot.alapArak[tip]?.akl ?? ""}" placeholder="nincs megadva">
-          </label>
+          ${
+            szerkeszthet()
+              ? `<label>Add Key
+                   <input type="number" inputmode="numeric" class="alap-addkey"
+                          value="${allapot.alapArak[tip]?.addKey ?? ""}">
+                 </label>
+                 <label>AKL
+                   <input type="number" inputmode="numeric" class="alap-akl"
+                          value="${allapot.alapArak[tip]?.akl ?? ""}" placeholder="nincs megadva">
+                 </label>`
+              : `<div class="ar-doboz">
+                   <span class="ar-cimke">Add Key</span>
+                   <span class="ar-szam">${ft(allapot.alapArak[tip]?.addKey) ?? "nincs megadva"}</span>
+                 </div>
+                 <div class="ar-doboz">
+                   <span class="ar-cimke">AKL</span>
+                   <span class="ar-szam${allapot.alapArak[tip]?.akl ? "" : " ures"}">${ft(allapot.alapArak[tip]?.akl) ?? "nincs megadva"}</span>
+                 </div>`
+          }
         </div>`,
       ).join("")}
     </section>
@@ -397,10 +409,14 @@ function adminNezet() {
         biztonsági mentés fontos: készítse el időnként és küldje el magának
         e-mailben. Új telefonon abból áll vissza minden. A CSV Excelben
         megnyitható táblázat.</p>
-      <label class="gomb halvany fajl-gomb">Mentés visszatöltése
-        <input type="file" id="visszatoltes" accept="application/json,.json" hidden>
-      </label>
-      <p class="sugo" id="visszatoltes-allapot"></p>
+      ${
+        szerkeszthet()
+          ? `<label class="gomb halvany fajl-gomb">Mentés visszatöltése
+               <input type="file" id="visszatoltes" accept="application/json,.json" hidden>
+             </label>
+             <p class="sugo" id="visszatoltes-allapot"></p>`
+          : ""
+      }
     </section>
 
     ${
@@ -423,7 +439,7 @@ function adminNezet() {
         ${
           allapot.mod === "bemutato"
             ? "Szerkesztés: <strong>bekapcsolva</strong>, minden árat át tud írni"
-            : `Belépve: <strong>${esc(allapot.email)}</strong> (${admin() ? "adminisztrátor" : "megtekintő"})`
+            : `Szerkesztés: <strong>${csakNezo() ? "kikapcsolva, csak megtekintés" : "bekapcsolva"}</strong>`
         }<br>
         Adatbázis: ${db.marka} márka, ${db.modell} modell, ${db.gen} generáció
       </p>
@@ -437,13 +453,20 @@ function adminNezet() {
           ? `<p class="sugo">Be van kapcsolva, mindkét telefon ugyanezt az
                adatbázist használja.<br>
                Projekt: <strong>${esc(SUPABASE_URL)}</strong></p>
-             <button class="gomb" id="beallito-link">Beállító link a kollégának</button>
-             <p class="sugo" id="beallito-link-allapot">Megnyomásra a vágólapra kerül
-               egy link. Küldje el a kollégájának, ő egyszer megnyitja, és onnantól
-               ugyanezt az adatbázist látja. ⚠️ Ez a link egyben a kulcs is, tehát
-               ne tegye ki közösségi oldalra.</p>
              ${
-               helyiBeallitas()
+               szerkeszthet()
+                 ? `<button class="gomb" id="beallito-link-nezo">Link a kollégának, csak nézi</button>
+                    <button class="gomb halvany" id="beallito-link">Link a saját másik telefonomra</button>
+                    <p class="sugo" id="beallito-link-allapot">Megnyomásra a vágólapra kerül
+                      egy link, azt küldje el. Az első linkkel a kollégája látja az árakat,
+                      de nem tud átírni semmit. A második a sajátja, azzal szerkeszteni is
+                      lehet. ⚠️ Mindkettő egyben a kulcs is, tehát ne tegye ki közösségi
+                      oldalra.</p>`
+                 : `<p class="sugo">Ez a telefon csak megtekintésre van beállítva, az
+                      árakat Marcell vezeti.</p>`
+             }
+             ${
+               helyiBeallitas() && szerkeszthet()
                  ? `<button class="gomb halvany" id="kapcsolat-torles">Kapcsolat törlése</button>
                     <p class="sugo">Törlés után az alkalmazás újra bemutató módban indul,
                       a közös adatbázis adatai megmaradnak.</p>`
@@ -704,8 +727,8 @@ app.addEventListener("click", async (e) => {
   if (t.id === "mentes-json") return mentesFajlba();
   if (t.id === "mentes-csv") return csvExport();
 
-  if (t.id === "beallito-link") {
-    const link = beallitoLink();
+  if (t.id === "beallito-link" || t.id === "beallito-link-nezo") {
+    const link = beallitoLink(t.id === "beallito-link-nezo");
     const ki = $("#beallito-link-allapot");
     try {
       await navigator.clipboard.writeText(link);
