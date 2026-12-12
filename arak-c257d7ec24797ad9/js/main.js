@@ -36,7 +36,7 @@ import {
  * telefonos segítségnél egyértelmű legyen, melyik változat fut.
  * Frissítéskor a `sw.js` VERZIO sorával együtt kell növelni.
  */
-const VALTOZAT = "v14";
+const VALTOZAT = "v15";
 
 const $ = (s) => document.querySelector(s);
 const app = $("#app");
@@ -46,6 +46,9 @@ let kereses = "";
 
 /** Mely kártyákon van nyitva a szerkesztő. Újrarajzolás után is nyitva marad. */
 const nyitottSzerkesztok = new Set();
+
+/** Mely autóknál mutatjuk meg az elrejtett kulcsfajtákat is. */
+const mutatottRejtettek = new Set();
 
 /* ------------------------------------------------------------------ */
 /*  Segédek                                                            */
@@ -185,6 +188,15 @@ function kulcsRajz(tipus) {
     stroke-linecap="round" stroke-linejoin="round">${alak}</svg>`;
 }
 
+/**
+ * Elrejtett kulcsfajta: a tulajdonos 0-t írt az Add Key mezőbe.
+ *
+ * Ez a jelzés arra, hogy az a kulcsfajta ahhoz az autóhoz nem való,
+ * tehát ne is jelenjen meg. Nem törlés: a sor az adatbázisban marad,
+ * és a kártya alján egy gombbal bármikor újra elővehető.
+ */
+const rejtett = (k) => k.addKey === 0 && (k.akl === 0 || k.akl == null);
+
 /** Szám szóközös alakban, Ft nélkül: 45 000 */
 const szam = (n) =>
   n == null || n === "" ? "" : Number(n).toLocaleString("hu-HU");
@@ -223,6 +235,7 @@ function arSor(g, k) {
       <div class="ar-fej">
         ${kulcsRajz(k.tipus)}
         <span class="ar-tipus">${esc(KULCS_NEVEK[k.tipus] ?? k.tipus)}</span>
+        ${rejtett(k) ? '<span class="cimke halvany">elrejtve</span>' : ""}
         ${
           szerkeszthet()
             ? `<button class="cimke ${k.elerhetoseg === "opcionalis" ? "halvany" : "rendben"}"
@@ -271,11 +284,30 @@ function megjegyzesBlokk(gen) {
     </div>`;
 }
 
+/**
+ * Gomb az elrejtett kulcsfajtákhoz. Csak a szerkesztő látja: a
+ * kollégának nem kell tudnia róla, neki az a kulcsfajta egyszerűen
+ * nem létezik annál az autónál.
+ */
+function rejtettGomb(gen, db) {
+  if (!db || !szerkeszthet()) return "";
+  return mutatottRejtettek.has(gen.id)
+    ? `<button class="megjegyzes-gomb" data-rejtett="${esc(gen.id)}">Elrejtettek elrejtése</button>`
+    : `<button class="megjegyzes-gomb" data-rejtett="${esc(gen.id)}">
+         ${db} elrejtett kulcsfajta megmutatása
+       </button>`;
+}
+
 function talalatKartya(t) {
   const { marka, modell, gen } = t;
   const kulcsok = KULCS_SORREND.map((tip) =>
     gen.kulcsok.find((k) => k.tipus === tip),
   ).filter(Boolean);
+
+  const rejtettDb = kulcsok.filter(rejtett).length;
+  const lathatoKulcsok = mutatottRejtettek.has(gen.id)
+    ? kulcsok
+    : kulcsok.filter((k) => !rejtett(k));
 
   return `
     <article class="kartya" data-gen="${esc(gen.id)}">
@@ -283,7 +315,8 @@ function talalatKartya(t) {
         <h2>${esc(marka.nev)} ${esc(modell.nev)}</h2>
         <p class="alcim">${esc(gen.nev)} · ${esc(evek(gen))}</p>
       </header>
-      ${kulcsok.map((k) => arSor(gen, k)).join("")}
+      ${lathatoKulcsok.map((k) => arSor(gen, k)).join("")}
+      ${rejtettGomb(gen, rejtettDb)}
       ${megjegyzesBlokk(gen)}
     </article>`;
 }
@@ -691,6 +724,14 @@ app.addEventListener("click", async (e) => {
   if (t.dataset.admin !== undefined) {
     nezet = { nev: "admin", adat: null };
     window.scrollTo(0, 0);
+    rajzol();
+    return;
+  }
+
+  if (t.dataset.rejtett) {
+    const azon = t.dataset.rejtett;
+    if (mutatottRejtettek.has(azon)) mutatottRejtettek.delete(azon);
+    else mutatottRejtettek.add(azon);
     rajzol();
     return;
   }
