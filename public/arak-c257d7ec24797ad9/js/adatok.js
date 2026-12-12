@@ -238,6 +238,7 @@ async function adatokBetolt() {
       allapot: k.allapot,
       addKey: k.add_key,
       akl: k.akl,
+      ido: k.ido ?? null,
     });
     kulcsokGen.set(k.generacio, lista);
   }
@@ -308,6 +309,7 @@ export async function kulcsMentes(generacio, kulcs, valtozas) {
       allapot: kulcs.allapot,
       add_key: kulcs.addKey,
       akl: kulcs.akl,
+      ido: kulcs.ido ?? null,
     })
     .eq("id", kulcs.id);
 
@@ -480,6 +482,7 @@ export async function potlas(halad) {
               allapot: "ellenorizendo",
               add_key: null,
               akl: null,
+              ido: null,
             });
           }
         }

@@ -372,6 +372,56 @@ body {
   color: var(--ink-500);
 }
 
+/* ---- Idő, amíg elkészül ---- */
+
+.ido-sor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.ido-cimke {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+.ido-ertek {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ido-ertek.ures {
+  color: var(--ink-500);
+}
+
+.ido-gombok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ido-gomb {
+  padding: 8px 12px;
+  border: 1px solid var(--ink-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ido-gomb.valasztott {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+
 /* ---- Szerkesztés: maguk az árak a beírómezők ---- */
 
 /**
@@ -727,6 +777,15 @@ textarea {
   .megjegyzes-gomb {
     border-color: #3a4136;
     color: #a8b0a6;
+  }
+  .ido-gomb {
+    border-color: #3f4840;
+    color: #e3e8e1;
+  }
+  .ido-gomb.valasztott {
+    background: #3f5f4a;
+    border-color: #3f5f4a;
+    color: #fff;
   }
   .bemutato-sav {
     background: #33231a;

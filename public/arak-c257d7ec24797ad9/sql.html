@@ -114,8 +114,23 @@ create table if not exists public.kulcsok (
   allapot     text not null default &#x27;ellenorizendo&#x27; check (allapot in (&#x27;ellenorizve&#x27;, &#x27;ellenorizendo&#x27;)),
   add_key     integer,
   akl         integer,
+  -- Mennyi idő, amíg elkészül. Üres, amíg a tulajdonos nem választ.
+  ido         text check (ido in (&#x27;25perc&#x27;, &#x27;1ora&#x27;, &#x27;1_2ora&#x27;)),
   unique (generacio, tipus)
 );
+
+-- A korábban létrehozott adatbázisba is bekerül az idő oszlop.
+alter table public.kulcsok add column if not exists ido text;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = &#x27;kulcsok_ido_check&#x27;
+  ) then
+    alter table public.kulcsok
+      add constraint kulcsok_ido_check check (ido in (&#x27;25perc&#x27;, &#x27;1ora&#x27;, &#x27;1_2ora&#x27;));
+  end if;
+end $$;
 
 create index if not exists modellek_marka_idx on public.modellek (marka);
 create index if not exists generaciok_modell_idx on public.generaciok (modell);

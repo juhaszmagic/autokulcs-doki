@@ -71,7 +71,14 @@ function javasoltKulcsok(tol, ig) {
     k.push({ tipus: "keyless", elerhetoseg: "opcionalis" });
   }
 
-  return k.map((x) => ({ ...x, allapot: "ellenorizendo", addKey: null, akl: null }));
+  return k.map((x) => ({
+    ...x,
+    allapot: "ellenorizendo",
+    addKey: null,
+    akl: null,
+    /** Mennyi idő, amíg elkészül. A tulajdonos választja ki. */
+    ido: null,
+  }));
 }
 
 /* ==========================================================================
