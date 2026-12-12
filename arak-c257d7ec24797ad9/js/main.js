@@ -36,7 +36,7 @@ import {
  * telefonos segítségnél egyértelmű legyen, melyik változat fut.
  * Frissítéskor a `sw.js` VERZIO sorával együtt kell növelni.
  */
-const VALTOZAT = "v15";
+const VALTOZAT = "v16";
 
 const $ = (s) => document.querySelector(s);
 const app = $("#app");
@@ -197,6 +197,48 @@ function kulcsRajz(tipus) {
  */
 const rejtett = (k) => k.addKey === 0 && (k.akl === 0 || k.akl == null);
 
+/**
+ * Mennyi idő, amíg elkészül.
+ *
+ * A tulajdonos választ a három közül, egy koppintással. A kollégája
+ * már csak a kiválasztottat látja, és ha még nincs kiválasztva,
+ * kérdőjelet: így nem mond véletlenül rosszat az ügyfélnek.
+ */
+const IDOK = [
+  ["25perc", "25 perc"],
+  ["1ora", "1 óra"],
+  ["1_2ora", "1–2 óra"],
+];
+
+const idoNeve = (kod) => IDOK.find(([k]) => k === kod)?.[1] ?? null;
+
+function idoSor(g, k) {
+  const azon = `data-gen="${esc(g.id)}" data-kulcs="${esc(k.id ?? k.tipus)}"`;
+
+  if (!szerkeszthet()) {
+    const nev = idoNeve(k.ido);
+    return `
+      <p class="ido-sor">
+        <span class="ido-cimke">Idő amíg elkészül:</span>
+        <span class="ido-ertek${nev ? "" : " ures"}">${nev ?? "?"}</span>
+      </p>`;
+  }
+
+  return `
+    <div class="ido-sor">
+      <span class="ido-cimke">Idő amíg elkészül:</span>
+      <span class="ido-gombok">
+        ${IDOK.map(
+          ([kod, nev]) => `
+          <button class="ido-gomb${k.ido === kod ? " valasztott" : ""}"
+                  data-ido="${kod}" ${azon}>
+            ${k.ido === kod ? "✓ " : ""}${nev}
+          </button>`,
+        ).join("")}
+      </span>
+    </div>`;
+}
+
 /** Szám szóközös alakban, Ft nélkül: 45 000 */
 const szam = (n) =>
   n == null || n === "" ? "" : Number(n).toLocaleString("hu-HU");
@@ -254,6 +296,7 @@ function arSor(g, k) {
         ${doboz("Add Key", addErtek, sajatAdd, "mezo-addkey", "nincs megadva")}
         ${doboz("AKL", aklErtek, sajatAkl, "mezo-akl", "nincs megadva")}
       </div>
+      ${idoSor(g, k)}
     </div>`;
 }
 
@@ -724,6 +767,16 @@ app.addEventListener("click", async (e) => {
   if (t.dataset.admin !== undefined) {
     nezet = { nev: "admin", adat: null };
     window.scrollTo(0, 0);
+    rajzol();
+    return;
+  }
+
+  if (t.dataset.ido) {
+    const { gen, kulcs } = keresGen(t.dataset.gen, t.dataset.kulcs);
+    if (!gen || !kulcs) return;
+    // Ugyanarra koppintva törlődik: így vissza lehet venni a választást.
+    const uj = kulcs.ido === t.dataset.ido ? null : t.dataset.ido;
+    mentesJelzes(await kulcsMentes(gen, kulcs, { ido: uj }));
     rajzol();
     return;
   }
