@@ -36,7 +36,7 @@ import {
  * telefonos segítségnél egyértelmű legyen, melyik változat fut.
  * Frissítéskor a `sw.js` VERZIO sorával együtt kell növelni.
  */
-const VALTOZAT = "v16";
+const VALTOZAT = "v17";
 
 const $ = (s) => document.querySelector(s);
 const app = $("#app");
@@ -903,6 +903,15 @@ function keresGen(genId, kulcsId) {
 /* ------------------------------------------------------------------ */
 
 (async function () {
+  /**
+   * Ha a betöltés elhúzódik, ne csak egy néma felirat álljon a
+   * képernyőn: a tulajdonos lássa, hogy mi történik.
+   */
+  const lassuJelzes = setTimeout(() => {
+    const p = app.querySelector(".ures");
+    if (p) p.textContent = "Betöltés… ez most lassabb a szokásosnál.";
+  }, 5000);
+
   try {
     await indulas();
   } catch {
@@ -920,8 +929,10 @@ function keresGen(genId, kulcsId) {
         <button class="gomb" id="ujra">Újrapróbálom</button>
       </div>`;
     $("#ujra").addEventListener("click", () => location.reload());
+    clearTimeout(lassuJelzes);
     return;
   }
+  clearTimeout(lassuJelzes);
   rajzol();
   if (allapot.mod === "online" && allapot.belepve) {
     // Előtérbe hozáskor frissítünk, hogy a másik telefon módosítása is látszódjon.

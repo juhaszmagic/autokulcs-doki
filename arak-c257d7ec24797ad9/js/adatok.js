@@ -133,6 +133,26 @@ function offlineRaall() {
   return true;
 }
 
+/**
+ * Határidő a hálózati műveletekre.
+ *
+ * ⚠️ Enélkül az alkalmazás örökre a „Betöltés…" feliratnál marad, ha az
+ *    adatbázis nem válaszol (gyenge térerő, alvó projekt). A telefonon
+ *    ez úgy néz ki, mintha elromlott volna. Megtörtént eset,
+ *    2026-12-13. Inkább mutassuk a legutóbb letöltött árakat, vagy
+ *    írjuk ki, hogy mi a teendő.
+ */
+const HATARIDO = 15000;
+
+function hataridovel(igeret, ms = HATARIDO) {
+  return Promise.race([
+    igeret,
+    new Promise((_, elutasit) =>
+      setTimeout(() => elutasit(new Error("Az adatbázis nem válaszolt.")), ms),
+    ),
+  ]);
+}
+
 /* ------------------------------------------------------------------ */
 /*  Betöltés                                                           */
 /* ------------------------------------------------------------------ */
@@ -158,7 +178,7 @@ export async function indulas() {
   allapot.email = "közös adatbázis";
 
   try {
-    await adatokBetolt();
+    await hataridovel(adatokBetolt());
     allapot.offline = false;
   } catch (hiba) {
     // Nincs hálózat vagy alszik az adatbázis: a legutóbb letöltött
@@ -281,7 +301,7 @@ async function adatokBetolt() {
 export async function ujratolt() {
   if (allapot.mod !== "online") return;
   try {
-    await adatokBetolt();
+    await hataridovel(adatokBetolt());
     allapot.offline = false;
   } catch {
     allapot.offline = true;
