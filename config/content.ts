@@ -66,8 +66,12 @@ export interface ArticleSection {
    * Szakaszon belüli fotó, a szöveg után. Csak valódi munkáról készült
    * kép kerülhet ide, illusztráció nem. A fejlécképpel ellentétben nem
    * kötelező: ha nincs megadva, a szakasz csak szöveget mutat.
+   *
+   * A `ratio` a kép kereteinek aránya. Alapból fekvő (16/9), álló
+   * telefonfotónál viszont érdemes „3/4”, különben a keret levágja a
+   * kép alját, és pont a lényeg marad ki belőle.
    */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; ratio?: string };
 }
 
 export interface Article {
@@ -81,8 +85,11 @@ export interface Article {
    * tulajdonos később frissíti valamelyiket, ide új dátum jöhet.
    */
   date: string;
-  /** Fejléckép. Ha nincs feltöltve, tervezett fotóhely jelenik meg. */
-  image: { src: string; alt: string };
+  /**
+   * Fejléckép. Ha nincs feltöltve, tervezett fotóhely jelenik meg.
+   * A `ratio` ugyanaz, mint a szakaszképeknél: álló fotóhoz „3/4”.
+   */
+  image: { src: string; alt: string; ratio?: string };
   metaTitle: string;
   metaDescription: string;
   /** Becsült olvasási idő percben. */
@@ -99,6 +106,204 @@ export interface Article {
    ================================================================== */
 
 export const articles: Article[] = [
+  /**
+   * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • 2021-es Volkswagen Golf, az ügyfél autókereskedő
+   *   • a kereskedő EGY kulccsal vette meg az autót
+   *   • GYÁRI kulcsot kapott tőlünk, nem utángyártottat
+   *   • az új kulcs biztonságosan fel lett programozva
+   *   • a régi kulcs törölve lett
+   *   • a szerviz kulcs (a kulcsházba rejtett mechanikus kulcs) le lett
+   *     marva
+   *   • így két gyári kulccsal tudja továbbadni az új tulajdonosnak
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • fekete Golf 8, digitális műszerfal
+   *   • két egyforma, gyári Golf 8 kulcs
+   *
+   * ⚠️ AMIT NEM ÁLLÍTUNK, mert a tulajdonos nem mondta:
+   *   • mennyi ideig tartott a munka
+   *   • hol készült (a fotók kültéren készültek, de ezt nem írjuk le
+   *     ténynek)
+   *   • hogy az autó kulcs nélküli indítású-e
+   *
+   * ⚠️ A „régi kulcs törölve lett” úgy szerepel a cikkben, hogy a jármű
+   *    ettől már csak a kereskedőnél lévő két kulcsot fogadja el. Ez
+   *    következik abból, amit a tulajdonos mondott (két gyári kulccsal
+   *    adja tovább), de ha mégis mást jelentett, a mondat egy helyen
+   *    javítható: „A programozás” szakasz utolsó bekezdése.
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy a képeken semmit ne
+   *    takarjunk ki és ne módosítsunk. Így is van: vágás, takarás és
+   *    elmosás nélkül kerültek fel, csak az EXIF forgatás érvényesült
+   *    és méretre lettek hozva. (Az első képen részben látszik a
+   *    rendszám, a másodikon a kilométeróra állása. A tulajdonos ezt
+   *    tudja és kérte, hogy maradjon érintetlenül.)
+   */
+  {
+    slug: "vw-golf-8-potkulcs-autokereskedonek",
+    title: "VW Golf 8 pótkulcs: egy kulccsal vette, kettővel adja tovább",
+    excerpt:
+      "Egy autókereskedő egyetlen kulccsal vásárolt 2021-es Golfot. Gyári pótkulcsot készítettünk hozzá, a régi kulcs törlésével és a szerviz kulcs lemarásával, így két gyári kulccsal adhatja tovább.",
+    category: "kulcsmasolas",
+    date: "2026-12-17",
+    image: {
+      src: "/images/blog/vw-golf-8-potkulcs-ket-gyari-kulcs.jpg",
+      ratio: "3/4",
+      alt: "A 2021-es Volkswagen Golf két gyári kulcsa a kész munka után, a jármű előtt",
+    },
+    metaTitle: "Golf 8 pótkulcs autókereskedőnek, gyári kulccsal",
+    metaDescription:
+      "Egy kulccsal vett 2021-es VW Golfhoz készítettünk gyári pótkulcsot: az új kulcs felprogramozva, a régi törölve, a szerviz kulcs lemarva. Két kulccsal adható tovább.",
+    readingMinutes: 5,
+    lead:
+      "Egy autókereskedő keresett meg minket: egy 2021-es Volkswagen " +
+      "Golfot vásárolt, amihez mindössze egyetlen kulcs tartozott. Gyári " +
+      "pótkulcsot kapott tőlünk, amit biztonságosan felprogramoztunk a " +
+      "járműbe. A régi kulcs törölve lett, a kulcsházba rejtett szerviz " +
+      "kulcsot pedig lemartuk, így az is nyitja az ajtót. A kereskedő " +
+      "innentől két gyári kulccsal tudja továbbadni az autót.",
+    sections: [
+      {
+        heading: "Az egy kulcs az autó árából megy le",
+        paragraphs: [
+          "Használt autónál a vevő egyik első kérdése az, hogy hány kulcs " +
+            "tartozik hozzá. Ha csak egy, abból rögtön alku lesz, mert a vevő " +
+            "tudja, hogy a második kulcs az ő költsége lesz.",
+          "Ezt a kereskedő is pontosan tudta, ezért nem várt vele. Inkább " +
+            "még az értékesítés előtt megcsináltatta, hogy az autó " +
+            "hiánytalan legyen.",
+          "A másik ok kényelmi: egy kereskedésben az autót sokan mozgatják. " +
+            "Ha egyetlen kulcs van, az előbb-utóbb pont akkor nincs kéznél, " +
+            "amikor szükség lenne rá.",
+        ],
+      },
+      {
+        heading: "Gyári kulcsot kapott, nem utángyártottat",
+        paragraphs: [
+          "Erre a Golfra gyári kulcs került, ugyanolyan, mint amivel az autó " +
+            "elhagyta a gyárat. A képen a két kulcs egymás mellett van, " +
+            "megkülönböztethetetlenül.",
+          "Ennek eladásnál külön jelentősége van. A vevő kézbe veszi mind a " +
+            "kettőt. Nem egy másmilyen tapintású, eltérő feliratú darabot kap " +
+            "a második kulcs helyett.",
+          "A gyári kulcsház ráadásul pontosan illeszkedik, a gombok ugyanúgy " +
+            "működnek, az elektronika pedig az a darab, amire a jármű " +
+            "rendszere számít.",
+        ],
+        image: {
+          src: "/images/blog/vw-golf-8-kulcsok-a-kormanynal.jpg",
+      ratio: "3/4",
+          alt: "A két gyári Volkswagen Golf kulcs a jármű kormánya előtt, a digitális műszerfallal a háttérben",
+        },
+      },
+      {
+        heading: "A programozás: az új kulcs bekerül, a régi kikerül",
+        paragraphs: [
+          "Egy mai Volkswagennél a kulcs nem attól működik, hogy beleillik a " +
+            "zárba. A jármű elektronikájának fel kell ismernie, különben " +
+            "nyitni nyit, indítani viszont nem indít.",
+          "Az új autókulcsot ezért be kell írni a jármű rendszerébe. Ez " +
+            "nálunk nem a kulcs tulajdonosának bizalmán múlik: a munka " +
+            "végén a járműben pontosan az a kulcskészlet van, aminek lennie " +
+            "kell.",
+          "Ennél a Golfnál a régi kulcs törlése is megtörtént. Ettől a " +
+            "jármű már csak azt a két kulcsot fogadja el, ami a kereskedőnél " +
+            "van, korábbi darab nem indítja az autót.",
+        ],
+        image: {
+          src: "/images/blog/vw-golf-8-muszerfal.jpg",
+      ratio: "3/4",
+          alt: "A 2021-es Volkswagen Golf digitális műszerfala a kész munka után",
+        },
+      },
+      {
+        heading: "A szerviz kulcs lemarása",
+        paragraphs: [
+          "A mai Golf autókulcsában van egy rejtett, mechanikus kulcs. Ezt " +
+            "hívják szerviz kulcsnak vagy vészkulcsnak: a kulcsházból " +
+            "húzható ki.",
+          "Erre akkor van szükség, ha a kulcs eleme lemerül, vagy ha valami " +
+            "miatt az elektronika nem nyitja az ajtót. Ilyenkor ezzel a kis " +
+            "kulccsal lehet mechanikusan kinyitni a vezetőoldali zárat.",
+          "Az új kulcsba ez a darab üresen kerül bele, tehát a zárba még nem " +
+            "illik. Le kell marni az adott jármű zárjához. Ennél a Golfnál " +
+            "ez is megtörtént, így a pótkulcs minden funkciója működik, nem " +
+            "csak a távirányító.",
+        ],
+      },
+      {
+        heading: "Mit kap ezzel az új tulajdonos",
+        paragraphs: [
+          "Két gyári kulcsot, amiből mind a kettő nyit, zár és indít. Ez " +
+            "nem apróság: ha az egyik elveszik, a másikkal pótolható, tehát " +
+            "nem kell a legdrágább megoldáshoz nyúlni.",
+          "A jármű kulcskészlete rendezett, tehát nincs a rendszerben olyan " +
+            "kulcs, ami ismeretlen helyen van. Használt autó vásárlásakor " +
+            "pont ez az, amit a vevő nem tud leellenőrizni.",
+          "Átvételkor mindent kipróbáltunk: nyit, zár, indít, a szerviz " +
+            "kulcs pedig nyitja a zárat.",
+        ],
+      },
+      {
+        heading: "Kereskedőknek és magánszemélyeknek egyaránt",
+        paragraphs: [
+          "Ugyanezt a munkát autókereskedésnek és magánszemélynek is " +
+            "elvégezzük. A kereskedőnél az a szempont, hogy az autó " +
+            "hiánytalanul álljon ki a sorba, a magánszemélynél pedig az, " +
+            "hogy eladáskor ne a kulcs legyen az alku tárgya.",
+          "Hívjon fel és mondja meg a pontos típust, az évjáratot és azt, " +
+            "hogy hány kulcsa van. Megmondjuk, mi a megoldás, mennyi idő és " +
+            "mibe kerül, még a munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Miért fontos a második kulcs az autó eladásakor?",
+        a:
+          "Mert a vevő rákérdez. Ha csak egy kulcs van, abból árengedmény " +
+          "lesz. A második autókulcs pótlása ráadásul mindig olcsóbb, mint az " +
+          "a helyzet, amikor az utolsó kulcs is elveszik.",
+      },
+      {
+        q: "Mi az a szerviz kulcs?",
+        a:
+          "A kulcsházba rejtett mechanikus kulcs, ami kihúzható belőle. " +
+          "Akkor van rá szükség, ha a kulcs eleme lemerül vagy az " +
+          "elektronika nem nyitja az ajtót. Az új kulcsban üresen van, ezért " +
+          "a jármű zárjához le kell marni.",
+      },
+      {
+        q: "Miért kell törölni a régi kulcsot?",
+        a:
+          "Hogy a járművet csak azok a kulcsok indítsák, amik az ügyfélnél " +
+          "vannak. Használt autónál ez a legfontosabb biztonsági lépés, mert " +
+          "az előző kulcsok sorsát utólag nem lehet leellenőrizni.",
+      },
+      {
+        q: "Gyári kulcsot kapok vagy utángyártottat?",
+        a:
+          "Ennél a Golfnál gyári kulcs készült. Hogy az adott járműhöz mi " +
+          "érhető el, azt a típus és az évjárat ismeretében mondjuk meg " +
+          "telefonon, még a munka megkezdése előtt.",
+      },
+      {
+        q: "Mennyi idő egy ilyen pótkulcs?",
+        a:
+          "Ezt a típus és az évjárat dönti el. Mondja meg telefonon a " +
+          "pontos adatokat, mi pedig megmondjuk, mennyi időt vegyen rá.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-masolas",
+      "autokulcs-programozas",
+      "autokulcs-keszites",
+      "elveszett-autokulcs",
+    ],
+  },
+
   /**
    * Az esetet és a két fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:

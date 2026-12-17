@@ -108,7 +108,9 @@ export default async function ArticlePage({ params }: Params) {
             <AssetImage
               src={article.image.src}
               alt={article.image.alt}
-              ratio="16/9"
+              /* Álló telefonfotónál a cikk „3/4”-et kér, különben a
+                 fekvő keret levágná a kép alját. */
+              ratio={article.image.ratio ?? "16/9"}
               sizes="(max-width: 1024px) 100vw, 56rem"
               priority
               tone="green"
@@ -155,7 +157,7 @@ export default async function ArticlePage({ params }: Params) {
                     <AssetImage
                       src={section.image.src}
                       alt={section.image.alt}
-                      ratio="16/9"
+                      ratio={section.image.ratio ?? "16/9"}
                       sizes="(max-width: 1024px) 100vw, 48rem"
                       tone="green"
                       wrapperClassName="mt-7 rounded-card shadow-media"

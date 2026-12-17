@@ -158,6 +158,7 @@ export const brands: Brand[] = [
       },
     ],
     articleSlugs: [
+      "vw-golf-8-potkulcs-autokereskedonek",
       "golf-7-potkulcs-adat-a-kulcsban",
       "passat-elveszett-autokulcs-konyveken",
       "passat-b6-kulcsprogramozas",

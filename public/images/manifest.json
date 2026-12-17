@@ -665,6 +665,35 @@
     ],
     "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAkABABoJQAAU/9SqS6AAP7mbmkgkOtBJpVWQpb3NL92XaOsBc9EMA2ctZ2d1TC1lufZ37YlXZvpTfhVHoUkMAA="
   },
+  "/images/blog/vw-golf-8-kulcsok-a-kormanynal.jpg": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBACdASoQABUAPxFwsFAsJiSisAgBgCIJZADE2Be2/S7BoFNbbXbOAAD+thumiS6qwLlXK5cIIoj0g2a+Kbs0fzcqHTPYyX2pLeIRhAwiN6PfNpbSsW+4L+1PgjF+XmtRv3tpm/ZNzXm3DDgrI+K5xdxeXoON+x7QXw0xrwzT5YJlzWt/tADmR24oNpR7of5Or6soeiKcAAAA"
+  },
+  "/images/blog/vw-golf-8-muszerfal.jpg": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoQABUAPxFwsFAsJiSisAgBgCIJZQDG9CHcG1CWClWborMLHAD+47VVAbA1ES6tNl5cKSnBdUa3U/SOGS5OUV3Jdrq5pT9F+vMH0/TCK4jtBoacGlkkpSl+v4nsbhIWuBr5Vjqmn6J69oqAAAA="
+  },
+  "/images/blog/vw-golf-8-potkulcs-ket-gyari-kulcs.jpg": {
+    "width": 1512,
+    "height": 2016,
+    "widths": [
+      640,
+      1024
+    ],
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwAwCdASoQABUAPxFwsFAsJiSisAgBgCIJQBdgAfM83+RQrv+NAAD30LaJBIr1ZrUir473fQtOa/rEG8bfId3oiVTC9DcgtWT9hOaV66Bwk3R90OYz9LOfTNTQczQFG75by/mKjoo13vo3JByZW1bjrW+MxH8PYQyw2CjFq5kGMhH1uLCgAAAA"
+  },
   "/images/cta.jpg": {
     "width": 1672,
     "height": 941,
