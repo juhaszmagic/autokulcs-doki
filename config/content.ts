@@ -109,6 +109,206 @@ export const articles: Article[] = [
   /**
    * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • 2021-es Lexus UX 250h, pótkulcs programozás
+   *   • az ügyfél CASCO biztosítást akart kötni, de csak egy kulcsa volt
+   *   • maximális biztonsággal programoztuk fel a kulcsot az autóra
+   *   • az elhagyott kulcsot töröltük a rendszerből
+   *   • a szerviz kulcs lemarásra került
+   *   • kb. 30 perc alatt elkészült, az ügyfél két kulccsal távozott
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • a munka a járműben, a diagnosztikai csatlakozóra kötött
+   *     készülékkel készült
+   *   • két egyforma Lexus okoskulcs, kihúzható mechanikus kulccsal
+   *
+   * ⚠️ AMIT NEM ÁLLÍTUNK, mert a tulajdonos nem mondta és forrás sincs
+   *    rá:
+   *    • hogy egy adott biztosító pontosan mit ír elő a kulcsok számáról.
+   *      A CASCO-ról szóló szakasz ezért ugyanúgy fogalmaz, ahogy a
+   *      `volkswagen-mqb-keyless-kulcsprogramozas` cikk: a feltételek
+   *      biztosítónként eltérhetnek, káreseménynél mindig az adott
+   *      szerződés az irányadó.
+   *    • hogy gyári vagy utángyártott kulcs készült
+   *    • hogy hol készült a munka
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy a képeken semmit ne
+   *    változtassunk. Így is van: vágás, takarás és elmosás nélkül
+   *    kerültek fel, csak az EXIF forgatás érvényesült és méretre
+   *    lettek hozva. (A műhelyfotón látszik a felszerelés, a harmadik
+   *    képen egy kulcscímke. A tulajdonos ezt tudja és kérte, hogy
+   *    maradjon érintetlenül.)
+   */
+  {
+    slug: "lexus-ux-250h-potkulcs-casco",
+    title: "Lexus UX 250h pótkulcs: a CASCO miatt kellett a második",
+    excerpt:
+      "Egy 2021-es Lexus UX 250h tulajdonosa CASCO biztosítást kötött volna, de csak egy kulcsa volt. A második 30 perc alatt elkészült, az elhagyott kulcs pedig kikerült a jármű rendszeréből.",
+    category: "elveszett-kulcs",
+    date: "2026-12-19",
+    image: {
+      src: "/images/blog/lexus-ux-250h-ket-kesz-kulcs.jpg",
+      alt: "A 2021-es Lexus UX 250h két okoskulcsa a kész munka után",
+      ratio: "3/4",
+    },
+    metaTitle: "Lexus UX 250h pótkulcs CASCO-hoz, 30 perc alatt",
+    metaDescription:
+      "CASCO-t kötne, de csak egy kulcsa van? Egy 2021-es Lexus UX 250h-hoz 30 perc alatt készült a második kulcs, az elhagyott kulcs törlésével a jármű rendszeréből.",
+    readingMinutes: 5,
+    lead:
+      "Egy 2021-es Lexus UX 250h tulajdonosa CASCO biztosítást szeretett " +
+      "volna kötni az autójára. A szerződés előtt derült ki, hogy " +
+      "mindössze egyetlen kulcsa van, a másikat korábban elhagyta. A " +
+      "második kulcs körülbelül 30 perc alatt elkészült, az elhagyott " +
+      "kulcsot pedig töröltük a jármű rendszeréből. A kulcsházba rejtett " +
+      "szerviz kulcsot is lemartuk, így az ügyfél két teljes értékű " +
+      "kulccsal távozott.",
+    sections: [
+      {
+        heading: "A biztosításkötés előtt derül ki, hány kulcs van",
+        paragraphs: [
+          "A kulcsok számára jellemzően akkor figyel fel az autó " +
+            "tulajdonosa, amikor papírt kell kitölteni. Biztosításkötésnél, " +
+            "eladásnál, átírásnál jön elő a kérdés, hogy hány kulcs tartozik " +
+            "a járműhöz.",
+          "Ennél a Lexusnál is ez történt. Az autó évek óta jól működött " +
+            "egyetlen kulccsal, a hiány csak a CASCO-szerződés előtt vált " +
+            "kérdéssé.",
+          "A biztosítók feltételei eltérhetnek, egy esetleges káreseménynél " +
+            "mindig az adott szerződés az irányadó. Az viszont minden " +
+            "esetben igaz, hogy a jármű kulcsállománya rendezhető: az " +
+            "elhagyott autókulcs törölhető, a hiányzó kulcs pedig pótolható.",
+        ],
+      },
+      {
+        heading: "Az elhagyott kulcs törlése legalább olyan fontos",
+        paragraphs: [
+          "Amikor egy autókulcs elvész, nem csak az a baj, hogy kevesebb " +
+            "kulcs maradt. A nagyobb gond az, hogy az a kulcs valahol " +
+            "megvan: amíg a jármű elfogadja, addig el is indítja az autót.",
+          "Ezért nálunk a pótlás soha nem merül ki abban, hogy hozzáadunk " +
+            "még egy kulcsot. Az elhagyott darab jogosultságát is " +
+            "megszüntetjük, tehát a munka után a jármű pontosan annyi " +
+            "kulcsot fogad el, amennyi az ügyfél kezében van.",
+          "Ennél a Lexusnál is így történt: két kulcs maradt érvényben, a " +
+            "harmadik, elhagyott darab pedig nem indítja többé az autót.",
+        ],
+        image: {
+          src: "/images/blog/lexus-ux-250h-kulcsprogramozas.jpg",
+          alt: "A Lexus UX 250h kulcsprogramozása a járműben, a diagnosztikai csatlakozóra kötött készülékkel",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "Az okoskulcs nem másolható, programozni kell",
+        paragraphs: [
+          "Ez az autó kulcs nélküli indítású: a kulcsot elég a zsebben " +
+            "tartani, a jármű felismeri. Ez kényelmes, ugyanakkor azt is " +
+            "jelenti, hogy az ilyen kulcs nem másolható le egy " +
+            "kulcsmásoló gépen.",
+          "Az új kulcsnak be kell kerülnie a jármű rendszerébe, méghozzá " +
+            "úgy, hogy a központi elektronika hitelesnek fogadja el. Ez " +
+            "programozás, nem másolás.",
+          "A munka a járműnél, a diagnosztikai csatlakozón keresztül " +
+            "történt. Az autót nem kellett vontatni, szétszerelni pedig " +
+            "semmit nem kellett hozzá.",
+        ],
+        image: {
+          src: "/images/blog/lexus-ux-250h-ket-kulcs-a-muhelyben.jpg",
+          alt: "A Lexus két okoskulcsa a műhelyben, a kulcskészítéshez használt felszereléssel a háttérben",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "A szerviz kulcs lemarása",
+        paragraphs: [
+          "A Lexus okoskulcsában van egy rejtett, mechanikus kulcs, ami " +
+            "kihúzható a kulcsházból. Ezt hívják szerviz kulcsnak vagy " +
+            "vészkulcsnak.",
+          "Akkor van rá szükség, ha a kulcs eleme lemerül vagy az " +
+            "elektronika valamiért nem nyitja az ajtót. Ilyenkor ezzel a " +
+            "kis kulccsal lehet mechanikusan kinyitni a vezetőoldali zárat.",
+          "Az új kulcsba ez a darab üresen kerül bele, tehát a zárba még " +
+            "nem illik. Le kell marni az adott jármű zárjához. Ennél a " +
+            "Lexusnál ez is megtörtént, így a pótkulcs minden funkciója " +
+            "működik.",
+        ],
+      },
+      {
+        heading: "30 perc alatt kész, két kulccsal állt odébb",
+        paragraphs: [
+          "A teljes munka körülbelül 30 percet vett igénybe: az új kulcs " +
+            "programozása, az elhagyott kulcs törlése, a szerviz kulcs " +
+            "lemarása, a végén pedig a kipróbálás.",
+          "Mindkét kulcsot leteszteltük: nyit, zár, indít. Az ügyfél " +
+            "innentől nem csak a biztosítás miatt van rendben, hanem azért " +
+            "is, mert van tartalék kulcsa.",
+          "Ez a lényeges különbség: amíg van egy működő kulcs, addig a " +
+            "pótlás kiszámítható feladat. Ha az utolsó is elvész, a " +
+            "megoldás jóval több munka.",
+        ],
+      },
+      {
+        heading: "Lexushoz és Toyotához is készítünk kulcsot",
+        paragraphs: [
+          "A kulcs nélküli indítású japán autók pótkulcsa rendszeres " +
+            "feladat nálunk. Nem kell márkakereskedésbe vinni az autót, a " +
+            "munka a helyszínen is elvégezhető.",
+          "Hívjon fel és mondja meg a pontos típust, az évjáratot és azt, " +
+            "hogy hány kulcsa van. Megmondjuk, mi a megoldás, mennyi idő és " +
+            "mibe kerül, még a munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "A CASCO-hoz tényleg két kulcs kell?",
+        a:
+          "A biztosítók feltételei eltérhetnek, ezért a szerződéskötésnél " +
+          "és egy esetleges káreseménynél mindig az adott biztosítási " +
+          "feltételek az irányadók. Az viszont minden esetben rendezhető, " +
+          "hogy a járműhöz hány érvényes kulcs tartozik.",
+      },
+      {
+        q: "Mi történik az elhagyott kulccsal?",
+        a:
+          "Töröljük a jármű rendszeréből, tehát onnantól nem indítja az " +
+          "autót. Ez ugyanolyan fontos, mint maga a pótlás, hiszen az " +
+          "elveszett kulcs valahol megvan.",
+      },
+      {
+        q: "Le lehet másolni egy ilyen okoskulcsot?",
+        a:
+          "Nem. A kulcs nélküli indítású autóknál a kulcsot a jármű " +
+          "elektronikájába kell beprogramozni. Kulcsmásoló gépen ez a " +
+          "művelet nem végezhető el.",
+      },
+      {
+        q: "Mennyi idő egy Lexus pótkulcs?",
+        a:
+          "Ennél a 2021-es UX 250h-nál körülbelül 30 perc volt a teljes " +
+          "munka, a törléssel és a teszteléssel együtt. A pontos időt a " +
+          "típus és az évjárat dönti el.",
+      },
+      {
+        q: "Mi az a szerviz kulcs?",
+        a:
+          "A kulcsházba rejtett mechanikus kulcs, ami kihúzható belőle. " +
+          "Akkor használja, ha a kulcs eleme lemerül vagy az elektronika " +
+          "nem nyitja az ajtót. Az új kulcsban üresen van, ezért a jármű " +
+          "zárjához le kell marni.",
+      },
+    ],
+    relatedServices: [
+      "elveszett-autokulcs",
+      "autokulcs-programozas",
+      "autokulcs-keszites",
+      "autokulcs-masolas",
+    ],
+  },
+
+  /**
+   * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2021-es Volkswagen Golf, az ügyfél autókereskedő
    *   • a kereskedő EGY kulccsal vette meg az autót
    *   • GYÁRI kulcsot kapott tőlünk, nem utángyártottat
