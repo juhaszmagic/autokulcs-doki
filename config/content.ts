@@ -121,13 +121,18 @@ export const articles: Article[] = [
    *     készülékkel készült
    *   • két egyforma Lexus okoskulcs, kihúzható mechanikus kulccsal
    *
-   * ⚠️ AMIT NEM ÁLLÍTUNK, mert a tulajdonos nem mondta és forrás sincs
-   *    rá:
-   *    • hogy egy adott biztosító pontosan mit ír elő a kulcsok számáról.
-   *      A CASCO-ról szóló szakasz ezért ugyanúgy fogalmaz, ahogy a
-   *      `volkswagen-mqb-keyless-kulcsprogramozas` cikk: a feltételek
-   *      biztosítónként eltérhetnek, káreseménynél mindig az adott
-   *      szerződés az irányadó.
+   * ⚠️ A CASCO ÉS A KÉT KULCS. A tulajdonos 2026-12-20-án kifejezetten
+   *    azt kérte, hogy ezt határozottan mondjuk ki: CASCO-kötéshez két
+   *    kulcs kell az autóhoz. Ez az ő napi tapasztalata, ügyfelek sora
+   *    jön hozzá pont emiatt, tehát a saját szakmai állítása, nem
+   *    becslés. A szöveg ezért a gyakorlatra hivatkozik. NEM idézi
+   *    egyetlen biztosító szabályzatát sem, mert azt nem ismerjük.
+   *
+   *    A `volkswagen-mqb-keyless-kulcsprogramozas` cikk óvatosabban
+   *    fogalmaz, de az a KÁRESEMÉNYRŐL szól, ez pedig a
+   *    SZERZŐDÉSKÖTÉSRŐL. A kettő nem mond ellent egymásnak.
+   *
+   * ⚠️ AMIT NEM ÁLLÍTUNK, mert a tulajdonos nem mondta:
    *    • hogy gyári vagy utángyártott kulcs készült
    *    • hogy hol készült a munka
    *
@@ -140,9 +145,9 @@ export const articles: Article[] = [
    */
   {
     slug: "lexus-ux-250h-potkulcs-casco",
-    title: "Lexus UX 250h pótkulcs: a CASCO miatt kellett a második",
+    title: "CASCO-hoz két kulcs kell: Lexus UX 250h pótkulcs 30 perc alatt",
     excerpt:
-      "Egy 2021-es Lexus UX 250h tulajdonosa CASCO biztosítást kötött volna, de csak egy kulcsa volt. A második 30 perc alatt elkészült, az elhagyott kulcs pedig kikerült a jármű rendszeréből.",
+      "CASCO-hoz két kulcs kell. Ennek a 2021-es Lexus UX 250h-nak a tulajdonosa egy kulccsal ment volna biztosítást kötni. A második 30 perc alatt elkészült, az elhagyott kulcs pedig kikerült a rendszerből.",
     category: "elveszett-kulcs",
     date: "2026-12-19",
     image: {
@@ -150,33 +155,34 @@ export const articles: Article[] = [
       alt: "A 2021-es Lexus UX 250h két okoskulcsa a kész munka után",
       ratio: "3/4",
     },
-    metaTitle: "Lexus UX 250h pótkulcs CASCO-hoz, 30 perc alatt",
+    metaTitle: "CASCO-hoz két kulcs kell: Lexus UX 250h pótkulcs",
     metaDescription:
-      "CASCO-t kötne, de csak egy kulcsa van? Egy 2021-es Lexus UX 250h-hoz 30 perc alatt készült a második kulcs, az elhagyott kulcs törlésével a jármű rendszeréből.",
+      "CASCO-t kötne, de csak egy kulcsa van? Két kulcs kell hozzá. Egy 2021-es Lexus UX 250h-hoz 30 perc alatt készült a második, az elhagyott kulcs törlésével.",
     readingMinutes: 5,
     lead:
-      "Egy 2021-es Lexus UX 250h tulajdonosa CASCO biztosítást szeretett " +
-      "volna kötni az autójára. A szerződés előtt derült ki, hogy " +
-      "mindössze egyetlen kulcsa van, a másikat korábban elhagyta. A " +
-      "második kulcs körülbelül 30 perc alatt elkészült, az elhagyott " +
-      "kulcsot pedig töröltük a jármű rendszeréből. A kulcsházba rejtett " +
-      "szerviz kulcsot is lemartuk, így az ügyfél két teljes értékű " +
-      "kulccsal távozott.",
+      "CASCO biztosítást két kulccsal lehet kötni. Ennek a 2021-es Lexus " +
+      "UX 250h-nak a tulajdonosa is emiatt keresett meg minket: " +
+      "szerződést kötött volna, de mindössze egyetlen kulcsa volt, a " +
+      "másikat korábban elhagyta. A második kulcs körülbelül 30 perc " +
+      "alatt elkészült, az elhagyott kulcsot pedig töröltük a jármű " +
+      "rendszeréből. A kulcsházba rejtett szerviz kulcsot is lemartuk, " +
+      "így az ügyfél két teljes értékű kulccsal távozott.",
     sections: [
       {
-        heading: "A biztosításkötés előtt derül ki, hány kulcs van",
+        heading: "CASCO-hoz két kulcs kell",
         paragraphs: [
-          "A kulcsok számára jellemzően akkor figyel fel az autó " +
-            "tulajdonosa, amikor papírt kell kitölteni. Biztosításkötésnél, " +
-            "eladásnál, átírásnál jön elő a kérdés, hogy hány kulcs tartozik " +
-            "a járműhöz.",
-          "Ennél a Lexusnál is ez történt. Az autó évek óta jól működött " +
-            "egyetlen kulccsal, a hiány csak a CASCO-szerződés előtt vált " +
-            "kérdéssé.",
-          "A biztosítók feltételei eltérhetnek, egy esetleges káreseménynél " +
-            "mindig az adott szerződés az irányadó. Az viszont minden " +
-            "esetben igaz, hogy a jármű kulcsállománya rendezhető: az " +
-            "elhagyott autókulcs törölhető, a hiányzó kulcs pedig pótolható.",
+          "Ha CASCO biztosítást szeretne kötni az autójára, két kulcsnak " +
+            "kell lennie hozzá. A kulcsok számát a szerződéskötésnél " +
+            "megkérdezik, a hiányzó kulcs pedig ott azonnal fennakad.",
+          "Ezt a gyakorlatban nap mint nap látjuk. Sorra jönnek hozzánk " +
+            "azok az autósok, akiket a biztosításkötés küldött el a második " +
+            "kulcsért. Jellemzően ekkor derül ki, hogy a régi kulcs évekkel " +
+            "korábban elveszett, azóta pedig elég volt az egy.",
+          "Ennél a Lexusnál is pontosan ez történt. Az autó egyetlen " +
+            "kulccsal jól működött, a hiány csak a CASCO-szerződés előtt " +
+            "vált kérdéssé. A megoldás viszont nem bonyolult: a hiányzó " +
+            "autókulcs pótolható, az elhagyott darab pedig törölhető a " +
+            "jármű rendszeréből.",
         ],
       },
       {
@@ -253,9 +259,11 @@ export const articles: Article[] = [
           "A kulcs nélküli indítású japán autók pótkulcsa rendszeres " +
             "feladat nálunk. Nem kell márkakereskedésbe vinni az autót, a " +
             "munka a helyszínen is elvégezhető.",
-          "Hívjon fel és mondja meg a pontos típust, az évjáratot és azt, " +
-            "hogy hány kulcsa van. Megmondjuk, mi a megoldás, mennyi idő és " +
-            "mibe kerül, még a munka megkezdése előtt.",
+          "Ha CASCO-kötés előtt áll vagy eladná az autót, a hiányzó kulcs " +
+            "pótlásával érdemes kezdeni. Hívjon fel és mondja meg a pontos " +
+            "típust, az évjáratot és azt, hogy hány kulcsa van. Megmondjuk, " +
+            "mi a megoldás, mennyi idő és mibe kerül, még a munka " +
+            "megkezdése előtt.",
         ],
       },
     ],
@@ -263,10 +271,10 @@ export const articles: Article[] = [
       {
         q: "A CASCO-hoz tényleg két kulcs kell?",
         a:
-          "A biztosítók feltételei eltérhetnek, ezért a szerződéskötésnél " +
-          "és egy esetleges káreseménynél mindig az adott biztosítási " +
-          "feltételek az irányadók. Az viszont minden esetben rendezhető, " +
-          "hogy a járműhöz hány érvényes kulcs tartozik.",
+          "Igen, két kulcsra szükség van. A kulcsok számát a " +
+          "szerződéskötésnél megkérdezik, ezért érdemes előbb pótolni a " +
+          "hiányzó autókulcsot. A pótlás ennél a Lexusnál 30 perc volt, " +
+          "tehát nem ez tartja fel a biztosításkötést.",
       },
       {
         q: "Mi történik az elhagyott kulccsal?",
