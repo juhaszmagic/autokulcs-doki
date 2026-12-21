@@ -329,9 +329,9 @@ export const articles: Article[] = [
    *    becslés. A szöveg ezért a gyakorlatra hivatkozik. NEM idézi
    *    egyetlen biztosító szabályzatát sem, mert azt nem ismerjük.
    *
-   *    A `volkswagen-mqb-keyless-kulcsprogramozas` cikk óvatosabban
-   *    fogalmaz, de az a KÁRESEMÉNYRŐL szól, ez pedig a
-   *    SZERZŐDÉSKÖTÉSRŐL. A kettő nem mond ellent egymásnak.
+   *    A `volkswagen-mqb-keyless-kulcsprogramozas` cikk biztosítós
+   *    szakasza 2026-12-21-én ugyanígy határozott lett, szintén a
+   *    tulajdonos kérésére. A két cikk tehát egyformán fogalmaz.
    *
    * ⚠️ AMIT NEM ÁLLÍTUNK, mert a tulajdonos nem mondta:
    *    • hogy gyári vagy utángyártott kulcs készült
@@ -3656,16 +3656,18 @@ export const articles: Article[] = [
         },
       },
       {
-        heading: "Miért számít ez CASCO és biztosítás esetén?",
+        heading: "CASCO-hoz két kulcs kell",
         paragraphs: [
-          "Egy elveszett autókulcs biztosítási szempontból sem elhanyagolható. Éppen ezért " +
-            "fontos, hogy kulcselvesztés esetén ne csak készüljön új autókulcs, hanem az " +
-            "elveszett kulcs jogosultságát is megfelelően kezeljük és szükség esetén a " +
+          "Ha CASCO biztosítást szeretne kötni az autójára, két kulcsnak kell lennie " +
+            "hozzá. A kulcsok számát a szerződéskötésnél megkérdezik, a hiányzó kulcs " +
+            "pedig ott azonnal fennakad. Nap mint nap jönnek hozzánk olyan autósok, " +
+            "akiket pont a biztosításkötés küldött el a második kulcsért.",
+          "Egy elveszett autókulcs tehát nem csak kényelmi kérdés. Ezért fontos, hogy " +
+            "kulcselvesztés esetén ne csak készüljön új autókulcs, hanem az elveszett " +
+            "kulcs jogosultságát is megfelelően kezeljük, szükség esetén pedig a " +
             "munkavégzés dokumentálható legyen.",
-          "Az adott biztosító vagy CASCO-szerződés feltételei eltérhetnek, ezért egy " +
-            "esetleges káreseménynél mindig az adott biztosítási feltételek az irányadók. " +
-            "Szakszerű kulcspótlással azonban az autó tényleges kulcsállománya rendezhető, " +
-            "az elveszett autókulcs pedig törölhető a rendszerből. Ez jelentős különbség " +
+          "Szakszerű kulcspótlással az autó tényleges kulcsállománya rendezhető, az " +
+            "elveszett autókulcs pedig törölhető a rendszerből. Ez jelentős különbség " +
             "egy egyszerű kulcsmásoláshoz képest.",
         ],
       },
