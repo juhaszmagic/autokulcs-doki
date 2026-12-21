@@ -562,6 +562,35 @@
     ],
     "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABABoJZAC7AD6k1pyGgAA/vLgQRSsNoLAQxEWqLFAM74Pz8zElMH9z3g/mdiRRoZf1mU7FHeabSQxnzXaqgrvmnq/9uUsAAAA"
   },
+  "/images/blog/skoda-superb-ket-gyari-kulcs.jpg": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASoQABUAPxFysFAsJqSisAgBgCIJZgAATvji1QaVX6BSdMAA/rp/NCLj/9tHH4NTGNkxlKVk+PNJ/2YvdhB7bUK9ZP9+mZ3oWKej5f5zwo7ugseekMwiC8nLmqFSvmQ6oLa7uXL1OqJEsoV7rFs4oFbC0FYAt8YkbdG6Jl8s/t9/IWhffQvPi878a11at3Ccj/5AAAAA"
+  },
+  "/images/blog/skoda-superb-kulcs-adatkiolvasas.jpg": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoQABUAPxFysFAsJqSisAgBgCIJZACdAB0hcOrGw32XFGwA/uWPBDtnwC32dZzh3Z3o1ljz2ji+AkRQU60Cj5VU8L1sjq2An/X5LJ1zvm+s7VGccf0otbbrM0JNLLraBxW0Ug2uXXq6Nh6LIAqY2LKeTE+oOtNwAAA="
+  },
+  "/images/blog/skoda-superb-kulcs-marasa.jpg": {
+    "width": 1512,
+    "height": 2016,
+    "widths": [
+      640,
+      1024
+    ],
+    "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoQABUAPxFwsFAsJiSisAgBgCIJZAC7AdwA9UKWaACtDtAl9iTwAP55G1NhSwmeOL5vp+Zh/lmKzjaXZJVw0f/hz+LNIfInH5mrYQTFUsUTWNjnb3auyuTKvSLzo+ZC0bRtaqWa2jZdwqpduflWdDWRkQR1mEPYscEAAA=="
+  },
   "/images/blog/toyota-auris-ket-kulcs-kesz.jpg": {
     "width": 1932,
     "height": 1087,

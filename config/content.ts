@@ -109,6 +109,207 @@ export const articles: Article[] = [
   /**
    * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • 2021-es Škoda Superb, pótkulcs készítés
+   *   • GYÁRI kulcs készült
+   *   • a munka a HELYSZÍNEN készült el
+   *   • a régi kulcs törölve lett a rendszerből
+   *   • 45 perc alatt elkészült
+   *   • a szerviz kulcs is le lett marva
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • a készülék menüje: „Keyless Go / Immo Programming / VW /
+   *     Dismantle and read key to obtain data / MQB49(5C) Key
+   *     Disassembly”, mellette csatlakozási rajz és a „Read” gomb,
+   *     tehát a kulcs elektronikáját közvetlenül a készülékhez kötve
+   *     olvassák ki
+   *   • automata kulcsmaró gép marás közben
+   *   • a munka végén a készülék kiírja: „Matching completed!”, majd
+   *     kéri, hogy a készüléket vegyék ki az autóból a teszteléshez
+   *
+   * ⚠️ AMIT NEM ÁLLÍTUNK:
+   *   • hogy az első fotón melyik kulcs elektronikája látszik (a
+   *     meglévőé vagy az újé). A szöveg csak annyit mond, amennyi a
+   *     képernyőn áll: a kulcsot szét kell szedni és adatot kiolvasni.
+   *   • készülékmárkát nem nevezünk meg, pedig a fotón látszik
+   *   • a tulajdonos nem mondta, hogy az autó kulcs nélküli indítású.
+   *     A „Keyless Go” a készülék menüpontjának a neve, a cikk is
+   *     ennyit mond róla.
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy a képeken ne
+   *    változtassunk. Így is van: vágás, takarás és elmosás nélkül
+   *    kerültek fel, csak az EXIF forgatás érvényesült és méretre
+   *    lettek hozva.
+   */
+  {
+    slug: "skoda-superb-potkulcs-gyari-kulcs",
+    title: "Škoda Superb pótkulcs: gyári kulcs 45 perc alatt, a helyszínen",
+    excerpt:
+      "Egy 2021-es Škoda Superbhöz készítettünk gyári pótkulcsot a helyszínen. 45 perc alatt elkészült, a szerviz kulcs lemarásával és a régi kulcs törlésével.",
+    category: "programozas",
+    date: "2026-12-21",
+    image: {
+      src: "/images/blog/skoda-superb-ket-gyari-kulcs.jpg",
+      alt: "A 2021-es Škoda Superb két gyári kulcsa a kész munka után, a jármű kormánya előtt",
+      ratio: "3/4",
+    },
+    metaTitle: "Škoda Superb pótkulcs, gyári kulcs 45 perc alatt",
+    metaDescription:
+      "Škoda Superb pótkulcs készítés a helyszínen: gyári kulcs, lemart szerviz kulcs, a régi kulcs törlése a rendszerből. Egy 2021-es Superbnél 45 perc volt.",
+    readingMinutes: 5,
+    lead:
+      "Egy 2021-es Škoda Superb tulajdonosa jött hozzánk pótkulcsért. Az " +
+      "új, gyári kulcs a helyszínen elkészült, mindössze 45 perc alatt. A " +
+      "kulcsházba rejtett szerviz kulcsot is lemartuk, a régi kulcsot " +
+      "pedig töröltük a jármű rendszeréből. Az ügyfél két működő kulccsal " +
+      "hajtott el.",
+    sections: [
+      {
+        heading: "Ez nem kulcsmásolás, hanem kulcskészítés",
+        paragraphs: [
+          "Egy mai Škodánál a pótkulcs nem úgy készül, hogy egy gépen " +
+            "lemásolunk egy darab fémet. A kulcs fele elektronika, aminek " +
+            "egyeznie kell azzal, amit a jármű vár.",
+          "Három külön munkafázisról van szó: adatot kell kiolvasni, a " +
+            "kulcsot meg kell marni, végül be kell programozni a járműbe. " +
+            "Ha ezek közül bármelyik hiányzik, a kulcs nem lesz teljes " +
+            "értékű.",
+          "Ezért van az, hogy egy ilyen autókulcs elkészítése szakmai " +
+            "feladat, nem pedig percek alatt elintézhető másolás.",
+        ],
+      },
+      {
+        heading: "Az első lépés: adat a kulcsból",
+        paragraphs: [
+          "A munka a kulcs elektronikájával kezdődik. A kulcsot szét kell " +
+            "szedni, a nyomtatott áramkört pedig közvetlenül a programozó " +
+            "készülékhez kötjük.",
+          "A készülék menüje is pontosan ezt írja ki: a kulcsot szét kell " +
+            "szerelni és abból adatot kiolvasni. Ez az a lépés, amit egy " +
+            "kulcsmásoló gép nem tud elvégezni.",
+          "Innen tudjuk, hogy az új kulcs tartalma illeszkedni fog a " +
+            "járműhöz. Nem próbálgatásról van szó: a kulcs adata adja meg, " +
+            "mit kell beleírni az újba.",
+        ],
+        image: {
+          src: "/images/blog/skoda-superb-kulcs-adatkiolvasas.jpg",
+          alt: "A kulcs elektronikája a programozó készülékhez csatlakoztatva, a készülék képernyőjén a csatlakozási rajzzal",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "A marás: a szerviz kulcs is elkészül",
+        paragraphs: [
+          "A kulcsba tartozik egy rejtett, mechanikus kulcs is, amit a " +
+            "kulcsházból lehet kihúzni. Ezt hívják szerviz kulcsnak vagy " +
+            "vészkulcsnak.",
+          "Erre akkor van szükség, ha a kulcs eleme lemerül vagy az " +
+            "elektronika valamiért nem nyitja az ajtót. Ilyenkor ezzel " +
+            "lehet mechanikusan kinyitni a vezetőoldali zárat.",
+          "Az új kulcsba ez a darab üresen kerül bele, tehát a zárba még " +
+            "nem illik. Automata maróval marjuk le az adott jármű " +
+            "zárjához. Ennél a Superbnél ez is megtörtént, így a pótkulcs " +
+            "minden funkciója működik.",
+        ],
+        image: {
+          src: "/images/blog/skoda-superb-kulcs-marasa.jpg",
+          alt: "Az automata kulcsmaró gép marja a kulcs szárát a Škoda Superb zárjához",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "Programozás a járműben, utána tesztelés",
+        paragraphs: [
+          "A kész kulcs ezután kerül be a jármű rendszerébe. A készülék a " +
+            "diagnosztikai csatlakozóra kapcsolódik, a programozás pedig a " +
+            "helyszínen, az autóban zajlik.",
+          "A művelet végén a készülék visszaigazolja, hogy a párosítás " +
+            "megtörtént, majd kéri, hogy a tesztelés előtt vegyük ki a " +
+            "készüléket az autóból. Erre jó oka van: a csatlakoztatott " +
+            "eszköz zavarhatja a kulcs működésének ellenőrzését.",
+          "Ezután következik a próba: nyit, zár, indít. Csak akkor adjuk " +
+            "át a kulcsot, ha mindhárom rendben van.",
+        ],
+      },
+      {
+        heading: "A régi kulcs törlése",
+        paragraphs: [
+          "A pótlásnak van egy olyan része, amiről ritkán esik szó: a régi " +
+            "kulcs jogosultságának megszüntetése. Ennél a Superbnél ez is " +
+            "megtörtént.",
+          "Ha egy korábbi kulcs bent marad a rendszerben, az a jármű " +
+            "szempontjából ugyanolyan érvényes marad, mint az új. Márpedig " +
+            "egy használt autónál senki nem tudja megmondani, hol van most " +
+            "az a kulcs.",
+          "A munka után tehát a jármű pontosan annyi kulcsot fogad el, " +
+            "amennyi az ügyfél kezében van. Ez a különbség a kulcspótlás " +
+            "és a kulcskészítés között.",
+        ],
+      },
+      {
+        heading: "45 perc, gyári kulccsal, helyben",
+        paragraphs: [
+          "A teljes munka 45 percet vett igénybe: adatkiolvasás, marás, " +
+            "programozás, törlés, tesztelés. Az autót nem kellett " +
+            "márkakereskedésbe vinni, nem kellett napokat várni.",
+          "Gyári kulcs készült, nem utángyártott. Ez használt autó " +
+            "eladásánál külön szempont, mert a vevő ugyanolyan kulcsot " +
+            "kap, mint amilyennel a jármű a gyárat elhagyta.",
+          "Ha Škoda, Volkswagen, Seat vagy Audi autóhoz kell pótkulcs, " +
+            "hívjon fel és mondja meg a pontos típust, az évjáratot és " +
+            "azt, hogy hány kulcsa van. Megmondjuk, mi a megoldás, mennyi " +
+            "idő és mibe kerül, még a munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Miért kell szétszedni a kulcsot?",
+        a:
+          "Mert ezeknél a modelleknél nem a kulcs alakja a lényeg, hanem a " +
+          "tartalma. A programozó készülék közvetlenül a kulcs " +
+          "elektronikájáról olvassa ki az adatot, ehhez pedig hozzá kell " +
+          "férni.",
+      },
+      {
+        q: "Mennyi idő egy Škoda Superb pótkulcs?",
+        a:
+          "Ennél a 2021-es Superbnél 45 perc volt a teljes munka: " +
+          "adatkiolvasás, marás, programozás, a régi kulcs törlése és a " +
+          "tesztelés. A pontos időt a típus és az évjárat dönti el.",
+      },
+      {
+        q: "A helyszínen is megoldható?",
+        a:
+          "Igen, ez a kulcs is a helyszínen készült el. Az autót nem kell " +
+          "sehová vinni, a munkát ott végezzük el, ahol a jármű áll.",
+      },
+      {
+        q: "Mi az a szerviz kulcs?",
+        a:
+          "A kulcsházba rejtett mechanikus kulcs, ami kihúzható belőle. " +
+          "Akkor használja, ha a kulcs eleme lemerül vagy az elektronika " +
+          "nem nyitja az ajtót. Az új kulcsban üresen van, ezért a jármű " +
+          "zárjához le kell marni.",
+      },
+      {
+        q: "A régi kulcs használható marad?",
+        a:
+          "Ennél a munkánál a régi kulcsot töröltük a rendszerből, tehát " +
+          "az már nem indítja az autót. Hogy az adott esetben mit érdemes " +
+          "törölni, azt a munka előtt egyeztetjük.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-keszites",
+      "autokulcs-programozas",
+      "autokulcs-masolas",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
+   * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2021-es Lexus UX 250h, pótkulcs programozás
    *   • az ügyfél CASCO biztosítást akart kötni, de csak egy kulcsa volt
    *   • maximális biztonsággal programoztuk fel a kulcsot az autóra
