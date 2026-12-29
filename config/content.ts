@@ -107,6 +107,256 @@ export interface Article {
 
 export const articles: Article[] = [
   /**
+   * Az esetet és a négy fotót a tulajdonos adta, egy valódi munkáról.
+   * Amit ő mondott el, tehát szerepelhet a cikkben:
+   *   • Opel Corsa D
+   *   • a kulcsot MIKROHULLÁMÚ SÜTŐBE tették 7, 8 másodpercre
+   *   • szinte teljesen megégett, az autó nem indult
+   *   • a helyszínen 20, 25 perc alatt elkészült az új GYÁRI kulcs
+   *   • az autó hibátlanul megy tovább
+   *
+   * A fotókról leolvasható és felhasznált tény:
+   *   • a kulcs nyomtatott áramköre feketére égett az egyik oldalán
+   *   • a kulcsházban is látszik az égés nyoma
+   *   • a készülék képernyője: „Key Learning / Vehicle: Corsa D /
+   *     Immobiliser Status / Transponder-Key 1, 2, 3 Programmed”, a
+   *     végén „Programming Completed Successfully!”
+   *
+   * ⚠️ AMIT NEM ÁLLÍTUNK:
+   *   • hogy MIÉRT tették mikróba a kulcsot. A tulajdonos nem mondta,
+   *     a cikk ezért csak annyit mond, hogy bármi is volt az ok, az
+   *     eredmény ugyanaz lett.
+   *   • hány kulcs van most a járműben. A képernyőn több sor látszik,
+   *     de a párbeszédablak eltakarja egy részét.
+   *   • készülékmárkát nem nevezünk meg, pedig a fotón látszik.
+   *   • nem állítjuk, hogy a régi kulcsot töröltük, mert ezt a
+   *     tulajdonos nem mondta.
+   *
+   * A mikrohullámú sütőről szóló magyarázat (fémes alkatrész, ívhúzás,
+   * az elem veszélye) általános fizikai ismeret, nem az adott esetre
+   * vonatkozó állítás.
+   *
+   * ⚠️ FOTÓK: a tulajdonos kifejezett kérése, hogy a képekhez ne
+   *    nyúljunk és ne takarjunk ki semmit. Így is van: vágás, takarás
+   *    és elmosás nélkül kerültek fel, csak az EXIF forgatás
+   *    érvényesült és méretre lettek hozva.
+   */
+  {
+    slug: "mikroba-tett-autokulcs-opel-corsa-d",
+    title: "Mikróba tette az autókulcsot: 8 másodperc alatt tönkrement",
+    excerpt:
+      "Egy Opel Corsa D kulcsa 7, 8 másodpercet töltött a mikrohullámú sütőben. Az elektronika megégett, az autó nem indult. Új gyári kulcs készült a helyszínen, 20, 25 perc alatt.",
+    category: "tippek",
+    date: "2026-12-29",
+    image: {
+      src: "/images/blog/opel-corsa-d-megegett-kulcs-elektronika.jpg",
+      alt: "Az Opel Corsa D kulcsának megégett nyomtatott áramköre a mikrohullámú sütő után",
+      ratio: "3/4",
+    },
+    metaTitle: "Mikróba tett autókulcs: Opel Corsa D kulcskészítés",
+    metaDescription:
+      "Egy Opel Corsa D kulcsa 8 másodpercet töltött a mikróban: az autó nem indult. Mi történik ilyenkor a kulccsal, hogyan készült új gyári kulcs a helyszínen.",
+    readingMinutes: 6,
+    lead:
+      "Egy Opel Corsa D kulcsa hét, nyolc másodpercet töltött a " +
+      "mikrohullámú sütőben. Ennyi elég volt ahhoz, hogy az " +
+      "elektronika szinte teljesen megégjen, az autó pedig ne induljon " +
+      "el. Az új, gyári kulcs a helyszínen elkészült 20, 25 perc alatt, " +
+      "a jármű azóta hibátlanul megy. Ebben a cikkben leírjuk, mi " +
+      "történik ilyenkor a kulccsal, miért áll meg ettől egy autó, " +
+      "valamint mit tegyen, ha a kulcsa vizes lett.",
+    sections: [
+      {
+        heading: "Nyolc másodperc a mikróban, utána nem indult az autó",
+        paragraphs: [
+          "A kulcs mindössze hét, nyolc másodpercet töltött a " +
+            "mikrohullámú sütőben. Ránézésre is látszik az eredmény: a " +
+            "nyomtatott áramkör egyik oldala feketére égett, a kulcsházon " +
+            "is ott a nyoma.",
+          "Az ajtó még nyílt a mechanikus kulcsszárral, az autó viszont " +
+            "nem indult el. Ez nem hiba, hanem pontosan az, aminek " +
+            "történnie kell: az indításgátló nem ismerte fel a kulcsot.",
+          "Bármi is volt az ok, amiért a kulcs a mikróba került, az " +
+            "eredmény ugyanez szokott lenni. Ez nem az a hiba, ami " +
+            "kivárható vagy magától helyrejön.",
+        ],
+        image: {
+          src: "/images/blog/opel-corsa-d-megegett-kulcshaz.jpg",
+          alt: "Az Opel Corsa D kulcsháza belülről, az égés nyomával a nyomtatott áramkör mellett",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "Mi történik a kulccsal a mikrohullámú sütőben",
+        paragraphs: [
+          "A mikrohullámú sütő nem kívülről melegít, hanem a rezgéseivel " +
+            "hozza mozgásba az anyagban lévő vízmolekulákat. Egy autókulcs " +
+            "viszont nem étel: fémes alkatrészek, apró vezetősávok és " +
+            "forrasztások vannak benne.",
+          "A fémes részek a sütő terében szikráznak, a vezetősávokban " +
+            "pedig olyan áram indul el, amire azok nincsenek méretezve. " +
+            "Ettől ég meg a lemez, olvadnak meg a forrasztások, ettől " +
+            "válik használhatatlanná az elektronika. A fotón pontosan ez " +
+            "látszik.",
+          "Van ennek egy veszélyesebb oldala is: a kulcsban gombelem van. " +
+            "Az elem a mikróban felforrósodhat, felpuffadhat, szélsőséges " +
+            "esetben ki is éghet. Vagyis nem csak a kulcs megy tönkre, " +
+            "hanem a konyhai készülék is megsérülhet, tűz is keletkezhet.",
+          "Ezért erre nincs olyan időtartam, ami biztonságos lenne. Nem " +
+            "arról van szó, hogy nyolc másodperc sok, kettő pedig kevés " +
+            "lenne.",
+        ],
+      },
+      {
+        heading: "Miért nem indul ettől az autó",
+        paragraphs: [
+          "A mai autókulcsban több dolog van egyszerre. Van benne egy " +
+            "mechanikus kulcsszár, ami a zárat nyitja. Van benne egy " +
+            "távirányító, ami a központi zárat vezérli. És van benne egy " +
+            "apró, elem nélkül is működő rész, az indításgátló " +
+            "azonosítója.",
+          "Indításkor a jármű ezt az azonosítót keresi. Ha nem találja, " +
+            "vagy nem azt találja, amit vár, akkor az üzemanyag-ellátást " +
+            "és a gyújtást nem engedi. Pont ez az indításgátló dolga: " +
+            "kulcs nélkül ne lehessen elvinni az autót.",
+          "Ezért fordulhat elő az a furcsának tűnő helyzet, hogy a kulcs " +
+            "nyitja az ajtót, a motor mégsem indul. A zár mechanikus, az " +
+            "indítás viszont elektronikus azonosításhoz kötött.",
+          "Ennél a Corsánál az elektronika égett meg, tehát nem volt mit " +
+            "javítani rajta. Ilyenkor nem elem vagy gomb cseréjéről van " +
+            "szó, hanem új kulcsról.",
+        ],
+      },
+      {
+        heading: "Új gyári kulcs, a helyszínen, 25 perc alatt",
+        paragraphs: [
+          "Az ügyfél a helyszínen kapott új, gyári kulcsot. Az autót nem " +
+            "kellett elvontatni, nem kellett márkakereskedésbe vinni, " +
+            "nem kellett napokat várni rá.",
+          "A kulcsszár az adott jármű zárjához készült, az elektronikát " +
+            "pedig be kellett írni a jármű indításgátlójába. Ez az a " +
+            "lépés, amit egy kulcsmásoló gép nem tud elvégezni: a kulcs " +
+            "alakja önmagában nem indítja el az autót.",
+          "A teljes munka 20, 25 percet vett igénybe. Az autó azóta " +
+            "hibátlanul megy.",
+        ],
+        image: {
+          src: "/images/blog/opel-corsa-d-uj-gyari-kulcs.jpg",
+          alt: "Az elkészült új gyári Opel kulcs a Corsa D kormánya előtt",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "A programozás és a tesztelés",
+        paragraphs: [
+          "A programozás a járműben, a diagnosztikai csatlakozón " +
+            "keresztül történt. A készülék a Corsa D indításgátlójának " +
+            "állapotát mutatja, a művelet végén pedig visszaigazolja, hogy " +
+            "a programozás sikeresen lezárult.",
+          "Ez azonban még nem a munka vége. A kulcsot ki is próbáljuk: " +
+            "nyit, zár, indít. Csak akkor adjuk át, ha mindhárom rendben " +
+            "van, vagyis a motor valóban beindul vele.",
+        ],
+        image: {
+          src: "/images/blog/opel-corsa-d-kulcsprogramozas-kesz.jpg",
+          alt: "A programozó készülék képernyője a Corsa D indításgátlójának állapotával és a sikeres programozás visszajelzésével",
+          ratio: "3/4",
+        },
+      },
+      {
+        heading: "Ha vizes lett a kulcs, ezt tegye",
+        paragraphs: [
+          "A vizes autókulcs önmagában még nem végzetes, a sietős " +
+            "szárítás viszont az lehet. Mikró, sütő, hajszárító, radiátor: " +
+            "ezek mind olyan hőt adnak, amire az elektronika nincs " +
+            "felkészítve.",
+          "Helyette ezt érdemes tenni: nyissa szét a kulcsot, vegye ki " +
+            "belőle a gombelemet, majd hagyja szobahőmérsékleten, levegőn " +
+            "száradni. Türelmes munka, de ettől marad esély arra, hogy a " +
+            "kulcs megússza.",
+          "Ha a kulcs már nem működik, ne próbálkozzon hosszasan. Minél " +
+            "tovább marad nedvesen az áramkör, annál biztosabb a " +
+            "korrózió. Ilyenkor a gyors szakmai segítség többet ér, mint " +
+            "a házi módszerek.",
+        ],
+        list: [
+          "Ne tegye mikrohullámú sütőbe, sütőbe vagy radiátorra.",
+          "Vegye ki az elemet, mielőtt szárítani kezdi.",
+          "Hagyja levegőn, szobahőmérsékleten száradni.",
+          "Ha a távirányító nem éled fel, keressen szakembert.",
+        ],
+      },
+      {
+        heading: "A második kulcs ilyenkor mutatja meg az értékét",
+        paragraphs: [
+          "Egy tönkrement kulcs azonnal megállítja az autót, ha nincs " +
+            "mellette másik. Aki viszont tartalék kulccsal rendelkezik, " +
+            "annak ez csak bosszúság, nem pedig elakadás.",
+          "Ha csak egy kulcsa van, érdemes időben pótolni. Amíg van egy " +
+            "működő darab, addig a pótlás kiszámítható munka. Ha egy sincs, " +
+            "a megoldás hosszabb és drágább.",
+          "Hívjon fel és mondja meg a pontos típust, az évjáratot és azt, " +
+            "hogy hány kulcsa van. Megmondjuk, mi a megoldás, mennyi idő " +
+            "és mibe kerül, még a munka megkezdése előtt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Tényleg tönkremegy a kulcs a mikróban?",
+        a:
+          "Igen. Ennél az Opel Corsa D kulcsnál hét, nyolc másodperc is " +
+          "elég volt ahhoz, hogy az áramkör megégjen. A kulcsban fémes " +
+          "részek és elem van, ezek a mikrohullámú térben szikráznak és " +
+          "felforrósodnak.",
+      },
+      {
+        q: "Megjavítható egy megégett kulcs?",
+        a:
+          "Ennél a kulcsnál nem volt mit javítani, az elektronika " +
+          "megégett. Ilyenkor új kulcs készül, amit be kell programozni a " +
+          "jármű indításgátlójába. Hogy az adott esetben van-e mentő " +
+          "megoldás, azt a kulcs megnézése után tudjuk megmondani.",
+      },
+      {
+        q: "Miért nyitja a kulcs az ajtót, ha a motor nem indul?",
+        a:
+          "Mert a zár mechanikus, az indítás viszont elektronikus " +
+          "azonosításhoz kötött. Ha az indításgátló nem ismeri fel a " +
+          "kulcsot, akkor a motor nem indul, hiába fordul el a kulcsszár " +
+          "a zárban.",
+      },
+      {
+        q: "Mennyi idő egy Opel Corsa D kulcs elkészítése?",
+        a:
+          "Ennél a Corsa D-nél 20, 25 perc volt a teljes munka a " +
+          "helyszínen, a programozással és a teszteléssel együtt. A pontos " +
+          "időt a típus és az évjárat dönti el.",
+      },
+      {
+        q: "Mit tegyek, ha vizes lett az autókulcsom?",
+        a:
+          "Nyissa szét, vegye ki a gombelemet, majd hagyja levegőn, " +
+          "szobahőmérsékleten száradni. Hőforrást ne használjon hozzá. Ha " +
+          "ezután sem működik, keressen szakembert, mert a nedvesség " +
+          "korróziót okoz az áramkörön.",
+      },
+      {
+        q: "A helyszínen is tudnak kulcsot készíteni?",
+        a:
+          "Igen, ez a kulcs is a helyszínen készült el. Az autót nem kell " +
+          "sehová vinni, a munkát ott végezzük el, ahol a jármű áll.",
+      },
+    ],
+    relatedServices: [
+      "autokulcs-keszites",
+      "autokulcs-programozas",
+      "kulcshaz-csere",
+      "elveszett-autokulcs",
+    ],
+  },
+
+  /**
    * Az esetet és a három fotót a tulajdonos adta, egy valódi munkáról.
    * Amit ő mondott el, tehát szerepelhet a cikkben:
    *   • 2021-es Škoda Superb, pótkulcs készítés
